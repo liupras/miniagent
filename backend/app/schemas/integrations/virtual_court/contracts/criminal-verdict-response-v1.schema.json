@@ -13,7 +13,7 @@
     "basisSha256": { "$ref": "#/$defs/sha256" },
     "status": { "enum": ["decision", "handoff"] },
     "decision": { "$ref": "#/$defs/decision" },
-    "handoffReason": { "type": "string", "minLength": 1 }
+    "handoffReason": { "type": "string", "minLength": 1, "maxLength": 8000 }
   },
   "if": { "properties": { "status": { "const": "decision" } }, "required": ["status"] },
   "then": { "required": ["decision"], "properties": { "handoffReason": { "type": "null" } } },
@@ -29,7 +29,7 @@
       "properties": {
         "findings": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/finding" } },
         "chargeDecisions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/chargeDecision" } },
-        "pronouncementText": { "type": "string", "minLength": 1, "pattern": "\\S" }
+        "pronouncementText": { "type": "string", "minLength": 1, "maxLength": 16000, "pattern": "\\S" }
       }
     },
     "finding": {

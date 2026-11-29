@@ -10,7 +10,7 @@ from pydantic import ValidationError
 from app.runtime.agent.execution import AgentExecution
 from app.schemas.integrations.virtual_court.criminal_verdict import CriminalVerdictRequest
 from app.services.virtual_court.criminal_verdict_service import (
-    AGENT, CriminalVerdictService,
+    AGENT, CriminalVerdictService, model_result,
 )
 from app.services.virtual_court.exceptions import InvestigationInvalidResponseError
 
@@ -140,6 +140,22 @@ async def test_handoff_is_explicit():
     response = await CriminalVerdictService(Factory(runner)).run(
         CriminalVerdictRequest.model_validate(body))
     assert response.status == "handoff" and response.decision is None
+
+
+def test_verdict_text_limits_match_court_parser():
+    request = CriminalVerdictRequest.model_validate(request_body())
+    handoff = {"status": "handoff", "handoffReason": "😀" * 8000}
+    assert model_result(json.dumps(handoff, ensure_ascii=False), request) == handoff
+    handoff["handoffReason"] += "😀"
+    with pytest.raises(InvestigationInvalidResponseError):
+        model_result(json.dumps(handoff, ensure_ascii=False), request)
+
+    output = decision(request_body())
+    output["decision"]["pronouncementText"] = "模拟" + "😀" * 15998
+    assert model_result(json.dumps(output, ensure_ascii=False), request) == output
+    output["decision"]["pronouncementText"] += "😀"
+    with pytest.raises(InvestigationInvalidResponseError):
+        model_result(json.dumps(output, ensure_ascii=False), request)
 
 
 def test_final_statement_must_be_in_frozen_basis():

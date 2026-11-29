@@ -14,7 +14,6 @@
   "targetRoleId": "judge",
   "casePackage": {
     "contractVersion": "1.0",
-    "frozenRequirementsVersion": "CRIMINAL-V1",
     "caseInfo": {
       "caseId": "demo-kanglei-contract-001",
       "caseNumber": "模拟-康磊-001",
@@ -270,8 +269,8 @@
     ],
     "segmentContents": [
       {
-        "stepId": "read_indictment",
-        "segmentId": "read_indictment_text",
+        "stepName": "起诉书宣读与回应",
+        "segmentName": "宣读起诉书",
         "speakerRole": "prosecutor",
         "contentSource": "case",
         "text": "教学起诉书草案，待审核：公诉机关指控康磊涉嫌过失致人死亡罪。完整起诉书正文须依据卷宗编写并核准后方可用于演示。",

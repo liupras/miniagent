@@ -67,7 +67,6 @@ class CriminalInteractionRequest(StrictModel):
             raise ValueError("missing or oversized binding ID")
         case = self.casePackage
         if (case.get("contractVersion") != "1.0" or
-                case.get("frozenRequirementsVersion") != "CRIMINAL-V1" or
                 not isinstance(case.get("caseInfo"), dict) or
                 not case["caseInfo"].get("isSimulated")):
             raise ValueError("invalid criminal case package")

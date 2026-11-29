@@ -5,10 +5,9 @@
   "description": "教学模拟刑事案卷正文；跨引用、角色数量和发布就绪由刑事业务校验器检查。",
   "type": "object",
   "additionalProperties": false,
-  "required": ["contractVersion", "frozenRequirementsVersion", "caseInfo", "sourceDocuments", "participants", "charges", "positions", "disputeFocuses", "evidenceGroups", "witnessProfiles", "legalSources", "segmentContents"],
+  "required": ["contractVersion", "caseInfo", "sourceDocuments", "participants", "charges", "positions", "disputeFocuses", "evidenceGroups", "witnessProfiles", "legalSources", "segmentContents"],
   "properties": {
     "contractVersion": { "const": "1.0" },
-    "frozenRequirementsVersion": { "const": "CRIMINAL-V1" },
     "caseInfo": { "$ref": "#/$defs/caseInfo" },
     "sourceDocuments": { "type": "array", "minItems": 1, "maxItems": 100, "items": { "$ref": "#/$defs/sourceDocument" } },
     "participants": { "type": "array", "minItems": 5, "maxItems": 64, "items": { "$ref": "#/$defs/participant" } },
@@ -165,10 +164,10 @@
     },
     "segmentContent": {
       "type": "object", "additionalProperties": false,
-      "required": ["stepId", "segmentId", "speakerRole", "contentSource", "text", "sourceRefs", "reviewStatus"],
+      "required": ["stepName", "segmentName", "speakerRole", "contentSource", "text", "sourceRefs", "reviewStatus"],
       "properties": {
-        "stepId": { "$ref": "#/$defs/stableId" },
-        "segmentId": { "$ref": "#/$defs/stableId" },
+        "stepName": { "$ref": "#/$defs/nonEmptyString" },
+        "segmentName": { "$ref": "#/$defs/nonEmptyString" },
         "speakerRole": { "enum": ["judge", "clerk", "prosecutor", "defense_counsel", "accused"] },
         "contentSource": { "const": "case" },
         "text": { "$ref": "#/$defs/nonEmptyString" },
