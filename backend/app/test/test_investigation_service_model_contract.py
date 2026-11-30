@@ -169,8 +169,11 @@ def test_three_seed_prompts_match_model_only_contract():
         assert "displayedEvidenceGroupIds" not in prompt
         if operation == "judge":
             assert "scope=auto" in prompt
-            assert "utterance 字符串" in prompt
-            assert "utterance 是与 action 并列的字符串" in prompt
-            assert "scope=next 时 topicId 必填" in prompt
+            assert "scope=request" in prompt
+            assert "scope=next" in prompt
+            assert "scope=summary" in prompt
+            assert '"mode":"text"' in prompt
+            assert "participantId、speechKind、topicId" in prompt
+            assert "utterance 字符串" not in prompt
         if operation == "speech":
             assert '"speech":"本方实际发言"' in prompt

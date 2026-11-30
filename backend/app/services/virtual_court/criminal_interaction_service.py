@@ -13,7 +13,7 @@ from app.runtime.llm.models import LLMClientError
 from app.schemas.integrations.strict_json import strict_json
 from app.schemas.integrations.virtual_court.criminal_interaction import (
     CriminalInteractionRequest, CriminalInteractionResponse,
-    MODE_PARTY_ROLES, SPEECH_KINDS,
+    SPEECH_KINDS,
 )
 from app.services.virtual_court.exceptions import (
     InvestigationConfigurationError, InvestigationContextError,
@@ -27,7 +27,6 @@ AGENTS = {
     "participant_speech": "virtual_court_criminal_party_speech",
     "summary_speech": "virtual_court_criminal_party_speech",
     "witness_speech": "virtual_court_criminal_witness",
-    "judge_action": "virtual_court_criminal_judge",
 }
 MAX_RESPONSE_BYTES = 131_072
 
@@ -72,10 +71,7 @@ def model_input(request: CriminalInteractionRequest) -> dict:
         "target": {"participantId": request.targetParticipantId,
                    "roleId": request.targetRoleId},
         "case": case_view,
-        "witnessProfiles": (
-            [profile] if witness else
-            case["witnessProfiles"] if request.operation == "judge_action" else []
-        ),
+        "witnessProfiles": [profile] if witness else [],
         "interaction": {key: state[key] for key in (
             "mode", "roundIndex", "roundLabels", "currentTopicId",
             "displayedEvidenceGroupIds", "presentedEvidenceGroupIds",
@@ -102,7 +98,6 @@ def _model_result(raw: str, request: CriminalInteractionRequest) -> dict:
     state = request.interaction
     case = request.casePackage
     topics = {item["focusId"] for item in case["disputeFocuses"]} | {"other"}
-    people = {item["participantId"]: item["role"] for item in case["participants"]}
     presented = set(state["presentedEvidenceGroupIds"])
     if operation == "intent":
         decision = result.get("decision")
@@ -136,63 +131,7 @@ def _model_result(raw: str, request: CriminalInteractionRequest) -> dict:
             _invalid("evidenceGroupIds")
         return {"speech": result["speech"], "evidenceGroupIds": ids}
 
-    decision = result.get("decision")
-    # Accept a redundant action name in decision, including a missing action.type.
-    if (decision in {"grant_request", "reject_request", "invite_participant",
-                    "next_round", "close_investigation"} and
-            isinstance(result.get("action"), dict) and
-            result["action"].get("type", decision) == decision):
-        result["action"].setdefault("type", decision)
-        result["decision"] = decision = "action"
-    action = result.get("action")
-    if (decision == "action" and isinstance(action, dict) and
-            state["mode"] == "criminal_investigation" and
-            action.get("type") == "invite_participant" and
-            people.get(action.get("participantId")) == "accused" and
-            action.get("speechKind") == "answer_accused"):
-        action["speechKind"] = "statement"
-    if decision == "handoff":
-        if (set(result) != {"decision", "reason"} or
-                not isinstance(result.get("reason"), str) or
-                not result["reason"].strip() or len(result["reason"]) > 8000):
-            _invalid("reason")
-        return result
-    if (decision != "action" or set(result) != {"decision", "action", "utterance"} or
-            not isinstance(result.get("action"), dict) or
-            not isinstance(result.get("utterance"), str) or
-            len(result["utterance"]) > 8000):
-        _invalid("decision")
-    action = result["action"]
-    kind = action.get("type")
-    if kind in {"grant_request", "reject_request"}:
-        if (set(action) != {"type", "requestId"} or
-                action.get("requestId") not in {
-                    item.get("requestId") for item in state["pendingRequests"]
-                    if not item.get("locked")
-                }):
-            _invalid("action.requestId")
-    elif kind == "invite_participant":
-        invitee_role = people.get(action.get("participantId"))
-        if (set(action) not in ({"type", "participantId", "speechKind"},
-                                {"type", "participantId", "speechKind", "topicId"}) or
-                invitee_role not in MODE_PARTY_ROLES[state["mode"]] | (
-                    {"witness"} if state["mode"] == "criminal_investigation" else set()) or
-                action.get("speechKind") not in SPEECH_KINDS[state["mode"]] or
-                invitee_role == "witness" and action.get("speechKind") != "statement" or
-                action.get("topicId", state.get("currentTopicId")) not in topics):
-            _invalid("action.invite_participant")
-    elif kind == "next_round":
-        if (set(action) != {"type"} or state["mode"] != "criminal_debate" or
-                state["roundIndex"] >= len(state["roundLabels"]) or
-                state["pendingRequests"]):
-            _invalid("action.next_round")
-    elif kind == "close_investigation":
-        if (set(action) != {"type"} or not result["utterance"].strip() or
-                state["pendingRequests"]):
-            _invalid("action.close_investigation")
-    else:
-        _invalid("action.type")
-    return result
+    _invalid("operation")
 
 
 class CriminalInteractionService:

@@ -68,13 +68,13 @@ from app.services.admin.login_log import LoginLogAdminService
 from app.services.auth.login_log import LoginLogService
 from app.services.virtual_court import (
     LawCheckService,
-    NextActionService,
     TranscriptService,
     PartyReplyService,
     CaseDraftService,
     InvestigationAgentService,
 )
 from app.services.virtual_court.criminal_interaction_service import CriminalInteractionService
+from app.services.virtual_court.interaction_judge_service import InteractionJudgeService
 from app.services.virtual_court.criminal_verdict_service import CriminalVerdictService
 from app.services.workplace_agent import WorkplaceAgentService
 
@@ -167,10 +167,6 @@ class ServiceContainer:
             self.agent_factory,
             timeout_seconds=settings.virtual_court_judge_timeout_seconds,
         )
-        self.next_action_service = NextActionService(
-            self.agent_factory,
-            timeout_seconds=settings.virtual_court_judge_timeout_seconds,
-        )
         self.transcript_service = TranscriptService(
             self.agent_factory,
             timeout_seconds=settings.virtual_court_transcript_timeout_seconds,
@@ -188,6 +184,10 @@ class ServiceContainer:
             timeout_seconds=settings.virtual_court_judge_timeout_seconds,
         )
         self.criminal_interaction_service = CriminalInteractionService(
+            self.agent_factory,
+            timeout_seconds=settings.virtual_court_judge_timeout_seconds,
+        )
+        self.interaction_judge_service = InteractionJudgeService(
             self.agent_factory,
             timeout_seconds=settings.virtual_court_judge_timeout_seconds,
         )

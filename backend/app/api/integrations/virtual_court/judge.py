@@ -15,10 +15,8 @@ from app.schemas.integrations.virtual_court import (
     IntegrationErrorResponse,
     JudgeLawCheckRequestV2,
     JudgeLawCheckResponseV2,
-    JudgeNextActionRequestV2,
-    JudgeNextActionResponseV2,
 )
-from app.services.virtual_court import LawCheckService, NextActionService
+from app.services.virtual_court import LawCheckService
 
 
 logger = get_logger(__name__)
@@ -33,10 +31,6 @@ router = APIRouter(route_class=StrictIntegrationRoute)
 
 def get_law_check_service(request: Request):
     return request.app.state.container.law_check_service
-
-
-def get_next_action_service(request: Request):
-    return request.app.state.container.next_action_service
 
 
 @router.post(
@@ -62,36 +56,6 @@ async def law_check(
     response = await service.check(body)
     logger.info(
         '[LawCheckV2] completed: state_version={}, decision={}, elapsed_ms={:.1f}',
-        response.state_version,
-        response.decision,
-        (perf_counter() - started) * 1000,
-    )
-    return response
-
-
-@router.post(
-    '/judge/next-action',
-    response_model=JudgeNextActionResponseV2,
-    responses=ERROR_RESPONSES,
-    deprecated=True,
-    summary='Choose one constrained investigation action',
-)
-async def next_action(
-    body: JudgeNextActionRequestV2,
-    _authenticated: None = Security(require_internal_service_token),
-    service: NextActionService = Depends(get_next_action_service),
-) -> JudgeNextActionResponseV2:
-    started = perf_counter()
-    logger.info(
-        '[NextActionV2] accepted: state_version={}, actions={}, targets={}, records={}',
-        body.state_version,
-        len(body.allowed_actions),
-        len(body.allowed_targets),
-        len(body.records),
-    )
-    response = await service.decide(body)
-    logger.info(
-        '[NextActionV2] completed: state_version={}, decision={}, elapsed_ms={:.1f}',
         response.state_version,
         response.decision,
         (perf_counter() - started) * 1000,

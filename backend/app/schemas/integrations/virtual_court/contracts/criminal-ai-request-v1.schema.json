@@ -8,7 +8,7 @@
   "required": ["contractVersion", "operation", "callId", "roomEpoch", "stepId", "stepRunId", "sourceStateVersion", "caseRevisionId", "caseContentSha256", "procedureVersionId", "procedureSha256", "targetParticipantId", "targetRoleId", "casePackage", "interaction", "records"],
   "properties": {
     "contractVersion": { "const": "criminal-ai-v1" },
-    "operation": { "enum": ["intent", "participant_speech", "summary_speech", "witness_speech", "judge_action"] },
+    "operation": { "enum": ["intent", "participant_speech", "summary_speech", "witness_speech"] },
     "callId": { "$ref": "#/$defs/id" },
     "roomEpoch": { "$ref": "#/$defs/id" },
     "stepId": { "$ref": "#/$defs/id" },

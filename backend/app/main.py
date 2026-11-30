@@ -317,6 +317,12 @@ app.include_router(
     tags=["VirtualCourt Criminal"],
 )
 
+from app.api.integrations.virtual_court.interaction_judge import router as virtual_court_interaction_judge_router
+app.include_router(
+    virtual_court_interaction_judge_router,
+    prefix="/api/v3/integrations/virtual-court",
+)
+
 from app.api.integrations.virtual_court.criminal_verdict import router as virtual_court_criminal_verdict_router
 app.include_router(
     virtual_court_criminal_verdict_router,

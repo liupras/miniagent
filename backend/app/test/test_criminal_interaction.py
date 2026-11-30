@@ -67,12 +67,8 @@ class Factory:
      {"speech": "我方对鉴定意见提出质证意见。",
       "evidenceGroupIds": ["evidence-forensics"]}),
     ("witness_speech", "witness", {"speech": "我只能说明亲眼所见。"}),
-    ("judge_action", "judge",
-     {"decision": "action", "action": {"type": "invite_participant",
-      "participantId": "prosecutor-01", "speechKind": "statement",
-      "topicId": "focus-causal-link"}, "utterance": "请公诉人说明。"}),
 ])
-async def test_four_isolated_agents(operation, role, output):
+async def test_isolated_non_judge_agents(operation, role, output):
     request = body(operation, role)
     runner = Runner([json.dumps(output, ensure_ascii=False)])
     factory = Factory(runner)
@@ -144,46 +140,10 @@ async def test_unpresented_evidence_is_rejected_after_one_retry():
     assert "删去对未出示具体证据的引用" in runner.calls[1]["query"]
 
 
-@pytest.mark.anyio
-async def test_judge_action_type_in_decision_is_normalized_then_validated():
-    request = body("judge_action", "judge")
-    answer = {"decision": "invite_participant", "action": {
-        "type": "invite_participant", "participantId": "prosecutor-01",
-        "speechKind": "statement", "topicId": "focus-causal-link",
-    }, "utterance": "请公诉人说明。"}
-    runner = Runner([json.dumps(answer, ensure_ascii=False)])
-    response = await CriminalInteractionService(Factory(runner)).run(request)
-    assert response.result["decision"] == "action"
-    assert response.result["action"] == answer["action"]
-    assert len(runner.calls) == 1
-
-
-@pytest.mark.anyio
-async def test_judge_invited_accused_response_is_normalized_then_validated():
-    request = body("judge_action", "judge")
-    answer = {"decision": "invite_participant", "action": {
-        "participantId": "accused-01", "speechKind": "answer_accused",
-        "topicId": "focus-causal-link",
-    }, "utterance": "请被告人说明。"}
-    runner = Runner([json.dumps(answer, ensure_ascii=False)])
-    response = await CriminalInteractionService(Factory(runner)).run(request)
-    assert response.result["decision"] == "action"
-    assert response.result["action"]["type"] == "invite_participant"
-    assert response.result["action"]["speechKind"] == "statement"
-    assert len(runner.calls) == 1
-
-
-@pytest.mark.anyio
-async def test_judge_action_type_mismatch_still_fails():
-    request = body("judge_action", "judge")
-    answer = {"decision": "grant_request", "action": {
-        "type": "invite_participant", "participantId": "prosecutor-01",
-        "speechKind": "statement", "topicId": "focus-causal-link",
-    }, "utterance": "请公诉人说明。"}
-    raw = json.dumps(answer, ensure_ascii=False)
-    runner = Runner([raw, raw])
-    with pytest.raises(InvestigationInvalidResponseError):
-        await CriminalInteractionService(Factory(runner)).run(request)
+def test_old_judge_operation_is_rejected():
+    data = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    with pytest.raises(ValidationError):
+        CriminalInteractionRequest.model_validate(data)
 
 
 def test_witness_cannot_speak_in_debate():
@@ -207,10 +167,12 @@ def test_kanglei_witness_sees_only_own_statement_material():
     assert "charges" not in projected["case"]
 
 
-def test_four_dedicated_agents_are_seeded():
+def test_dedicated_agents_are_seeded_and_judge_prompt_is_shared():
     prompts = {row["name"]: row["system_prompt"] for row in
                json.loads(SEED.read_text(encoding="utf-8"))}
     assert all(name in prompts for name in AGENTS.values())
+    assert prompts["virtual_court_criminal_judge"] == prompts[
+        "virtual_court_civil_investigation_judge"]
     assert "witnessProfiles" in prompts[AGENTS["witness_speech"]]
     assert "sourceRefs 只标注出处页码" in prompts[AGENTS["witness_speech"]]
 

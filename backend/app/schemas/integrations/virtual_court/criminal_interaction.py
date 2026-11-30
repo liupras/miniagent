@@ -11,7 +11,7 @@ from pydantic import Field, model_validator
 from .judge import StrictModel
 
 
-Operation = Literal["intent", "participant_speech", "summary_speech", "witness_speech", "judge_action"]
+Operation = Literal["intent", "participant_speech", "summary_speech", "witness_speech"]
 Role = Literal["judge", "prosecutor", "defense_counsel", "accused", "witness"]
 Id = str
 PARTY_ROLES = {"prosecutor", "defense_counsel", "accused"}
@@ -97,11 +97,7 @@ class CriminalInteractionRequest(StrictModel):
                 self.targetRoleId not in {"prosecutor", "defense_counsel"}):
             raise ValueError("invalid investigation summary target")
         turn = state.get("activeTurn")
-        if self.operation == "judge_action":
-            if (self.targetRoleId != "judge" or state["status"] != "ready" or
-                    turn is not None):
-                raise ValueError("judge requires a ready floor")
-        elif self.operation == "intent":
+        if self.operation == "intent":
             if (self.targetRoleId not in MODE_PARTY_ROLES[mode] or
                     (isinstance(turn, dict) and
                      (turn.get("kind") == "summary" or
