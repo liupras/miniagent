@@ -188,6 +188,8 @@ def infer_request_action(method: str, path: str) -> str:
     normalized_path = path.lower()
     if (
         "/integrations/virtual-court/judge/" in normalized_path
+        or (normalized_path.startswith("/api/v3/integrations/virtual-court/")
+            and "/interaction/judge/" in normalized_path)
         or "/integrations/virtual-court/transcript/" in normalized_path
         or "/integrations/virtual-court/party/" in normalized_path
     ):
