@@ -4,11 +4,15 @@
 
 | POST 路径（前缀 `/api/v3/integrations/virtual-court`） | Agent | 返回内容 |
 | --- | --- | --- |
-| `/civil/investigation/participant/intent` | `virtual_court_civil_investigation_party_intent` | 申请发言或 `pass` |
-| `/civil/investigation/participant/speech` | `virtual_court_civil_investigation_party_speech` | 当前 `turn_id` 的自由发言 |
+| `/civil/interaction/participant/intent` | `virtual_court_civil_investigation_party_intent` | 申请发言或 `pass` |
+| `/civil/interaction/participant/speech` | `virtual_court_civil_investigation_party_speech` | 当前 `turnId` 的自由发言 |
+| `/criminal/interaction/participant/intent` | 刑事参与人意向 Agent | 申请发言或 `pass` |
+| `/criminal/interaction/participant/speech` | 刑事参与人发言或证人 Agent | 本轮发言、调查小结或证人回答 |
 | `/civil/interaction/judge/decision` | `virtual_court_civil_investigation_judge` | 按 `scope` 给出一项程序建议及宣布语，或移交人工 |
 
-参与人意向和发言以 VirtualCourt 仓库的 `Docs/Contracts/investigation-v4.schema.json` 与同目录样例为准；法官决策以 [统一契约](JUDGE_DECISION_CONTRACT.md) 为准。JSON 使用 UTF-8，内部 Bearer 令牌认证；拒绝重复和未知字段。请求上限 512 KiB，记录最多 512 项，响应上限 128 KiB。失败不会被解释为 `pass`、拒绝申请或结束调查。
+民事、刑事参与人接口共用外层字段：`callId`、`roomEpoch`、`stepId`、`stepRunId`、`sourceStateVersion`、`investigationId`、`decisionRevision`、`targetParticipantId`、`targetRoleId`、`caseContext`、`interaction`、`records`。发言另带 `turnId` 和 `speechPurpose=turn|investigation_summary`。刑事请求还带案卷和流程修订绑定字段。响应共用绑定字段及 `result`，意向结果为 `decision`、可选 `speechKind`、`topicId`、`reason`；发言结果为 `speech` 和 `evidenceGroupIds`。法官决策以 [统一契约](JUDGE_DECISION_CONTRACT.md) 为准。JSON 使用 UTF-8，内部 Bearer 令牌认证；拒绝重复和未知字段。请求上限 512 KiB，记录最多 512 项，响应上限 128 KiB。失败不会被解释为 `pass`、拒绝申请或结束调查。
+
+证人使用同一发言接口，`targetRoleId=witness`、`speechPurpose=turn`；不能申请发言或生成当事人小结，`evidenceGroupIds` 必须为空。接口不保留旧路由或重定向。
 
 当事人意向只选择 `speech_kind`、`topic_id`，可选 `reason`。事项可为案件焦点或 `other`。申请不含证据 ID、回应轮次或预设发言正文。法官批准申请后，当事人根据全案材料、现有发言和法官实际宣布语自行发言；共享展示的证据不是该轮的绑定证据。
 
