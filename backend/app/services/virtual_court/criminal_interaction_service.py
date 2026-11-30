@@ -1,4 +1,4 @@
-"""Four criminal agents using the existing MiniAgent runner and error framework."""
+"""Criminal participant agents using the MiniAgent runner and error framework."""
 
 import asyncio
 import json

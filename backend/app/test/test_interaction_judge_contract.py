@@ -284,3 +284,7 @@ def test_only_new_domain_routes_are_exposed_and_route_domain_is_checked(monkeypa
                        headers=headers, json={}).status_code == 404
     assert client.post(prefix + "/investigation/judge/next-action",
                        headers=headers, json={}).status_code == 404
+    assert client.post(prefix + "/investigation/participant/intent",
+                       headers=headers, json={}).status_code == 404
+    assert client.post(prefix + "/investigation/participant/speech",
+                       headers=headers, json={}).status_code == 404
