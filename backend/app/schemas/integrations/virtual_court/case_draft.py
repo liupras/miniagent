@@ -84,7 +84,7 @@ class CaseDraftContractV1(StrictModel):
 
 
 class CaseDraftDocumentV1(StrictModel):
-    sourceId: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9._-]*$", max_length=128)
+    sourceDocumentId: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9._-]*$", max_length=128)
     name: text_type(256)
     text: text_type(60000)
 
@@ -96,20 +96,48 @@ class CaseDraftGenerateRequestV1(StrictModel):
 
     @model_validator(mode="after")
     def validate_limits(self):
-        ids = [item.sourceId for item in self.documents]
+        ids = [item.sourceDocumentId for item in self.documents]
         if len(ids) != len(set(ids)):
-            raise ValueError("document sourceId values must be unique")
+            raise ValueError("document sourceDocumentId values must be unique")
         if sum(len(item.text.encode("utf-8")) for item in self.documents) > DOCUMENTS_MAX_BYTES:
             raise ValueError("document text exceeds total byte limit")
         if json_bytes(self.context) > CONTEXT_MAX_BYTES:
             raise ValueError("context exceeds maximum size")
+        if self.draftContract.contractId == "unified-case-draft-v1":
+            try:
+                if (not isinstance(self.context["caseId"], str) or not self.context["caseId"]
+                        or self.context["caseTypeId"] not in ("civil", "criminal")):
+                    raise ValueError("unified context requires case identity")
+                sources = self.context["sourceDocuments"]
+                source_rule = {"$defs": self.draftContract.draftSchema["$defs"], "$ref": "#/$defs/SourceDocument"}
+                validator = Draft202012Validator(source_rule)
+                for source in sources:
+                    if not validator.is_valid(source):
+                        raise ValueError("unified context contains invalid source metadata")
+                source_ids = [source["sourceDocumentId"] for source in sources]
+                if len(set(source_ids)) != len(source_ids) or set(source_ids) != set(ids):
+                    raise ValueError("context sourceDocuments must match documents")
+                steps = self.context["requiredSegments"]
+                step_ids = [step["stepId"] for step in steps]
+                if len(set(step_ids)) != len(step_ids) or any(not step["stepId"] or not step["speakerRole"] for step in steps):
+                    raise ValueError("invalid requiredSegments")
+            except (KeyError, TypeError) as exc:
+                raise ValueError("unified context requires sourceDocuments and requiredSegments") from exc
         return self
+
+
+class CaseDraftSourceRefV1(StrictModel):
+    sourceDocumentId: str = Field(min_length=1, max_length=128)
+    pageStart: int | None = Field(ge=1)
+    pageEnd: int | None = Field(ge=1)
+    quote: str
 
 
 class CaseDraftIssueV1(StrictModel):
     severity: Literal["blocking", "warning"]
     code: str = Field(pattern=r"^[A-Z][A-Z0-9_]{0,63}$")
     message: text_type(1000)
+    sourceRefs: list[CaseDraftSourceRefV1] = Field(max_length=100)
 
 
 class CaseDraftGenerateResponseV1(StrictModel):

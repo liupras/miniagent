@@ -1,0 +1,1684 @@
+{
+  "request": {
+    "draftContract": {
+      "contractId": "unified-case-draft-v1",
+      "draftSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "caseInfo",
+          "sourceDocuments",
+          "participants",
+          "partyPositions",
+          "disputeFocuses",
+          "evidenceGroups",
+          "legalSources",
+          "witnessProfiles",
+          "segmentContents",
+          "civil",
+          "criminal"
+        ],
+        "properties": {
+          "caseInfo": {
+            "$ref": "#/$defs/CaseInfo"
+          },
+          "sourceDocuments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/SourceDocument"
+            }
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Participant"
+            }
+          },
+          "partyPositions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/PartyPosition"
+            }
+          },
+          "disputeFocuses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/DisputeFocus"
+            }
+          },
+          "evidenceGroups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/EvidenceGroup"
+            }
+          },
+          "legalSources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/LegalSource"
+            }
+          },
+          "witnessProfiles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/WitnessProfile"
+            }
+          },
+          "segmentContents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/SegmentContent"
+            }
+          },
+          "civil": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/CivilContent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "criminal": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/CriminalContent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "caseInfo": {
+                  "properties": {
+                    "caseTypeId": {
+                      "const": "civil"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "civil": {
+                  "$ref": "#/$defs/CivilContent"
+                },
+                "criminal": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "caseInfo": {
+                  "properties": {
+                    "caseTypeId": {
+                      "const": "criminal"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "civil": {
+                  "type": "null"
+                },
+                "criminal": {
+                  "$ref": "#/$defs/CriminalContent"
+                }
+              }
+            }
+          }
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$defs": {
+          "CaseInfo": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "caseId",
+              "caseTypeId",
+              "title",
+              "caseNumber",
+              "courtName",
+              "causeOfAction",
+              "subjectMatter",
+              "summary",
+              "legalEffectDisclaimer"
+            ],
+            "properties": {
+              "caseId": {
+                "$ref": "#/$defs/id"
+              },
+              "caseTypeId": {
+                "enum": [
+                  "civil",
+                  "criminal"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "caseNumber": {
+                "type": "string"
+              },
+              "courtName": {
+                "type": "string"
+              },
+              "causeOfAction": {
+                "type": "string"
+              },
+              "subjectMatter": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "legalEffectDisclaimer": {
+                "type": "string"
+              }
+            }
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "SourceDocument": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourceDocumentId",
+              "title",
+              "kind",
+              "fileName",
+              "pageCount",
+              "sha256"
+            ],
+            "properties": {
+              "sourceDocumentId": {
+                "$ref": "#/$defs/id"
+              },
+              "title": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "fileName": {
+                "type": "string"
+              },
+              "pageCount": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "sha256": {
+                "$ref": "#/$defs/hash"
+              }
+            }
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "Participant": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "participantId",
+              "role",
+              "displayName",
+              "entityType",
+              "controlType",
+              "description"
+            ],
+            "properties": {
+              "participantId": {
+                "$ref": "#/$defs/id"
+              },
+              "role": {
+                "type": "string"
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "entityType": {
+                "type": "string"
+              },
+              "controlType": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          },
+          "PartyPosition": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "positionId",
+              "sequence",
+              "participantId",
+              "text",
+              "sourceRefs"
+            ],
+            "properties": {
+              "positionId": {
+                "$ref": "#/$defs/id"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "participantId": {
+                "$ref": "#/$defs/id"
+              },
+              "text": {
+                "type": "string"
+              },
+              "sourceRefs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SourceRef"
+                }
+              }
+            }
+          },
+          "SourceRef": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourceDocumentId",
+              "pageStart",
+              "pageEnd",
+              "quote"
+            ],
+            "properties": {
+              "sourceDocumentId": {
+                "$ref": "#/$defs/id"
+              },
+              "pageStart": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "pageEnd": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "quote": {
+                "type": "string"
+              }
+            }
+          },
+          "DisputeFocus": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "focusId",
+              "sequence",
+              "text",
+              "sourceRefs"
+            ],
+            "properties": {
+              "focusId": {
+                "$ref": "#/$defs/id"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "text": {
+                "type": "string"
+              },
+              "sourceRefs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SourceRef"
+                }
+              }
+            }
+          },
+          "EvidenceGroup": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "evidenceGroupId",
+              "sequence",
+              "offeringParticipantId",
+              "name",
+              "proofPurpose",
+              "materials"
+            ],
+            "properties": {
+              "evidenceGroupId": {
+                "$ref": "#/$defs/id"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "offeringParticipantId": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string"
+              },
+              "proofPurpose": {
+                "type": "string"
+              },
+              "materials": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/EvidenceMaterial"
+                }
+              }
+            }
+          },
+          "EvidenceMaterial": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "materialId",
+              "sequence",
+              "name",
+              "source",
+              "displayText",
+              "mediaType",
+              "sourceRefs",
+              "resource"
+            ],
+            "properties": {
+              "materialId": {
+                "$ref": "#/$defs/id"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "name": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "displayText": {
+                "type": "string"
+              },
+              "mediaType": {
+                "type": "string"
+              },
+              "sourceRefs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SourceRef"
+                }
+              },
+              "resource": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/EvidenceResource"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "EvidenceResource": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "uri",
+              "mimeType",
+              "pageCount",
+              "durationSeconds",
+              "sha256"
+            ],
+            "properties": {
+              "uri": {
+                "type": "string"
+              },
+              "mimeType": {
+                "type": "string"
+              },
+              "pageCount": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "durationSeconds": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "sha256": {
+                "$ref": "#/$defs/hash"
+              }
+            }
+          },
+          "LegalSource": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "legalSourceId",
+              "title",
+              "citation",
+              "text"
+            ],
+            "properties": {
+              "legalSourceId": {
+                "$ref": "#/$defs/id"
+              },
+              "title": {
+                "type": "string"
+              },
+              "citation": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          "WitnessProfile": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "participantId",
+              "statementMaterialIds",
+              "knownFacts",
+              "uncertainties"
+            ],
+            "properties": {
+              "participantId": {
+                "$ref": "#/$defs/id"
+              },
+              "statementMaterialIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "knownFacts": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SourcedText"
+                }
+              },
+              "uncertainties": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SourcedText"
+                }
+              }
+            }
+          },
+          "SourcedText": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "sourceRefs"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "sourceRefs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SourceRef"
+                }
+              }
+            }
+          },
+          "SegmentContent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stepId",
+              "speakerRole",
+              "contentSource",
+              "text",
+              "sourceRefs"
+            ],
+            "properties": {
+              "stepId": {
+                "$ref": "#/$defs/id"
+              },
+              "speakerRole": {
+                "type": "string"
+              },
+              "contentSource": {
+                "enum": [
+                  "generated",
+                  "manual",
+                  "template"
+                ]
+              },
+              "text": {
+                "type": "string"
+              },
+              "sourceRefs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SourceRef"
+                }
+              }
+            }
+          },
+          "CivilContent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claims"
+            ],
+            "properties": {
+              "claims": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Claim"
+                }
+              }
+            }
+          },
+          "Claim": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claimId",
+              "sequence",
+              "claimantParticipantId",
+              "category",
+              "text",
+              "amount",
+              "sourceRefs"
+            ],
+            "properties": {
+              "claimId": {
+                "$ref": "#/$defs/id"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "claimantParticipantId": {
+                "$ref": "#/$defs/id"
+              },
+              "category": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "amount": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/Money"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sourceRefs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SourceRef"
+                }
+              }
+            }
+          },
+          "Money": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "currency",
+              "totalAmountFen",
+              "components"
+            ],
+            "properties": {
+              "currency": {
+                "const": "CNY"
+              },
+              "totalAmountFen": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "components": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/MoneyComponent"
+                }
+              }
+            }
+          },
+          "MoneyComponent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "amountFen"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "amountFen": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "CriminalContent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "charges"
+            ],
+            "properties": {
+              "charges": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/Charge"
+                }
+              }
+            }
+          },
+          "Charge": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "chargeId",
+              "sequence",
+              "accusedParticipantIds",
+              "crimeName",
+              "allegedFacts",
+              "prosecutionText",
+              "legalSourceIds",
+              "sourceRefs"
+            ],
+            "properties": {
+              "chargeId": {
+                "$ref": "#/$defs/id"
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "accusedParticipantIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "crimeName": {
+                "type": "string"
+              },
+              "allegedFacts": {
+                "type": "string"
+              },
+              "prosecutionText": {
+                "type": "string"
+              },
+              "legalSourceIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "sourceRefs": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/SourceRef"
+                }
+              }
+            }
+          }
+        }
+      },
+      "instructions": [
+        "按公共 CaseContent 填写 draft。民事填写 civil.claims，criminal 为 null；刑事填写 criminal.charges，civil 为 null。庭前意见放 partyPositions，固定预备正文放 segmentContents。",
+        "caseInfo.caseId/caseTypeId 取自 context。sourceDocuments 完整复制 context.sourceDocuments，仅可整理 title/kind，保留其 ID、文件名、哈希和页数。法院默认名、教学说明使用 context.defaults。",
+        "新对象使用唯一临时 ID；所有证据材料 materialId 在整案唯一，内部引用必须指向本结果中的对象。sourceDocumentId 和 stepId 使用 context 中的既有 ID，不能另编。sequence 从 1 连续编号。",
+        "只依据 documents 整理材料，区分主张、争议和已确认事实。缺失文字留空、集合用 []、可空对象用 null，并提出 blocking 问题；不编造人物、事实、金额或法律资料。sourceRefs 指向真实来源；PDF 页码取材料页码标记，非 PDF 页码为 null；生成时 quote 统一留空。",
+        "角色和请求类别使用 context.roles/claimCategories。entityType 使用 natural_person/legal_entity；controlType 使用 human/system/agent_or_human。judge/clerk 为 natural_person，clerk 为 system。mediaType 使用 document/image/video/audio/web_capture/project_file/data_export。非金额类别的 amount 为 null，未知金额也为 null。无可信受管资源时 resource 为 null。",
+        "segmentContents 逐项对应 context.requiredSegments 的 stepId/speakerRole，contentSource 为 generated；材料不足时 text 留空并提出问题。不得增加流程要求以外的环节，或生成实际发言记录、审核及发布信息。",
+        "只输出 {draft, issues}，不加解释。issues 每项仅含 severity、code、message、sourceRefs；severity 为 blocking/warning，code 匹配 ^[A-Z][A-Z0-9_]{0,63}$，message 用中文，来源引用与正文相同。无问题用 []。"
+      ]
+    },
+    "documents": [
+      {
+        "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+        "name": "附件3：第二届 康磊过失致人死亡案.pdf",
+        "text": "【PDF 第1页】\n卷宗测试摘录\n\n【PDF 第2页】\n卷宗测试摘录\n\n【PDF 第3页】\n卷宗测试摘录\n\n【PDF 第4页】\n卷宗测试摘录\n\n【PDF 第5页】\n卷宗测试摘录\n\n【PDF 第6页】\n卷宗测试摘录\n\n【PDF 第7页】\n卷宗测试摘录\n\n【PDF 第8页】\n卷宗测试摘录\n\n【PDF 第9页】\n卷宗测试摘录\n\n【PDF 第10页】\n卷宗测试摘录\n\n【PDF 第11页】\n卷宗测试摘录\n\n【PDF 第12页】\n卷宗测试摘录\n\n【PDF 第13页】\n卷宗测试摘录\n\n【PDF 第14页】\n卷宗测试摘录\n\n【PDF 第15页】\n卷宗测试摘录\n\n【PDF 第16页】\n卷宗测试摘录\n\n【PDF 第17页】\n卷宗测试摘录\n\n【PDF 第18页】\n卷宗测试摘录\n\n【PDF 第19页】\n卷宗测试摘录\n\n【PDF 第20页】\n卷宗测试摘录\n\n【PDF 第21页】\n卷宗测试摘录\n\n【PDF 第22页】\n卷宗测试摘录\n\n【PDF 第23页】\n卷宗测试摘录\n\n【PDF 第24页】\n卷宗测试摘录\n\n【PDF 第25页】\n卷宗测试摘录\n\n【PDF 第26页】\n卷宗测试摘录\n\n【PDF 第27页】\n卷宗测试摘录\n\n【PDF 第28页】\n卷宗测试摘录\n\n【PDF 第29页】\n卷宗测试摘录\n\n【PDF 第30页】\n卷宗测试摘录\n\n【PDF 第31页】\n卷宗测试摘录\n\n【PDF 第32页】\n卷宗测试摘录\n\n【PDF 第33页】\n卷宗测试摘录\n\n【PDF 第34页】\n卷宗测试摘录\n\n【PDF 第35页】\n卷宗测试摘录\n\n【PDF 第36页】\n卷宗测试摘录\n\n【PDF 第37页】\n卷宗测试摘录\n\n【PDF 第38页】\n卷宗测试摘录\n\n【PDF 第39页】\n卷宗测试摘录\n\n【PDF 第40页】\n卷宗测试摘录\n\n【PDF 第41页】\n卷宗测试摘录\n\n【PDF 第42页】\n卷宗测试摘录\n\n【PDF 第43页】\n卷宗测试摘录\n\n【PDF 第44页】\n卷宗测试摘录\n\n【PDF 第45页】\n卷宗测试摘录\n\n【PDF 第46页】\n卷宗测试摘录\n\n【PDF 第47页】\n卷宗测试摘录\n\n【PDF 第48页】\n卷宗测试摘录\n\n【PDF 第49页】\n卷宗测试摘录\n\n【PDF 第50页】\n卷宗测试摘录\n\n【PDF 第51页】\n卷宗测试摘录\n\n【PDF 第52页】\n卷宗测试摘录\n\n【PDF 第53页】\n卷宗测试摘录\n\n【PDF 第54页】\n卷宗测试摘录\n\n【PDF 第55页】\n卷宗测试摘录\n\n【PDF 第56页】\n卷宗测试摘录\n\n【PDF 第57页】\n卷宗测试摘录\n\n【PDF 第58页】\n卷宗测试摘录"
+      },
+      {
+        "sourceDocumentId": "f0bee3178a544c99935655f402317221",
+        "name": "教学模拟起诉书草案.md",
+        "text": "# 康磊案教学模拟起诉书草案\n\n本文件由竞赛赛题卷宗编写，供虚拟法庭训练。原卷宗没有检察机关正式起诉书；本文件不是原始证据，也不具有司法效力。使用前须由课程负责人核对并批准。\n\n公诉机关：三江市平原区人民检察院（赛题设定）  \n被告人：康磊  \n指控罪名：过失致人死亡罪\n\n## 拟宣读的指控\n\n公诉机关指控：2012 年 5 月 24 日晚，穆辉饮酒后在刘家大堰一带与多人发生冲突，持从发廊取得的理发剪与摩托车司机等人纠缠。康磊在路口接近现场后与穆辉发生冲突，拿起水果摊旁的方木凳击打穆辉。侦查机关的起诉意见书称，康磊追赶并用凳向穆辉背部击打二、三下，穆辉继续跑动后倒地，送医抢救无效死亡。上述过程、击打部位和次数仍需结合康磊供述及证人证言在庭审中查明。\n\n法医病理检查报告认为可排除外力作用直接导致死亡，提出心脏肥大、损伤、饮酒和纠纷中情绪激动等多因素作用下发生急性心功能衰竭的意见。补充鉴定将头部损伤列为因素之一，但同一页分析说明记载的参与度为 25%～30%，结论记载的参与度为 20%～30%。公诉方主张康磊的行为与死亡结果存在刑法上的关联，并应当预见继续击打可能造成危害结果；这一主张须经举证、质证和法庭评议，不视为已查明事实。\n\n公诉方拟依据《中华人民共和国刑法》（2011 年修正）第十五条、第二百三十三条提出指控，请模拟法庭根据庭审查明的事实和有效证据评议。被告人是否属于正当防卫、死亡原因及因果关系、主观过失是否成立，均由庭审讨论，不在本教学草案中预断。\n\n## 原卷宗核对位置\n\n- 赛题说明及控辩立场：PDF 物理第 4 页。\n- 侦查机关起诉意见书：PDF 物理第 5 页。\n- 康磊两次讯问笔录：PDF 物理第 6～8 页。\n- 法医病理检查报告：PDF 物理第 13～14 页。\n- 法医病理补充鉴定书：PDF 物理第 23 页。\n- 赵彬补充询问笔录：PDF 物理第 29 页。\n- 张根柏两次询问笔录：PDF 物理第 46～48 页。\n\n文中“公诉方主张”是教学演示立场，不替代原卷宗或课程负责人的审核。\n"
+      }
+    ],
+    "context": {
+      "draftId": "0b87f9f8-bc97-4613-9a61-dc38d1b7981f",
+      "caseId": "afe0e5e3-6fa7-49ce-83fd-c8735feb1740",
+      "caseTypeId": "criminal",
+      "courtTypeId": "criminal",
+      "procedureId": "criminal-first-instance",
+      "procedureRevisionId": "5bbaa2fdf99b407e99c92769d84f73bc",
+      "procedureSha256": "72aa2273d08c462faea6612b957dc345da0906463de2c7c3397b308023ed8357",
+      "draftContentSha256": "7101863f120f78bdb98f713edf8a47581a77fabe064ef8762f36d617de265bff",
+      "draftUpdatedAtUtc": "2026-12-01T21:24:21.7103789+00:00",
+      "contractSha256": "9854fbfaca5663eaa148e4d3a4cd1aade9e094dc4dca73cab301b1e0f9a240fc",
+      "sourceDocuments": [
+        {
+          "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+          "title": "附件3：第二届 康磊过失致人死亡案",
+          "kind": "original",
+          "fileName": "附件3：第二届 康磊过失致人死亡案.pdf",
+          "pageCount": 58,
+          "sha256": "e218c8f597dad985ee90872bcc1a994b50527dd62c5657f5f7a934d0dd2c35de"
+        },
+        {
+          "sourceDocumentId": "f0bee3178a544c99935655f402317221",
+          "title": "教学模拟起诉书草案",
+          "kind": "teaching_supplement",
+          "fileName": "教学模拟起诉书草案.md",
+          "pageCount": null,
+          "sha256": "9a8c4324f7f6c5af39c68c5e391f98fe3b8ee493900feccdb51c89946c5abd79"
+        }
+      ],
+      "roles": [
+        {
+          "roleId": "accused",
+          "displayName": "被告人"
+        },
+        {
+          "roleId": "clerk",
+          "displayName": "书记员"
+        },
+        {
+          "roleId": "defense_counsel",
+          "displayName": "辩护人"
+        },
+        {
+          "roleId": "judge",
+          "displayName": "审判长"
+        },
+        {
+          "roleId": "prosecutor",
+          "displayName": "公诉人"
+        },
+        {
+          "roleId": "witness",
+          "displayName": "证人"
+        }
+      ],
+      "requiredRoles": [
+        "judge",
+        "prosecutor",
+        "defense_counsel",
+        "accused",
+        "clerk"
+      ],
+      "requiredSegments": [
+        {
+          "stepId": "fdfe8ea1-f363-592d-867f-14b7482ae5a2",
+          "name": "宣读起诉书",
+          "speakerRole": "prosecutor",
+          "instruction": "根据经审核的起诉书及案卷材料生成宣读起诉书正文。"
+        },
+        {
+          "stepId": "852a91bc-f1aa-5d47-b177-a5df4da7cdfa",
+          "name": "被告人回应",
+          "speakerRole": "accused",
+          "instruction": "根据被告人的庭前立场生成对起诉书的回应。"
+        },
+        {
+          "stepId": "4739926d-0a04-57cf-8482-aa96a81eeef9",
+          "name": "辩护人回应",
+          "speakerRole": "defense_counsel",
+          "instruction": "根据辩方庭前立场生成对起诉书的回应。"
+        },
+        {
+          "stepId": "82a2d22f-a204-50ab-bfd4-3e02381551f5",
+          "name": "被告人陈述",
+          "speakerRole": "accused",
+          "instruction": "根据被告人庭前立场生成最后陈述，不得加入材料以外的事实。"
+        }
+      ],
+      "claimCategories": [
+        {
+          "category": "cease_infringement",
+          "displayName": "停止侵权",
+          "amountRequired": false
+        },
+        {
+          "category": "litigation_costs",
+          "displayName": "诉讼费用负担",
+          "amountRequired": false
+        },
+        {
+          "category": "monetary_compensation",
+          "displayName": "金钱赔偿",
+          "amountRequired": true
+        },
+        {
+          "category": "public_apology",
+          "displayName": "公开赔礼道歉",
+          "amountRequired": false
+        },
+        {
+          "category": "repayment_of_principal",
+          "displayName": "返还本金",
+          "amountRequired": true
+        }
+      ],
+      "defaults": {
+        "courtName": "测试配置法院",
+        "legalEffectDisclaimer": "测试配置的教学说明"
+      }
+    }
+  },
+  "response": {
+    "draft": {
+      "caseInfo": {
+        "caseId": "afe0e5e3-6fa7-49ce-83fd-c8735feb1740",
+        "caseTypeId": "criminal",
+        "title": "康磊过失致人死亡案",
+        "caseNumber": "教学模拟-康磊-001",
+        "courtName": "虚拟人民法院",
+        "causeOfAction": "过失致人死亡罪（赛题指控）",
+        "subjectMatter": "康磊过失致人死亡案教学演示",
+        "summary": "2014年模拟法庭赛题以2012年穆辉死亡事件为背景。控方指控康磊过失致人死亡，康磊否认犯罪，辩护方认为不构罪。持剪刀冲突、持凳击打的经过，头部损伤来源、多因素死因、因果关系及正当防卫均须在庭审中调查。",
+        "legalEffectDisclaimer": "仅供教学模拟，不产生司法效力；起诉书是标明来源的教学补充草案。"
+      },
+      "sourceDocuments": [
+        {
+          "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+          "title": "附件3：第二届 康磊过失致人死亡案",
+          "kind": "original",
+          "fileName": "附件3：第二届 康磊过失致人死亡案.pdf",
+          "pageCount": 58,
+          "sha256": "e218c8f597dad985ee90872bcc1a994b50527dd62c5657f5f7a934d0dd2c35de"
+        },
+        {
+          "sourceDocumentId": "f0bee3178a544c99935655f402317221",
+          "title": "教学模拟起诉书草案",
+          "kind": "teaching_supplement",
+          "fileName": "教学模拟起诉书草案.md",
+          "pageCount": null,
+          "sha256": "9a8c4324f7f6c5af39c68c5e391f98fe3b8ee493900feccdb51c89946c5abd79"
+        }
+      ],
+      "participants": [
+        {
+          "participantId": "c06972ea-601f-5312-bd6a-8f58db84f78c",
+          "role": "judge",
+          "displayName": "审判长",
+          "entityType": "natural_person",
+          "controlType": "agent_or_human",
+          "description": "模拟审判长，具体姓名由训练角色决定。"
+        },
+        {
+          "participantId": "d302fefb-835b-57da-825a-f5e24bbe10ec",
+          "role": "clerk",
+          "displayName": "书记员",
+          "entityType": "natural_person",
+          "controlType": "system",
+          "description": "系统表演的模拟书记员。"
+        },
+        {
+          "participantId": "88cf1bd1-bb2f-59ef-8aaf-a59b3053f061",
+          "role": "prosecutor",
+          "displayName": "公诉人",
+          "entityType": "natural_person",
+          "controlType": "agent_or_human",
+          "description": "三江市平原区人民检察院公诉方教学角色，姓名由训练角色决定。"
+        },
+        {
+          "participantId": "5c6b4e57-be6d-5af5-b46f-173eb9629585",
+          "role": "defense_counsel",
+          "displayName": "辩护人",
+          "entityType": "natural_person",
+          "controlType": "agent_or_human",
+          "description": "康磊辩护方教学角色，姓名由训练角色决定。"
+        },
+        {
+          "participantId": "0722374e-e6cc-5d0e-8672-c31a7987c1cc",
+          "role": "accused",
+          "displayName": "康磊",
+          "entityType": "natural_person",
+          "controlType": "agent_or_human",
+          "description": "赛题被告人；卷宗身份日期记载不一致，不在训练中预断。"
+        },
+        {
+          "participantId": "71723c0f-4b09-56f3-b2f9-fe4f24e01680",
+          "role": "witness",
+          "displayName": "张根柏",
+          "entityType": "natural_person",
+          "controlType": "system",
+          "description": "社区安保队员，两次询问笔录的观察范围及差异构成询问重点。"
+        }
+      ],
+      "partyPositions": [
+        {
+          "positionId": "534b5f8d-20ad-5bb9-80c3-72b9f99de68b",
+          "sequence": 1,
+          "participantId": "88cf1bd1-bb2f-59ef-8aaf-a59b3053f061",
+          "text": "公诉方主张康磊持凳追击、连续击打与穆辉死亡存在刑法上的联系，且应预见继续击打可能造成危害结果。此为待证明指控。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 4,
+              "pageEnd": 5,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 23,
+              "pageEnd": 23,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 29,
+              "pageEnd": 29,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "positionId": "09fea201-0c39-558e-a224-0b95ca581b87",
+          "sequence": 2,
+          "participantId": "5c6b4e57-be6d-5af5-b46f-173eb9629585",
+          "text": "辩护方认为康磊不构成所指控罪名，要求调查穆辉持剪刀攻击、康磊击打时的防卫情境，及原法医报告排除外力直接致死、多因素死因与损伤归属等问题。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 4,
+              "pageEnd": 4,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 6,
+              "pageEnd": 8,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 13,
+              "pageEnd": 14,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 23,
+              "pageEnd": 23,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "positionId": "a2894cc0-082b-5bae-96e7-36a1c2d51f58",
+          "sequence": 3,
+          "participantId": "0722374e-e6cc-5d0e-8672-c31a7987c1cc",
+          "text": "康磊辩称自己没有犯法；两次讯问笔录中均称穆辉持剪刀攻击并追赶自己，自己以方木凳还击。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 4,
+              "pageEnd": 4,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 6,
+              "pageEnd": 8,
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "disputeFocuses": [
+        {
+          "focusId": "38c71c8f-6b06-5d78-b4da-13eeb44894b1",
+          "sequence": 1,
+          "text": "穆辉持剪刀攻击是否仍在进行，康磊追赶和持凳击打的时机、次数、部位及防卫边界",
+          "sourceRefs": []
+        },
+        {
+          "focusId": "c025df09-f056-5ca9-9800-7c2572c89c5f",
+          "sequence": 2,
+          "text": "穆辉头面部与其他损伤的形成时间、致伤工具及是否能归于康磊的击打",
+          "sourceRefs": []
+        },
+        {
+          "focusId": "6cbc35d9-316c-5431-8d5d-77c0483a481a",
+          "sequence": 3,
+          "text": "心脏肥大、损伤、饮酒和奔跑等因素与急性心功能衰竭的关系，以及两份鉴定意见的差异",
+          "sourceRefs": []
+        },
+        {
+          "focusId": "cfd1b5fa-8e1d-56ef-81ad-5961b22d49d6",
+          "sequence": 4,
+          "text": "康磊行为与穆辉死亡的因果关系、可预见性及过失致人死亡罪构成",
+          "sourceRefs": []
+        },
+        {
+          "focusId": "301445aa-2ba7-55d1-8379-3a7dc5c84d2b",
+          "sequence": 5,
+          "text": "张根柏、贺明等证言的观察距离、亲见范围与前后陈述差异",
+          "sourceRefs": []
+        }
+      ],
+      "evidenceGroups": [
+        {
+          "sequence": 1,
+          "name": "控方事发经过材料",
+          "proofPurpose": "证明持凳冲突、追击及被害人倒地经过；目录收录不代表庭审已采信。",
+          "evidenceGroupId": "07a52fb8-03a7-5501-a406-57a1521f673d",
+          "offeringParticipantId": "88cf1bd1-bb2f-59ef-8aaf-a59b3053f061",
+          "materials": [
+            {
+              "sequence": 1,
+              "name": "侦查机关起诉意见书",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "起诉意见书记载康磊持方凳追赶并向穆辉背部击打二、三下，穆辉继续跑动后倒地；该叙述属于侦查机关意见。",
+              "mediaType": "document",
+              "materialId": "182add94-6b9a-5e06-9a65-d19f66d2c34d",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 5,
+                  "pageEnd": 5,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "sequence": 2,
+              "name": "赵彬2012年10月21日询问笔录",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "赵彬称康磊从穆辉后方连续打了两三凳，穆辉随后倒地；其认为面部伤可能由倒地形成。",
+              "mediaType": "document",
+              "materialId": "9eb5f0b9-70e3-5ba2-8141-e63c58c83f37",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 29,
+                  "pageEnd": 29,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "sequence": 3,
+              "name": "杜成2012年5月25日询问笔录",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "杜成称穆辉从发廊工具箱拿走牙剪，之后持剪刀离开；其未见后续康磊与穆辉冲突。",
+              "mediaType": "document",
+              "materialId": "35d54f49-07f7-5e6a-ae22-4a92f2a39a8c",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 50,
+                  "pageEnd": 51,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "sequence": 2,
+          "name": "尸检与病理鉴定材料",
+          "proofPurpose": "讨论损伤、死因、鉴定限制及补充鉴定内部表述差异。",
+          "evidenceGroupId": "4f25918c-e323-5f16-85f0-1cb4a6d9e7f2",
+          "offeringParticipantId": "88cf1bd1-bb2f-59ef-8aaf-a59b3053f061",
+          "materials": [
+            {
+              "sequence": 1,
+              "name": "公安法医伤情鉴定书",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "鉴定书记载头面部挫裂伤，并将头面部损伤评为轻微伤；未对具体致伤者作出归属认定。",
+              "mediaType": "document",
+              "materialId": "662659f5-2e4d-5144-af64-6e689350de84",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 12,
+                  "pageEnd": 12,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "sequence": 2,
+              "name": "康诺法医病理检查报告",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "报告记载心脏肥大、血酒精浓度97.05mg/100ml等检查结果；排除外力作用直接导致死亡，提出多因素作用下急性心功能衰竭的意见。",
+              "mediaType": "document",
+              "materialId": "b0aa29f5-8470-51ba-9722-054ff9fd63fe",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 13,
+                  "pageEnd": 14,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "sequence": 3,
+              "name": "公安刑事技术鉴定书",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "尸检记录列出头面部、上肢及膝部损伤；致伤工具推断涉及钝器，死因结论引用康诺报告及补充鉴定。",
+              "mediaType": "document",
+              "materialId": "dd2c45f0-2d11-577f-9a35-39058e8f5c15",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 15,
+                  "pageEnd": 16,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "sequence": 4,
+              "name": "康诺法医病理补充鉴定书",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "补充鉴定将头部损伤列为多因素之一；同页分析说明记载参与度25%～30%，结论记载20%～30%，须在庭审中核对。",
+              "mediaType": "document",
+              "materialId": "aac458af-cd60-54cc-ac19-0d9367de567e",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 23,
+                  "pageEnd": 23,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "sequence": 3,
+          "name": "张根柏两次证言",
+          "proofPurpose": "核对亲见范围、观察距离、持凳者行为及两次陈述差异；证人是否出庭由法官调度。",
+          "evidenceGroupId": "62a99d90-a0d8-5d32-b056-2f8312bf8f01",
+          "offeringParticipantId": "88cf1bd1-bb2f-59ef-8aaf-a59b3053f061",
+          "materials": [
+            {
+              "sequence": 1,
+              "name": "张根柏2012年5月25日询问笔录",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "张根柏称看到赤膊男子追打少年、后来倒在路上；对其如何倒地回答未看见。",
+              "mediaType": "document",
+              "materialId": "796065fc-96f3-506a-9deb-c114b50f6a07",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 46,
+                  "pageEnd": 46,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "sequence": 2,
+              "name": "张根柏2012年10月19日询问笔录",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "张根柏后称约60米外见路口冲突，约20米外见一男子持凳追击并向赤膊男子背部挥去，但未看清是否击中；解释先前未说是怕添麻烦。",
+              "mediaType": "document",
+              "materialId": "dfcdf1cd-02a6-5f37-a0d5-3c971c60115d",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 47,
+                  "pageEnd": 48,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "sequence": 4,
+          "name": "辩方供述及旁证",
+          "proofPurpose": "调查持剪刀攻击、防卫情境、他人亲见范围、损伤归属及证言差异。",
+          "evidenceGroupId": "a8b207b9-623d-5c4c-96b3-0d4fd508021d",
+          "offeringParticipantId": "5c6b4e57-be6d-5af5-b46f-173eb9629585",
+          "materials": [
+            {
+              "sequence": 1,
+              "name": "康磊2012年5月24日至25日讯问笔录",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "康磊称穆辉持剪刀划伤其手并持续追赶，自己持凳击打三次；称记不清具体击中部位，第三次感觉是右肩。",
+              "mediaType": "document",
+              "materialId": "55d4a912-d59d-56a8-9d1f-63edf43eecc9",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 6,
+                  "pageEnd": 7,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "sequence": 2,
+              "name": "康磊2013年2月2日讯问笔录",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "康磊后称三次击打主要在背部和肩部，穆辉倒地后爬起跑了几米又趴下；与首次笔录的部位表述须核对。",
+              "mediaType": "document",
+              "materialId": "ca6db16c-5da0-51f8-ab7d-451de18271f0",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 8,
+                  "pageEnd": 8,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "sequence": 3,
+              "name": "钱承两次询问笔录",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "钱承见穆辉持剪刀攻击并划伤康磊，康磊取凳之后的击打过程未亲见；后续版本同时转述康磊及围观者说法。",
+              "mediaType": "document",
+              "materialId": "e80e0489-b052-5109-ba1e-256b041ed8e6",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 35,
+                  "pageEnd": 37,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "sequence": 4,
+              "name": "冯新梅两次询问笔录",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "冯新梅未见康磊击打穆辉，称取回的木凳无损坏、未见血迹；对冲突前观察的表述前后也有差异。",
+              "mediaType": "document",
+              "materialId": "cf67eab5-d6e2-505b-a4d2-8fa9ead9c112",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 30,
+                  "pageEnd": 32,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "sequence": 5,
+              "name": "贺明三次询问笔录",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "贺明称看到穆辉追打少年，后未亲见其倒地经过；2012年10月笔录称不知道张根柏是否看见倒地。",
+              "mediaType": "document",
+              "materialId": "4fc20df5-837f-5466-9801-cf4db0c08cf6",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 52,
+                  "pageEnd": 56,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "sequence": 5,
+          "name": "鉴定与补充侦查过程",
+          "proofPurpose": "讨论补充鉴定形成过程与鉴定意见可采性，不以程序材料直接证明死亡原因。",
+          "evidenceGroupId": "42ee924f-cc07-5cb4-8465-20b0a012b869",
+          "offeringParticipantId": "5c6b4e57-be6d-5af5-b46f-173eb9629585",
+          "materials": [
+            {
+              "sequence": 1,
+              "name": "检察机关补充侦查决定书",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "检察机关以事实不清、证据不足为由退回补充侦查；具体争点仍以庭审证据为准。",
+              "mediaType": "document",
+              "materialId": "511e7ba8-18ec-59b2-9513-0d90194e05b1",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 22,
+                  "pageEnd": 22,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "sequence": 2,
+              "name": "公安机关情况说明",
+              "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+              "displayText": "情况说明记载补充鉴定的委托和重新聘请原鉴定人的经过，可用于询问鉴定程序。",
+              "mediaType": "document",
+              "materialId": "e440a8ac-1924-5b44-925f-841133982614",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 24,
+                  "pageEnd": 24,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        }
+      ],
+      "legalSources": [
+        {
+          "legalSourceId": "03af7646-4d3c-5353-8548-9a1c741f4af5",
+          "title": "过失犯罪",
+          "citation": "《中华人民共和国刑法》（2011年修正）第十五条",
+          "text": "应当预见自己的行为可能发生危害社会的结果，因为疏忽大意而没有预见，或者已经预见而轻信能够避免，以致发生这种结果的，是过失犯罪。过失犯罪，法律有规定的才负刑事责任。"
+        },
+        {
+          "legalSourceId": "107a5412-22bd-5008-b913-5d63aa54acf1",
+          "title": "不可抗力和意外事件",
+          "citation": "《中华人民共和国刑法》（2011年修正）第十六条",
+          "text": "行为在客观上虽然造成了损害结果，但是不是出于故意或者过失，而是由于不能抗拒或者不能预见的原因所引起的，不是犯罪。"
+        },
+        {
+          "legalSourceId": "30615cd2-8bab-557d-b4f2-65e4882b6024",
+          "title": "正当防卫",
+          "citation": "《中华人民共和国刑法》（2011年修正）第二十条",
+          "text": "为了使国家、公共利益、本人或者他人的人身、财产和其他权利免受正在进行的不法侵害，而采取的制止不法侵害的行为，对不法侵害人造成损害的，属于正当防卫，不负刑事责任。正当防卫明显超过必要限度造成重大损害的，应当负刑事责任，但是应当减轻或者免除处罚。对正在进行行凶、杀人、抢劫、强奸、绑架以及其他严重危及人身安全的暴力犯罪，采取防卫行为，造成不法侵害人伤亡的，不属于防卫过当，不负刑事责任。"
+        },
+        {
+          "legalSourceId": "6d8b9f84-b482-5f04-85fa-85d7d68fb953",
+          "title": "过失致人死亡",
+          "citation": "《中华人民共和国刑法》（2011年修正）第二百三十三条",
+          "text": "过失致人死亡的，处三年以上七年以下有期徒刑；情节较轻的，处三年以下有期徒刑。本法另有规定的，依照规定。"
+        }
+      ],
+      "witnessProfiles": [
+        {
+          "participantId": "71723c0f-4b09-56f3-b2f9-fe4f24e01680",
+          "statementMaterialIds": [
+            "796065fc-96f3-506a-9deb-c114b50f6a07",
+            "dfcdf1cd-02a6-5f37-a0d5-3c971c60115d"
+          ],
+          "knownFacts": [
+            {
+              "text": "张根柏称自己和贺明值班巡逻，曾见赤膊男子追打一名少年，并随警员到发廊寻找该男子。",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 46,
+                  "pageEnd": 47,
+                  "quote": ""
+                }
+              ]
+            },
+            {
+              "text": "第一次询问时，张根柏回答未看见赤膊男子如何倒地。",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 46,
+                  "pageEnd": 46,
+                  "quote": ""
+                }
+              ]
+            },
+            {
+              "text": "第二次询问时，他称从约60米外看到路口有人冲突，从约20米外看到一男子持凳向赤膊男子背部挥去，未看清是否击中。",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 47,
+                  "pageEnd": 47,
+                  "quote": ""
+                }
+              ]
+            },
+            {
+              "text": "他解释两次陈述不同，是因为第一次怕添麻烦。",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 47,
+                  "pageEnd": 48,
+                  "quote": ""
+                }
+              ]
+            }
+          ],
+          "uncertainties": [
+            {
+              "text": "未亲见法医意义上的致命损伤形成，也不能据自己的观察判断死因。",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 46,
+                  "pageEnd": 48,
+                  "quote": ""
+                }
+              ]
+            },
+            {
+              "text": "第二次陈述未看清凳子是否击中，也未直接辨认持凳男子身份。",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 47,
+                  "pageEnd": 47,
+                  "quote": ""
+                }
+              ]
+            },
+            {
+              "text": "第一次否认看见倒地过程与第二次描述存在差异，须由庭审询问核对可信度。",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                  "pageStart": 46,
+                  "pageEnd": 48,
+                  "quote": ""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "segmentContents": [
+        {
+          "stepId": "fdfe8ea1-f363-592d-867f-14b7482ae5a2",
+          "speakerRole": "prosecutor",
+          "contentSource": "manual",
+          "text": "公诉机关指控：2012年5月24日晚，穆辉饮酒后持理发剪与多人发生冲突。康磊与穆辉在刘家大堰路口发生冲突后拿起方木凳。侦查机关起诉意见书称，康磊追赶并向穆辉背部击打二、三下，穆辉继续跑动后倒地，送医抢救无效死亡。法医病理材料提出心脏肥大、身体损伤、饮酒和情绪激动等多因素作用下急性心功能衰竭的意见。公诉方主张康磊的行为与死亡结果具有刑法上的关联，其继续击打时对危害结果存在应当预见的过失，涉嫌构成过失致人死亡罪。击打经过、死因、因果关系及防卫问题，请法庭经调查和辩论后评议。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f0bee3178a544c99935655f402317221",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 4,
+              "pageEnd": 5,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 23,
+              "pageEnd": 23,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "852a91bc-f1aa-5d47-b177-a5df4da7cdfa",
+          "speakerRole": "accused",
+          "contentSource": "manual",
+          "text": "康磊辩称自己没有犯法；两次讯问笔录中均称穆辉持剪刀攻击并追赶自己，自己以方木凳还击。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 4,
+              "pageEnd": 4,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 6,
+              "pageEnd": 8,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "4739926d-0a04-57cf-8482-aa96a81eeef9",
+          "speakerRole": "defense_counsel",
+          "contentSource": "manual",
+          "text": "辩护方认为康磊不构成所指控罪名，要求调查穆辉持剪刀攻击、康磊击打时的防卫情境，及原法医报告排除外力直接致死、多因素死因与损伤归属等问题。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 4,
+              "pageEnd": 4,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 6,
+              "pageEnd": 8,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 13,
+              "pageEnd": 14,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 23,
+              "pageEnd": 23,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "82a2d22f-a204-50ab-bfd4-3e02381551f5",
+          "speakerRole": "accused",
+          "contentSource": "manual",
+          "text": "康磊辩称自己没有犯法；两次讯问笔录中均称穆辉持剪刀攻击并追赶自己，自己以方木凳还击。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 4,
+              "pageEnd": 4,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+              "pageStart": 6,
+              "pageEnd": 8,
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "civil": null,
+      "criminal": {
+        "charges": [
+          {
+            "chargeId": "7c69ddbc-1490-5a07-b399-08d6d361874f",
+            "sequence": 1,
+            "accusedParticipantIds": [
+              "0722374e-e6cc-5d0e-8672-c31a7987c1cc"
+            ],
+            "crimeName": "过失致人死亡罪",
+            "allegedFacts": "控方主张康磊在穆辉离开路口后继续持方木凳追击、击打；穆辉随后倒地并死亡。具体击打次数、部位、损伤来源和与死亡的因果关系均有争议。",
+            "prosecutionText": "公诉机关指控：2012年5月24日晚，穆辉饮酒后持理发剪与多人发生冲突。康磊与穆辉在刘家大堰路口发生冲突后拿起方木凳。侦查机关起诉意见书称，康磊追赶并向穆辉背部击打二、三下，穆辉继续跑动后倒地，送医抢救无效死亡。法医病理材料提出心脏肥大、身体损伤、饮酒和情绪激动等多因素作用下急性心功能衰竭的意见。公诉方主张康磊的行为与死亡结果具有刑法上的关联，其继续击打时对危害结果存在应当预见的过失，涉嫌构成过失致人死亡罪。击打经过、死因、因果关系及防卫问题，请法庭经调查和辩论后评议。",
+            "legalSourceIds": [
+              "03af7646-4d3c-5353-8548-9a1c741f4af5",
+              "6d8b9f84-b482-5f04-85fa-85d7d68fb953"
+            ],
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                "pageStart": 4,
+                "pageEnd": 5,
+                "quote": ""
+              },
+              {
+                "sourceDocumentId": "81ff7e1035004f4da7e6548f67dea234",
+                "pageStart": 23,
+                "pageEnd": 23,
+                "quote": ""
+              },
+              {
+                "sourceDocumentId": "f0bee3178a544c99935655f402317221",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "TEACHING_REVIEW",
+        "message": "教学资料待课程负责人核定。",
+        "sourceRefs": []
+      }
+    ]
+  }
+}

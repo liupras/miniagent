@@ -36,7 +36,7 @@ from app.services.virtual_court import (
 )
 
 
-ENDPOINT = "/api/v1/integrations/virtual-court/case-drafts/generate"
+ENDPOINT = "/api/v1/integrations/virtual-court/common/case-drafts/generate"
 HEADERS = {"Authorization": "Bearer test-only"}
 FIXTURE = json.loads((Path(__file__).parent / "fixtures/case_draft_v1/civil-contract-v1.json").read_text(encoding="utf-8"))
 REQUEST, RESPONSE = FIXTURE["request"], FIXTURE["response"]
@@ -79,10 +79,11 @@ def test_http_contract_and_internal_authentication():
     assert client(service).post(ENDPOINT, json=REQUEST).status_code == 401
     response = client(service).post(ENDPOINT, headers=HEADERS, json=REQUEST)
     assert response.status_code == 200, response.text
-    assert response.json()["issues"][0]["severity"] == "blocking"
-    assert service.calls[0].documents[2].name == "费用.md"
-    assert service.calls[0].draftContract.contractId == "civil-case-draft-v1"
+    assert response.json()["issues"][0]["severity"] == "warning"
+    assert service.calls[0].documents[2].name == REQUEST["documents"][2]["name"]
+    assert service.calls[0].draftContract.contractId == "unified-case-draft-v1"
     assert client(service).post(ENDPOINT, headers=HEADERS, json=dict(REQUEST, caseId="x")).status_code == 422
+    assert client(service).post(ENDPOINT.replace("/common/", "/"), headers=HEADERS, json=REQUEST).status_code == 404
     assert len(service.calls) == 1
 
 
@@ -115,7 +116,7 @@ def test_http_rejects_bad_json_schema_and_oversize_body():
         "draftContract", "documents", "context"
     }
     bad = copy.deepcopy(REQUEST)
-    bad["draftContract"]["draftSchema"]["properties"]["summary"] = {"$ref": "https://example.com/remote"}
+    bad["draftContract"]["draftSchema"]["properties"]["caseInfo"] = {"$ref": "https://example.com/remote"}
     assert client().post(ENDPOINT, headers=HEADERS, json=bad).status_code == 422
     assert client().post(ENDPOINT, headers=HEADERS, content=b" " * 1_048_577).status_code == 422
     assert not any(route.path.endswith("/cases/civil/draft/generate") for route in router.routes)
@@ -168,7 +169,7 @@ async def test_service_uses_generic_agent_and_repairs_once():
     runner = Runner(["{}", json.dumps(RESPONSE, ensure_ascii=False)])
     factory = Factory(runner)
     result = await CaseDraftService(factory).generate(request)
-    assert result.draft["plaintiff"]["name"] == "林某"
+    assert result.draft["caseInfo"]["caseTypeId"] == "civil"
     assert factory.names == ["virtual_court_common_case_draft_generator"]
     assert len(runner.calls) == 2
     assert runner.calls[0]["preserve_context"] is True

@@ -30,10 +30,6 @@ def civil_request(body: ParticipantInteractionRequest, *, speech: bool):
     )
     if any(key not in state for key in required_state):
         _invalid("incomplete civil interaction")
-    turn = state["activeTurn"]
-    if isinstance(turn, dict):
-        turn = {key: value for key, value in turn.items()
-                if key != "requiresEvidenceGroupIds"}
     records = []
     for record in body.records:
         if "participantId" not in record or "speakerId" in record:
@@ -43,8 +39,7 @@ def civil_request(body: ParticipantInteractionRequest, *, speech: bool):
     data = {
         "investigation_id": body.investigationId,
         "case_context": body.caseContext,
-        "investigation": {**{key: state[key] for key in required_state},
-                          "activeTurn": turn},
+        "investigation": {key: state[key] for key in required_state},
         "records": records,
         "participant_id": body.targetParticipantId,
         **({"turn_id": body.turnId} if speech else
