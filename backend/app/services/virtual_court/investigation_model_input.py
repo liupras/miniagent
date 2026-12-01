@@ -12,43 +12,11 @@ from app.schemas.integrations.virtual_court.investigation import (
 
 
 def _common(request):
-    context = request.case_context
     return {
-        "case_context": {
-            "summary": context.summary,
-            "participants": [
-                {"participantId": item.participantId, "displayName": item.displayName}
-                for item in context.participants
-            ],
-            "positions": [
-                {"participantId": item.participantId, "text": item.text}
-                for item in context.positions
-            ],
-            "topics": [
-                {"topicId": item.topicId, "text": item.text}
-                for item in context.topics
-            ],
-            "evidenceGroups": [
-                {
-                    "offeringParticipantId": item.offeringParticipantId,
-                    "name": item.name,
-                    "proofPurpose": item.proofPurpose,
-                    "materials": list(item.materials),
-                }
-                for item in context.evidenceGroups
-            ],
-        },
-        "records": [
-            {
-                "speakerId": item.speakerId,
-                "kind": item.kind,
-                "text": item.text,
-                **({"topicId": item.topicId} if item.topicId is not None else {}),
-                **({"speechKind": item.speechKind} if item.speechKind is not None else {}),
-            }
-            for item in request.records
-        ],
+        "caseContent": request.caseContent,
+        "speechRecords": [r.model_dump(mode="json") for r in request.speechRecords],
     }
+
 
 
 def build_intent_model_input(request: ParticipantIntentRequest) -> dict:

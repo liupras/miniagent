@@ -4,7 +4,9 @@
     "status": "ready",
     "decisionRevision": 7,
     "currentTopicId": "topic_authorization",
-    "displayedEvidenceGroupIds": ["evidence_screenshot"],
+    "displayedEvidenceGroupIds": [
+      "evidence_screenshot"
+    ],
     "pendingRequests": [
       {
         "requestId": "request_01",
@@ -52,8 +54,14 @@
     "payload": {
       "investigationId": "inv_001",
       "expectedDecisionRevision": 7,
-      "action": { "type": "grant_request", "requestId": "request_01" },
-      "utterance": { "mode": "text", "text": "" }
+      "action": {
+        "type": "grant_request",
+        "requestId": "request_01"
+      },
+      "utterance": {
+        "mode": "text",
+        "text": ""
+      }
     }
   },
   "rejectRequestWithEditedSpeechCommand": {
@@ -65,7 +73,10 @@
     "payload": {
       "investigationId": "inv_001",
       "expectedDecisionRevision": 7,
-      "action": { "type": "reject_request", "requestId": "request_01" },
+      "action": {
+        "type": "reject_request",
+        "requestId": "request_01"
+      },
       "utterance": {
         "mode": "text",
         "text": "本次申请暂不准许，请先听完当前说明。"
@@ -87,7 +98,9 @@
         "speechKind": "examine_evidence",
         "topicId": "topic_authorization"
       },
-      "utterance": { "mode": "voice" }
+      "utterance": {
+        "mode": "voice"
+      }
     }
   },
   "judgeVoiceAnnouncementState": {
@@ -95,7 +108,9 @@
     "status": "awaiting_speech",
     "decisionRevision": 9,
     "currentTopicId": "topic_authorization",
-    "displayedEvidenceGroupIds": ["evidence_screenshot"],
+    "displayedEvidenceGroupIds": [
+      "evidence_screenshot"
+    ],
     "pendingRequests": [],
     "activeTurn": {
       "turnId": "turn_judge_01",
@@ -132,7 +147,10 @@
       "speakerId": "judge",
       "kind": "announcement",
       "topicId": "topic_authorization",
-      "plannedAction": { "type": "grant_request", "requestId": "request_01" }
+      "plannedAction": {
+        "type": "grant_request",
+        "requestId": "request_01"
+      }
     },
     "agentFailures": []
   },
@@ -174,7 +192,10 @@
     "investigationId": "inv_001",
     "announcementTurnId": "turn_judge_02",
     "actor": "human_judge",
-    "action": { "type": "grant_request", "requestId": "request_01" }
+    "action": {
+      "type": "grant_request",
+      "requestId": "request_01"
+    }
   },
   "judgeSpeechRecord": {
     "sequence": 15,
@@ -190,7 +211,9 @@
     "status": "awaiting_speech",
     "decisionRevision": 9,
     "currentTopicId": "topic_authorization",
-    "displayedEvidenceGroupIds": ["evidence_screenshot"],
+    "displayedEvidenceGroupIds": [
+      "evidence_screenshot"
+    ],
     "pendingRequests": [],
     "activeTurn": {
       "turnId": "turn_party_01",
@@ -232,7 +255,10 @@
     "type": "SetInvestigationDisplayedEvidence",
     "payload": {
       "investigationId": "inv_001",
-      "displayedEvidenceGroupIds": ["evidence_screenshot", "evidence_contract"]
+      "displayedEvidenceGroupIds": [
+        "evidence_screenshot",
+        "evidence_contract"
+      ]
     }
   },
   "stopPartyTurnCommand": {
@@ -261,7 +287,9 @@
     "payload": {
       "investigationId": "inv_001",
       "expectedDecisionRevision": 10,
-      "action": { "type": "close_investigation" },
+      "action": {
+        "type": "close_investigation"
+      },
       "utterance": {
         "mode": "text",
         "text": "各方关于授权来源和使用时间的意见已经记录，法庭调查结束。"
@@ -279,36 +307,14 @@
     "investigation_id": "inv_001",
     "decision_revision": 10,
     "participant_id": "participant_defense",
-    "case_context": {
-      "summary": "图片授权来源存在争议。",
-      "participants": [
-        { "participantId": "participant_claimant", "displayName": "原告" },
-        { "participantId": "participant_defense", "displayName": "被告" }
-      ],
-      "positions": [
-        { "participantId": "participant_claimant", "text": "主张未经许可使用图片。" },
-        { "participantId": "participant_defense", "text": "主张图片取得合法授权。" }
-      ],
-      "topics": [
-        { "topicId": "topic_authorization", "text": "图片是否经过授权。" },
-        { "topicId": "other", "text": "其他／临时事项" }
-      ],
-      "evidenceGroups": [
-        {
-          "evidenceGroupId": "evidence_screenshot",
-          "offeringParticipantId": "participant_claimant",
-          "name": "网页截图",
-          "proofPurpose": "说明图片使用情况。",
-          "materials": ["截图显示网页上的图片。"]
-        }
-      ]
-    },
     "investigation": {
       "investigationId": "inv_001",
       "status": "presenting",
       "decisionRevision": 10,
       "currentTopicId": "topic_authorization",
-      "displayedEvidenceGroupIds": ["evidence_screenshot"],
+      "displayedEvidenceGroupIds": [
+        "evidence_screenshot"
+      ],
       "pendingRequests": [],
       "activeTurn": {
         "turnId": "turn_party_01",
@@ -319,25 +325,823 @@
         "sourceRequestId": null
       }
     },
-    "records": [
+    "caseContent": {
+      "caseInfo": {
+        "caseId": "156e8d18-3342-4fea-b0dd-ac412404bad2",
+        "caseTypeId": "civil",
+        "title": "林某诉虚拟文创商贸有限公司著作权纠纷",
+        "caseNumber": "（2026）虚法民初01号",
+        "courtName": "虚拟人民法院",
+        "causeOfAction": "侵害作品信息网络传播权、著作权侵权责任纠纷",
+        "subjectMatter": "原创国风插画《山海鹿鸣》",
+        "summary": "原告林某于2025年3月10日独立创作完成国风插画《山海鹿鸣》，并于2025年3月15日在社交平台公开发表并标注版权声明。2025年6月，原告发现被告未经许可，将该作品用于电商店铺首页海报、产品包装和宣传短视频，未署名、未支付版权费用。被告认可原告系涉案作品权利人并认可曾使用涉案图片，但主张图片来自网络公开素材库，不知晓版权限制；使用时间较短、传播范围和收益有限，并已下架相关素材，因此不同意原告提出的高额赔偿和赔礼道歉请求。",
+        "legalEffectDisclaimer": "本案仅用于教学模拟，不产生司法效力。"
+      },
+      "sourceDocuments": [
+        {
+          "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+          "title": "民事起诉状",
+          "kind": "teaching_supplement",
+          "fileName": "民事起诉状.md",
+          "pageCount": null,
+          "sha256": "983eb300308265e5b5bfb5f45b8155200a69b756535e9c983c05b08d864df01e"
+        },
+        {
+          "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+          "title": "民事答辩状",
+          "kind": "teaching_supplement",
+          "fileName": "民事答辩状.md",
+          "pageCount": null,
+          "sha256": "119c02abed4d1ce79388aeb794763610aa73dc7615512c9cc5b3f1f5e675c647"
+        },
+        {
+          "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+          "title": "原告证据材料",
+          "kind": "teaching_supplement",
+          "fileName": "原告证据材料.md",
+          "pageCount": null,
+          "sha256": "e1cc85fec014ec116e1d7b6ba8b9e38aec4bf78a72d30c11f301db2c31cb12ed"
+        },
+        {
+          "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+          "title": "被告证据材料",
+          "kind": "teaching_supplement",
+          "fileName": "被告证据材料.md",
+          "pageCount": null,
+          "sha256": "eb31aab7abd790bfdda2202d561d6fdea1d7e926dfd9722162f34240455aec9c"
+        }
+      ],
+      "participants": [
+        {
+          "participantId": "judge",
+          "role": "judge",
+          "displayName": "张某某",
+          "entityType": "natural_person",
+          "controlType": "agent_or_human",
+          "description": "独任审判员"
+        },
+        {
+          "participantId": "clerk",
+          "role": "clerk",
+          "displayName": "陆某某",
+          "entityType": "natural_person",
+          "controlType": "system",
+          "description": "书记员"
+        },
+        {
+          "participantId": "participant_claimant",
+          "role": "plaintiff",
+          "displayName": "林某",
+          "entityType": "natural_person",
+          "controlType": "human",
+          "description": "独立插画设计师"
+        },
+        {
+          "participantId": "participant_defense",
+          "role": "defendant",
+          "displayName": "虚拟文创商贸有限公司",
+          "entityType": "legal_entity",
+          "controlType": "human",
+          "description": "商用带货企业"
+        }
+      ],
+      "partyPositions": [
+        {
+          "positionId": "29b9bf1e-321f-55dc-9c98-f89f38c1ad1d",
+          "sequence": 1,
+          "participantId": "participant_defense",
+          "text": "庭前独有观点，尚未正式发言。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "positionId": "cbf8ffa6-f9fa-5ecb-bb57-fd6ad446aeb2",
+          "sequence": 2,
+          "participantId": "participant_defense",
+          "text": "使用时间较短、传播范围有限，没有因涉案作品获得高额利润。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "positionId": "6e9da4f8-9cca-5b29-a15f-f5d70a52c3e0",
+          "sequence": 3,
+          "participantId": "participant_defense",
+          "text": "涉诉后已下架、删除相关素材。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "positionId": "eef7bb1b-6b62-5b44-a356-f283f959c47b",
+          "sequence": 4,
+          "participantId": "participant_defense",
+          "text": "不同意公开赔礼道歉和28,000元赔偿请求，愿在合理范围内承担责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "disputeFocuses": [
+        {
+          "focusId": "topic_authorization",
+          "sequence": 1,
+          "text": "原告是否为《山海鹿鸣》的合法著作权人。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "focusId": "48b22591-21bb-53b4-bb16-3cc18bbfedb0",
+          "sequence": 2,
+          "text": "被告使用涉案作品的行为是否构成著作权侵权。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "focusId": "21328aa2-4daf-5faf-b010-0265245c6044",
+          "sequence": 3,
+          "text": "被告是否存在过错，是否应承担赔礼道歉、赔偿损失等民事责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "focusId": "3817cc9a-b412-557d-9fa3-3fad6f46116a",
+          "sequence": 4,
+          "text": "原告主张的赔偿金额及维权费用是否合理。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "evidenceGroups": [
+        {
+          "evidenceGroupId": "evidence_screenshot",
+          "sequence": 1,
+          "offeringParticipantId": "participant_claimant",
+          "name": "主体资格、作品权属与首次发表",
+          "proofPurpose": "证明原、被告诉讼主体适格，并证明原告创作涉案作品、在被告使用前公开发表且明确标注版权限制。",
+          "materials": [
+            {
+              "materialId": "69d4fd60-fb9c-531e-82e3-c0927b88d957",
+              "sequence": 1,
+              "name": "原告身份证复印件",
+              "source": "原告本人提供",
+              "displayText": "原告身份证复印件；来源：原告本人提供。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "68ae77a2-1962-5ca7-8998-d4343be75b35",
+              "sequence": 2,
+              "name": "被告企业工商信息截图",
+              "source": "国家企业信用信息公示系统",
+              "displayText": "被告企业工商信息截图；来源：国家企业信用信息公示系统。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "ec37090e-f3a1-569a-b344-05d3c9ce1953",
+              "sequence": 3,
+              "name": "原始工程文件",
+              "source": "原告创作留存",
+              "displayText": "原始工程文件；来源：原告创作留存。",
+              "mediaType": "project_file",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "b8fc664a-eef2-5457-8d48-dce3e9c219cc",
+              "sequence": 4,
+              "name": "创作底稿",
+              "source": "原告创作留存",
+              "displayText": "创作底稿；来源：原告创作留存。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "2e5c4618-f319-5fb7-9f49-bfc920b6b1a7",
+              "sequence": 5,
+              "name": "首发平台发布记录截图",
+              "source": "原告网络公开平台",
+              "displayText": "首发平台发布记录截图；来源：原告网络公开平台。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "52cd81e7-dab9-58bf-a6e9-a8b37885ffbb",
+              "sequence": 6,
+              "name": "原创作品版权声明截图",
+              "source": "原告首发平台公示内容",
+              "displayText": "原创作品版权声明截图；来源：原告首发平台公示内容。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "79268b4e-4b17-5814-9db5-fdc122d87d26",
+          "sequence": 2,
+          "offeringParticipantId": "participant_claimant",
+          "name": "被告使用涉案作品",
+          "proofPurpose": "证明被告在商业宣传和商品销售中使用与原作实质性相似的图片。",
+          "materials": [
+            {
+              "materialId": "f821a26a-c2d6-5712-8934-62fe573fb5b7",
+              "sequence": 1,
+              "name": "侵权行为公证文书",
+              "source": "公证处依法出具",
+              "displayText": "侵权行为公证文书；来源：公证处依法出具。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "5e50e026-ddb0-5f62-825f-c65b0ab93543",
+              "sequence": 2,
+              "name": "店铺页面",
+              "source": "被告电商店铺取证页面",
+              "displayText": "店铺页面；来源：被告电商店铺取证页面。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "43beecd5-19ae-5c3e-a988-b090c1b7a88a",
+              "sequence": 3,
+              "name": "商品包装",
+              "source": "涉案商品包装取证",
+              "displayText": "商品包装；来源：涉案商品包装取证。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "c3ae83ff-4236-55d3-9832-a8384ceb2788",
+              "sequence": 4,
+              "name": "短视频截图及录屏",
+              "source": "被告官方短视频账号取证",
+              "displayText": "短视频截图及录屏；来源：被告官方短视频账号取证。",
+              "mediaType": "video",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "9e75205a-dfa4-5a5a-8f8d-57d3f2dd187e",
+              "sequence": 5,
+              "name": "作品对比图",
+              "source": "原告制作并提交",
+              "displayText": "作品对比图；来源：原告制作并提交。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "825404d2-d514-513a-a22f-7a67334f6c14",
+          "sequence": 3,
+          "offeringParticipantId": "participant_claimant",
+          "name": "损失与维权支出",
+          "proofPurpose": "证明原告为维权支付律师费6,000元、公证费2,000元。",
+          "materials": [
+            {
+              "materialId": "c394da1e-12af-5d68-84f3-370e3fd8fc0e",
+              "sequence": 1,
+              "name": "律师费发票",
+              "source": "律所出具",
+              "displayText": "律师费发票；来源：律所出具。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "98e161e6-79e3-5df7-92d8-4e39d508fe12",
+              "sequence": 2,
+              "name": "公证费发票",
+              "source": "公证处出具",
+              "displayText": "公证费发票；来源：公证处出具。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "0b9952e4-3680-52a2-ba2b-d4eb84d01b03",
+          "sequence": 4,
+          "offeringParticipantId": "participant_defense",
+          "name": "主体资格与图片来源",
+          "proofPurpose": "证明被告诉讼主体适格，并证明被告主张的图片取得来源以及页面未显示明显版权警示。",
+          "materials": [
+            {
+              "materialId": "9a0b695e-b682-518d-aa26-a557cb69b548",
+              "sequence": 1,
+              "name": "被告营业执照、法定代表人身份证明",
+              "source": "被告提交",
+              "displayText": "被告营业执照、法定代表人身份证明；来源：被告提交。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "569ca9f0-fdbc-5353-a20a-0a8b40ff51f1",
+              "sequence": 2,
+              "name": "素材库下载页面截图",
+              "source": "网络公开素材库页面",
+              "displayText": "素材库下载页面截图；来源：网络公开素材库页面。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "07fba8e8-43b8-5bb0-8ca7-ae983133e133",
+          "sequence": 5,
+          "offeringParticipantId": "participant_defense",
+          "name": "下架和经营影响",
+          "proofPurpose": "证明被告已停止使用，并主张涉案图片对销量影响有限。",
+          "materials": [
+            {
+              "materialId": "05cb3c18-ee40-50ff-80cb-42a45ff591d0",
+              "sequence": 1,
+              "name": "下架删除后台记录",
+              "source": "被告后台记录",
+              "displayText": "下架删除后台记录；来源：被告后台记录。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "20003dea-a207-5435-8e5c-713df9508ecb",
+              "sequence": 2,
+              "name": "店铺销量数据截图",
+              "source": "被告店铺经营数据",
+              "displayText": "店铺销量数据截图；来源：被告店铺经营数据。",
+              "mediaType": "data_export",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        }
+      ],
+      "legalSources": [],
+      "witnessProfiles": [],
+      "segmentContents": [
+        {
+          "stepId": "eceea6f1-d0f6-5cfa-9f08-359fce0ed271",
+          "speakerRole": "judge",
+          "contentSource": "manual",
+          "text": "经核对，原告林某、被告虚拟文创商贸有限公司均已到庭。虚拟人民法院今天依法公开审理原告林某与被告虚拟文创商贸有限公司著作权侵权纠纷一案。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "faaf3bae-ebe8-5616-a620-4b27e7ee50e9",
+          "speakerRole": "judge",
+          "contentSource": "manual",
+          "text": "本案适用简易程序，由审判员张某某独任审理，书记员陆某某担任法庭记录。当事人依法享有陈述、举证、质证、辩论和申请回避等诉讼权利，并应当遵守法庭秩序、如实陈述。双方均表示不申请回避。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "5e79eb66-12e2-5634-9651-100652cb20bc",
+          "speakerRole": "plaintiff",
+          "contentSource": "manual",
+          "text": "我的诉讼请求有四项：第一，请求判令被告停止使用《山海鹿鸣》并删除相关素材；第二，请求被告在其电商店铺首页和官方短视频账号置顶发布致歉声明七日；第三，请求被告赔偿经济损失二万元、律师费六千元、公证费二千元，共计二万八千元；第四，请求被告承担本案诉讼费用。涉案作品由我独立创作并首先发表，被告未经许可将作品用于店铺海报、产品包装和宣传短视频，未署名也未支付费用。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "0431b67b-9390-5cac-99dd-cb294809ea58",
+          "speakerRole": "defendant",
+          "contentSource": "manual",
+          "text": "我方认可原告是涉案作品权利人，也认可曾使用涉案图片，但图片是工作人员从网络公开素材库下载，页面没有明显版权警示，我方没有主观侵权恶意。使用时间较短，对销量影响有限，且知晓争议后已经下架删除。我方不同意公开赔礼道歉及二万八千元赔偿请求，愿意在合理范围内承担责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "a1ac2e74-87ea-5966-981d-df0c9fb8a4af",
+          "speakerRole": "judge",
+          "contentSource": "manual",
+          "text": "根据原告的诉讼请求和被告的答辩意见，本案争议焦点为：第一，原告是否为《山海鹿鸣》的合法著作权人；第二，被告使用涉案作品是否构成侵权；第三，被告是否存在过错并应承担赔礼道歉、赔偿损失等责任；第四，原告主张的赔偿金额及维权费用是否合理。双方是否听清？",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "7c42c2d5-0b52-54dc-9b28-9defd74162aa",
+          "speakerRole": "plaintiff",
+          "contentSource": "manual",
+          "text": "请求支持原告的诉讼请求。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "b5bdd6a1-b2e6-534f-85fa-6e188d80e2c9",
+          "speakerRole": "defendant",
+          "contentSource": "manual",
+          "text": "请求依法驳回原告过高的赔偿及赔礼道歉请求，合理认定我方责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "civil": {
+        "claims": [
+          {
+            "claimId": "1d30218f-5d8f-5051-a62e-e548063f5be5",
+            "sequence": 1,
+            "claimantParticipantId": "participant_claimant",
+            "category": "cease_infringement",
+            "text": "判令被告立即停止使用《山海鹿鸣》，删除电商平台、短视频平台和产品包装上的全部侵权图片及素材。",
+            "amount": null,
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "claimId": "8d0c9165-d415-516a-b034-63b56ff31e30",
+            "sequence": 2,
+            "claimantParticipantId": "participant_claimant",
+            "category": "public_apology",
+            "text": "判令被告在电商店铺首页及官方短视频账号置顶发布致歉声明七日，向原告公开赔礼道歉，致歉内容需经法院审核。",
+            "amount": null,
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "claimId": "129e35ef-5caf-5d39-969e-8bc84eae1581",
+            "sequence": 3,
+            "claimantParticipantId": "participant_claimant",
+            "category": "monetary_compensation",
+            "text": "判令被告赔偿经济损失20,000元、律师费6,000元、公证费2,000元，共计28,000元。",
+            "amount": {
+              "currency": "CNY",
+              "totalAmountFen": 2800000,
+              "components": [
+                {
+                  "name": "经济损失",
+                  "amountFen": 2000000
+                },
+                {
+                  "name": "律师费",
+                  "amountFen": 600000
+                },
+                {
+                  "name": "公证费",
+                  "amountFen": 200000
+                }
+              ]
+            },
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "claimId": "516e9c3b-2ea1-51b6-93aa-97eaf3ab4f9e",
+            "sequence": 4,
+            "claimantParticipantId": "participant_claimant",
+            "category": "litigation_costs",
+            "text": "判令被告承担本案诉讼费用。",
+            "amount": null,
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          }
+        ]
+      },
+      "criminal": null
+    },
+    "speechRecords": [
       {
         "sequence": 15,
-        "turnId": "turn_judge_02",
-        "speakerId": "judge",
-        "kind": "announcement",
-        "topicId": "topic_authorization",
+        "stepId": "step-investigation",
+        "participantId": "judge",
+        "role": "judge",
         "text": "请原告就图片授权来源发言。",
-        "sourceRequestId": null
+        "stageName": "调查",
+        "stepName": "事实调查",
+        "segmentName": "询问",
+        "turnId": "turn_judge_02",
+        "speechKind": "judge_announcement",
+        "topicId": "topic_authorization",
+        "replyToTurnId": "",
+        "sourceRequestId": null,
+        "evidenceGroupIds": [],
+        "contextEvidenceGroupIds": []
       },
       {
         "sequence": 16,
+        "stepId": "step-investigation",
+        "participantId": "participant_claimant",
+        "role": "plaintiff",
+        "text": "我方说明网页截图中图片的使用情况。",
+        "stageName": "调查",
+        "stepName": "事实调查",
+        "segmentName": "询问",
         "turnId": "turn_party_01",
-        "speakerId": "participant_claimant",
-        "kind": "participant",
         "speechKind": "present_evidence",
         "topicId": "topic_authorization",
-        "text": "我方说明网页截图中图片的使用情况。",
-        "sourceRequestId": null
+        "replyToTurnId": "",
+        "sourceRequestId": null,
+        "evidenceGroupIds": [],
+        "contextEvidenceGroupIds": []
       }
     ]
   },
@@ -345,17 +1149,6 @@
     "investigation_id": "inv_001",
     "participant_id": "participant_defense",
     "turn_id": "turn_party_02",
-    "case_context": {
-      "summary": "图片授权来源存在争议。",
-      "participants": [
-        { "participantId": "participant_defense", "displayName": "被告" }
-      ],
-      "positions": [],
-      "topics": [
-        { "topicId": "topic_authorization", "text": "图片是否经过授权。" }
-      ],
-      "evidenceGroups": []
-    },
     "investigation": {
       "investigationId": "inv_001",
       "status": "awaiting_speech",
@@ -372,23 +1165,794 @@
         "sourceRequestId": "request_01"
       }
     },
-    "records": []
+    "caseContent": {
+      "caseInfo": {
+        "caseId": "156e8d18-3342-4fea-b0dd-ac412404bad2",
+        "caseTypeId": "civil",
+        "title": "林某诉虚拟文创商贸有限公司著作权纠纷",
+        "caseNumber": "（2026）虚法民初01号",
+        "courtName": "虚拟人民法院",
+        "causeOfAction": "侵害作品信息网络传播权、著作权侵权责任纠纷",
+        "subjectMatter": "原创国风插画《山海鹿鸣》",
+        "summary": "原告林某于2025年3月10日独立创作完成国风插画《山海鹿鸣》，并于2025年3月15日在社交平台公开发表并标注版权声明。2025年6月，原告发现被告未经许可，将该作品用于电商店铺首页海报、产品包装和宣传短视频，未署名、未支付版权费用。被告认可原告系涉案作品权利人并认可曾使用涉案图片，但主张图片来自网络公开素材库，不知晓版权限制；使用时间较短、传播范围和收益有限，并已下架相关素材，因此不同意原告提出的高额赔偿和赔礼道歉请求。",
+        "legalEffectDisclaimer": "本案仅用于教学模拟，不产生司法效力。"
+      },
+      "sourceDocuments": [
+        {
+          "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+          "title": "民事起诉状",
+          "kind": "teaching_supplement",
+          "fileName": "民事起诉状.md",
+          "pageCount": null,
+          "sha256": "983eb300308265e5b5bfb5f45b8155200a69b756535e9c983c05b08d864df01e"
+        },
+        {
+          "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+          "title": "民事答辩状",
+          "kind": "teaching_supplement",
+          "fileName": "民事答辩状.md",
+          "pageCount": null,
+          "sha256": "119c02abed4d1ce79388aeb794763610aa73dc7615512c9cc5b3f1f5e675c647"
+        },
+        {
+          "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+          "title": "原告证据材料",
+          "kind": "teaching_supplement",
+          "fileName": "原告证据材料.md",
+          "pageCount": null,
+          "sha256": "e1cc85fec014ec116e1d7b6ba8b9e38aec4bf78a72d30c11f301db2c31cb12ed"
+        },
+        {
+          "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+          "title": "被告证据材料",
+          "kind": "teaching_supplement",
+          "fileName": "被告证据材料.md",
+          "pageCount": null,
+          "sha256": "eb31aab7abd790bfdda2202d561d6fdea1d7e926dfd9722162f34240455aec9c"
+        }
+      ],
+      "participants": [
+        {
+          "participantId": "judge",
+          "role": "judge",
+          "displayName": "张某某",
+          "entityType": "natural_person",
+          "controlType": "agent_or_human",
+          "description": "独任审判员"
+        },
+        {
+          "participantId": "clerk",
+          "role": "clerk",
+          "displayName": "陆某某",
+          "entityType": "natural_person",
+          "controlType": "system",
+          "description": "书记员"
+        },
+        {
+          "participantId": "participant_claimant",
+          "role": "plaintiff",
+          "displayName": "林某",
+          "entityType": "natural_person",
+          "controlType": "human",
+          "description": "独立插画设计师"
+        },
+        {
+          "participantId": "participant_defense",
+          "role": "defendant",
+          "displayName": "虚拟文创商贸有限公司",
+          "entityType": "legal_entity",
+          "controlType": "human",
+          "description": "商用带货企业"
+        }
+      ],
+      "partyPositions": [
+        {
+          "positionId": "29b9bf1e-321f-55dc-9c98-f89f38c1ad1d",
+          "sequence": 1,
+          "participantId": "participant_defense",
+          "text": "庭前独有观点，尚未正式发言。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "positionId": "cbf8ffa6-f9fa-5ecb-bb57-fd6ad446aeb2",
+          "sequence": 2,
+          "participantId": "participant_defense",
+          "text": "使用时间较短、传播范围有限，没有因涉案作品获得高额利润。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "positionId": "6e9da4f8-9cca-5b29-a15f-f5d70a52c3e0",
+          "sequence": 3,
+          "participantId": "participant_defense",
+          "text": "涉诉后已下架、删除相关素材。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "positionId": "eef7bb1b-6b62-5b44-a356-f283f959c47b",
+          "sequence": 4,
+          "participantId": "participant_defense",
+          "text": "不同意公开赔礼道歉和28,000元赔偿请求，愿在合理范围内承担责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "disputeFocuses": [
+        {
+          "focusId": "topic_authorization",
+          "sequence": 1,
+          "text": "原告是否为《山海鹿鸣》的合法著作权人。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "focusId": "48b22591-21bb-53b4-bb16-3cc18bbfedb0",
+          "sequence": 2,
+          "text": "被告使用涉案作品的行为是否构成著作权侵权。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "focusId": "21328aa2-4daf-5faf-b010-0265245c6044",
+          "sequence": 3,
+          "text": "被告是否存在过错，是否应承担赔礼道歉、赔偿损失等民事责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "focusId": "3817cc9a-b412-557d-9fa3-3fad6f46116a",
+          "sequence": 4,
+          "text": "原告主张的赔偿金额及维权费用是否合理。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "evidenceGroups": [
+        {
+          "evidenceGroupId": "evidence_screenshot",
+          "sequence": 1,
+          "offeringParticipantId": "participant_claimant",
+          "name": "主体资格、作品权属与首次发表",
+          "proofPurpose": "证明原、被告诉讼主体适格，并证明原告创作涉案作品、在被告使用前公开发表且明确标注版权限制。",
+          "materials": [
+            {
+              "materialId": "69d4fd60-fb9c-531e-82e3-c0927b88d957",
+              "sequence": 1,
+              "name": "原告身份证复印件",
+              "source": "原告本人提供",
+              "displayText": "原告身份证复印件；来源：原告本人提供。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "68ae77a2-1962-5ca7-8998-d4343be75b35",
+              "sequence": 2,
+              "name": "被告企业工商信息截图",
+              "source": "国家企业信用信息公示系统",
+              "displayText": "被告企业工商信息截图；来源：国家企业信用信息公示系统。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "ec37090e-f3a1-569a-b344-05d3c9ce1953",
+              "sequence": 3,
+              "name": "原始工程文件",
+              "source": "原告创作留存",
+              "displayText": "原始工程文件；来源：原告创作留存。",
+              "mediaType": "project_file",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "b8fc664a-eef2-5457-8d48-dce3e9c219cc",
+              "sequence": 4,
+              "name": "创作底稿",
+              "source": "原告创作留存",
+              "displayText": "创作底稿；来源：原告创作留存。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "2e5c4618-f319-5fb7-9f49-bfc920b6b1a7",
+              "sequence": 5,
+              "name": "首发平台发布记录截图",
+              "source": "原告网络公开平台",
+              "displayText": "首发平台发布记录截图；来源：原告网络公开平台。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "52cd81e7-dab9-58bf-a6e9-a8b37885ffbb",
+              "sequence": 6,
+              "name": "原创作品版权声明截图",
+              "source": "原告首发平台公示内容",
+              "displayText": "原创作品版权声明截图；来源：原告首发平台公示内容。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "79268b4e-4b17-5814-9db5-fdc122d87d26",
+          "sequence": 2,
+          "offeringParticipantId": "participant_claimant",
+          "name": "被告使用涉案作品",
+          "proofPurpose": "证明被告在商业宣传和商品销售中使用与原作实质性相似的图片。",
+          "materials": [
+            {
+              "materialId": "f821a26a-c2d6-5712-8934-62fe573fb5b7",
+              "sequence": 1,
+              "name": "侵权行为公证文书",
+              "source": "公证处依法出具",
+              "displayText": "侵权行为公证文书；来源：公证处依法出具。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "5e50e026-ddb0-5f62-825f-c65b0ab93543",
+              "sequence": 2,
+              "name": "店铺页面",
+              "source": "被告电商店铺取证页面",
+              "displayText": "店铺页面；来源：被告电商店铺取证页面。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "43beecd5-19ae-5c3e-a988-b090c1b7a88a",
+              "sequence": 3,
+              "name": "商品包装",
+              "source": "涉案商品包装取证",
+              "displayText": "商品包装；来源：涉案商品包装取证。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "c3ae83ff-4236-55d3-9832-a8384ceb2788",
+              "sequence": 4,
+              "name": "短视频截图及录屏",
+              "source": "被告官方短视频账号取证",
+              "displayText": "短视频截图及录屏；来源：被告官方短视频账号取证。",
+              "mediaType": "video",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "9e75205a-dfa4-5a5a-8f8d-57d3f2dd187e",
+              "sequence": 5,
+              "name": "作品对比图",
+              "source": "原告制作并提交",
+              "displayText": "作品对比图；来源：原告制作并提交。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "825404d2-d514-513a-a22f-7a67334f6c14",
+          "sequence": 3,
+          "offeringParticipantId": "participant_claimant",
+          "name": "损失与维权支出",
+          "proofPurpose": "证明原告为维权支付律师费6,000元、公证费2,000元。",
+          "materials": [
+            {
+              "materialId": "c394da1e-12af-5d68-84f3-370e3fd8fc0e",
+              "sequence": 1,
+              "name": "律师费发票",
+              "source": "律所出具",
+              "displayText": "律师费发票；来源：律所出具。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "98e161e6-79e3-5df7-92d8-4e39d508fe12",
+              "sequence": 2,
+              "name": "公证费发票",
+              "source": "公证处出具",
+              "displayText": "公证费发票；来源：公证处出具。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "0b9952e4-3680-52a2-ba2b-d4eb84d01b03",
+          "sequence": 4,
+          "offeringParticipantId": "participant_defense",
+          "name": "主体资格与图片来源",
+          "proofPurpose": "证明被告诉讼主体适格，并证明被告主张的图片取得来源以及页面未显示明显版权警示。",
+          "materials": [
+            {
+              "materialId": "9a0b695e-b682-518d-aa26-a557cb69b548",
+              "sequence": 1,
+              "name": "被告营业执照、法定代表人身份证明",
+              "source": "被告提交",
+              "displayText": "被告营业执照、法定代表人身份证明；来源：被告提交。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "569ca9f0-fdbc-5353-a20a-0a8b40ff51f1",
+              "sequence": 2,
+              "name": "素材库下载页面截图",
+              "source": "网络公开素材库页面",
+              "displayText": "素材库下载页面截图；来源：网络公开素材库页面。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "07fba8e8-43b8-5bb0-8ca7-ae983133e133",
+          "sequence": 5,
+          "offeringParticipantId": "participant_defense",
+          "name": "下架和经营影响",
+          "proofPurpose": "证明被告已停止使用，并主张涉案图片对销量影响有限。",
+          "materials": [
+            {
+              "materialId": "05cb3c18-ee40-50ff-80cb-42a45ff591d0",
+              "sequence": 1,
+              "name": "下架删除后台记录",
+              "source": "被告后台记录",
+              "displayText": "下架删除后台记录；来源：被告后台记录。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "20003dea-a207-5435-8e5c-713df9508ecb",
+              "sequence": 2,
+              "name": "店铺销量数据截图",
+              "source": "被告店铺经营数据",
+              "displayText": "店铺销量数据截图；来源：被告店铺经营数据。",
+              "mediaType": "data_export",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        }
+      ],
+      "legalSources": [],
+      "witnessProfiles": [],
+      "segmentContents": [
+        {
+          "stepId": "eceea6f1-d0f6-5cfa-9f08-359fce0ed271",
+          "speakerRole": "judge",
+          "contentSource": "manual",
+          "text": "经核对，原告林某、被告虚拟文创商贸有限公司均已到庭。虚拟人民法院今天依法公开审理原告林某与被告虚拟文创商贸有限公司著作权侵权纠纷一案。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "faaf3bae-ebe8-5616-a620-4b27e7ee50e9",
+          "speakerRole": "judge",
+          "contentSource": "manual",
+          "text": "本案适用简易程序，由审判员张某某独任审理，书记员陆某某担任法庭记录。当事人依法享有陈述、举证、质证、辩论和申请回避等诉讼权利，并应当遵守法庭秩序、如实陈述。双方均表示不申请回避。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "5e79eb66-12e2-5634-9651-100652cb20bc",
+          "speakerRole": "plaintiff",
+          "contentSource": "manual",
+          "text": "我的诉讼请求有四项：第一，请求判令被告停止使用《山海鹿鸣》并删除相关素材；第二，请求被告在其电商店铺首页和官方短视频账号置顶发布致歉声明七日；第三，请求被告赔偿经济损失二万元、律师费六千元、公证费二千元，共计二万八千元；第四，请求被告承担本案诉讼费用。涉案作品由我独立创作并首先发表，被告未经许可将作品用于店铺海报、产品包装和宣传短视频，未署名也未支付费用。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "0431b67b-9390-5cac-99dd-cb294809ea58",
+          "speakerRole": "defendant",
+          "contentSource": "manual",
+          "text": "我方认可原告是涉案作品权利人，也认可曾使用涉案图片，但图片是工作人员从网络公开素材库下载，页面没有明显版权警示，我方没有主观侵权恶意。使用时间较短，对销量影响有限，且知晓争议后已经下架删除。我方不同意公开赔礼道歉及二万八千元赔偿请求，愿意在合理范围内承担责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "a1ac2e74-87ea-5966-981d-df0c9fb8a4af",
+          "speakerRole": "judge",
+          "contentSource": "manual",
+          "text": "根据原告的诉讼请求和被告的答辩意见，本案争议焦点为：第一，原告是否为《山海鹿鸣》的合法著作权人；第二，被告使用涉案作品是否构成侵权；第三，被告是否存在过错并应承担赔礼道歉、赔偿损失等责任；第四，原告主张的赔偿金额及维权费用是否合理。双方是否听清？",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "7c42c2d5-0b52-54dc-9b28-9defd74162aa",
+          "speakerRole": "plaintiff",
+          "contentSource": "manual",
+          "text": "请求支持原告的诉讼请求。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "b5bdd6a1-b2e6-534f-85fa-6e188d80e2c9",
+          "speakerRole": "defendant",
+          "contentSource": "manual",
+          "text": "请求依法驳回原告过高的赔偿及赔礼道歉请求，合理认定我方责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "civil": {
+        "claims": [
+          {
+            "claimId": "1d30218f-5d8f-5051-a62e-e548063f5be5",
+            "sequence": 1,
+            "claimantParticipantId": "participant_claimant",
+            "category": "cease_infringement",
+            "text": "判令被告立即停止使用《山海鹿鸣》，删除电商平台、短视频平台和产品包装上的全部侵权图片及素材。",
+            "amount": null,
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "claimId": "8d0c9165-d415-516a-b034-63b56ff31e30",
+            "sequence": 2,
+            "claimantParticipantId": "participant_claimant",
+            "category": "public_apology",
+            "text": "判令被告在电商店铺首页及官方短视频账号置顶发布致歉声明七日，向原告公开赔礼道歉，致歉内容需经法院审核。",
+            "amount": null,
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "claimId": "129e35ef-5caf-5d39-969e-8bc84eae1581",
+            "sequence": 3,
+            "claimantParticipantId": "participant_claimant",
+            "category": "monetary_compensation",
+            "text": "判令被告赔偿经济损失20,000元、律师费6,000元、公证费2,000元，共计28,000元。",
+            "amount": {
+              "currency": "CNY",
+              "totalAmountFen": 2800000,
+              "components": [
+                {
+                  "name": "经济损失",
+                  "amountFen": 2000000
+                },
+                {
+                  "name": "律师费",
+                  "amountFen": 600000
+                },
+                {
+                  "name": "公证费",
+                  "amountFen": 200000
+                }
+              ]
+            },
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "claimId": "516e9c3b-2ea1-51b6-93aa-97eaf3ab4f9e",
+            "sequence": 4,
+            "claimantParticipantId": "participant_claimant",
+            "category": "litigation_costs",
+            "text": "判令被告承担本案诉讼费用。",
+            "amount": null,
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          }
+        ]
+      },
+      "criminal": null
+    },
+    "speechRecords": []
   },
   "judgeAgentRequest": {
     "investigation_id": "inv_001",
     "decision_revision": 11,
-    "case_context": {
-      "summary": "图片授权来源存在争议。",
-      "participants": [
-        { "participantId": "participant_claimant", "displayName": "原告" },
-        { "participantId": "participant_defense", "displayName": "被告" }
-      ],
-      "positions": [],
-      "topics": [
-        { "topicId": "topic_authorization", "text": "图片是否经过授权。" }
-      ],
-      "evidenceGroups": []
-    },
     "investigation": {
       "investigationId": "inv_001",
       "status": "ready",
@@ -398,25 +1962,796 @@
       "pendingRequests": [],
       "activeTurn": null
     },
-    "records": []
+    "caseContent": {
+      "caseInfo": {
+        "caseId": "156e8d18-3342-4fea-b0dd-ac412404bad2",
+        "caseTypeId": "civil",
+        "title": "林某诉虚拟文创商贸有限公司著作权纠纷",
+        "caseNumber": "（2026）虚法民初01号",
+        "courtName": "虚拟人民法院",
+        "causeOfAction": "侵害作品信息网络传播权、著作权侵权责任纠纷",
+        "subjectMatter": "原创国风插画《山海鹿鸣》",
+        "summary": "原告林某于2025年3月10日独立创作完成国风插画《山海鹿鸣》，并于2025年3月15日在社交平台公开发表并标注版权声明。2025年6月，原告发现被告未经许可，将该作品用于电商店铺首页海报、产品包装和宣传短视频，未署名、未支付版权费用。被告认可原告系涉案作品权利人并认可曾使用涉案图片，但主张图片来自网络公开素材库，不知晓版权限制；使用时间较短、传播范围和收益有限，并已下架相关素材，因此不同意原告提出的高额赔偿和赔礼道歉请求。",
+        "legalEffectDisclaimer": "本案仅用于教学模拟，不产生司法效力。"
+      },
+      "sourceDocuments": [
+        {
+          "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+          "title": "民事起诉状",
+          "kind": "teaching_supplement",
+          "fileName": "民事起诉状.md",
+          "pageCount": null,
+          "sha256": "983eb300308265e5b5bfb5f45b8155200a69b756535e9c983c05b08d864df01e"
+        },
+        {
+          "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+          "title": "民事答辩状",
+          "kind": "teaching_supplement",
+          "fileName": "民事答辩状.md",
+          "pageCount": null,
+          "sha256": "119c02abed4d1ce79388aeb794763610aa73dc7615512c9cc5b3f1f5e675c647"
+        },
+        {
+          "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+          "title": "原告证据材料",
+          "kind": "teaching_supplement",
+          "fileName": "原告证据材料.md",
+          "pageCount": null,
+          "sha256": "e1cc85fec014ec116e1d7b6ba8b9e38aec4bf78a72d30c11f301db2c31cb12ed"
+        },
+        {
+          "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+          "title": "被告证据材料",
+          "kind": "teaching_supplement",
+          "fileName": "被告证据材料.md",
+          "pageCount": null,
+          "sha256": "eb31aab7abd790bfdda2202d561d6fdea1d7e926dfd9722162f34240455aec9c"
+        }
+      ],
+      "participants": [
+        {
+          "participantId": "judge",
+          "role": "judge",
+          "displayName": "张某某",
+          "entityType": "natural_person",
+          "controlType": "agent_or_human",
+          "description": "独任审判员"
+        },
+        {
+          "participantId": "clerk",
+          "role": "clerk",
+          "displayName": "陆某某",
+          "entityType": "natural_person",
+          "controlType": "system",
+          "description": "书记员"
+        },
+        {
+          "participantId": "participant_claimant",
+          "role": "plaintiff",
+          "displayName": "林某",
+          "entityType": "natural_person",
+          "controlType": "human",
+          "description": "独立插画设计师"
+        },
+        {
+          "participantId": "participant_defense",
+          "role": "defendant",
+          "displayName": "虚拟文创商贸有限公司",
+          "entityType": "legal_entity",
+          "controlType": "human",
+          "description": "商用带货企业"
+        }
+      ],
+      "partyPositions": [
+        {
+          "positionId": "29b9bf1e-321f-55dc-9c98-f89f38c1ad1d",
+          "sequence": 1,
+          "participantId": "participant_defense",
+          "text": "庭前独有观点，尚未正式发言。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "positionId": "cbf8ffa6-f9fa-5ecb-bb57-fd6ad446aeb2",
+          "sequence": 2,
+          "participantId": "participant_defense",
+          "text": "使用时间较短、传播范围有限，没有因涉案作品获得高额利润。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "positionId": "6e9da4f8-9cca-5b29-a15f-f5d70a52c3e0",
+          "sequence": 3,
+          "participantId": "participant_defense",
+          "text": "涉诉后已下架、删除相关素材。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "positionId": "eef7bb1b-6b62-5b44-a356-f283f959c47b",
+          "sequence": 4,
+          "participantId": "participant_defense",
+          "text": "不同意公开赔礼道歉和28,000元赔偿请求，愿在合理范围内承担责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "disputeFocuses": [
+        {
+          "focusId": "topic_authorization",
+          "sequence": 1,
+          "text": "原告是否为《山海鹿鸣》的合法著作权人。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "focusId": "48b22591-21bb-53b4-bb16-3cc18bbfedb0",
+          "sequence": 2,
+          "text": "被告使用涉案作品的行为是否构成著作权侵权。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "focusId": "21328aa2-4daf-5faf-b010-0265245c6044",
+          "sequence": 3,
+          "text": "被告是否存在过错，是否应承担赔礼道歉、赔偿损失等民事责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "focusId": "3817cc9a-b412-557d-9fa3-3fad6f46116a",
+          "sequence": 4,
+          "text": "原告主张的赔偿金额及维权费用是否合理。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "evidenceGroups": [
+        {
+          "evidenceGroupId": "evidence_screenshot",
+          "sequence": 1,
+          "offeringParticipantId": "participant_claimant",
+          "name": "主体资格、作品权属与首次发表",
+          "proofPurpose": "证明原、被告诉讼主体适格，并证明原告创作涉案作品、在被告使用前公开发表且明确标注版权限制。",
+          "materials": [
+            {
+              "materialId": "69d4fd60-fb9c-531e-82e3-c0927b88d957",
+              "sequence": 1,
+              "name": "原告身份证复印件",
+              "source": "原告本人提供",
+              "displayText": "原告身份证复印件；来源：原告本人提供。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "68ae77a2-1962-5ca7-8998-d4343be75b35",
+              "sequence": 2,
+              "name": "被告企业工商信息截图",
+              "source": "国家企业信用信息公示系统",
+              "displayText": "被告企业工商信息截图；来源：国家企业信用信息公示系统。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "ec37090e-f3a1-569a-b344-05d3c9ce1953",
+              "sequence": 3,
+              "name": "原始工程文件",
+              "source": "原告创作留存",
+              "displayText": "原始工程文件；来源：原告创作留存。",
+              "mediaType": "project_file",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "b8fc664a-eef2-5457-8d48-dce3e9c219cc",
+              "sequence": 4,
+              "name": "创作底稿",
+              "source": "原告创作留存",
+              "displayText": "创作底稿；来源：原告创作留存。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "2e5c4618-f319-5fb7-9f49-bfc920b6b1a7",
+              "sequence": 5,
+              "name": "首发平台发布记录截图",
+              "source": "原告网络公开平台",
+              "displayText": "首发平台发布记录截图；来源：原告网络公开平台。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "52cd81e7-dab9-58bf-a6e9-a8b37885ffbb",
+              "sequence": 6,
+              "name": "原创作品版权声明截图",
+              "source": "原告首发平台公示内容",
+              "displayText": "原创作品版权声明截图；来源：原告首发平台公示内容。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "79268b4e-4b17-5814-9db5-fdc122d87d26",
+          "sequence": 2,
+          "offeringParticipantId": "participant_claimant",
+          "name": "被告使用涉案作品",
+          "proofPurpose": "证明被告在商业宣传和商品销售中使用与原作实质性相似的图片。",
+          "materials": [
+            {
+              "materialId": "f821a26a-c2d6-5712-8934-62fe573fb5b7",
+              "sequence": 1,
+              "name": "侵权行为公证文书",
+              "source": "公证处依法出具",
+              "displayText": "侵权行为公证文书；来源：公证处依法出具。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "5e50e026-ddb0-5f62-825f-c65b0ab93543",
+              "sequence": 2,
+              "name": "店铺页面",
+              "source": "被告电商店铺取证页面",
+              "displayText": "店铺页面；来源：被告电商店铺取证页面。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "43beecd5-19ae-5c3e-a988-b090c1b7a88a",
+              "sequence": 3,
+              "name": "商品包装",
+              "source": "涉案商品包装取证",
+              "displayText": "商品包装；来源：涉案商品包装取证。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "c3ae83ff-4236-55d3-9832-a8384ceb2788",
+              "sequence": 4,
+              "name": "短视频截图及录屏",
+              "source": "被告官方短视频账号取证",
+              "displayText": "短视频截图及录屏；来源：被告官方短视频账号取证。",
+              "mediaType": "video",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "9e75205a-dfa4-5a5a-8f8d-57d3f2dd187e",
+              "sequence": 5,
+              "name": "作品对比图",
+              "source": "原告制作并提交",
+              "displayText": "作品对比图；来源：原告制作并提交。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "825404d2-d514-513a-a22f-7a67334f6c14",
+          "sequence": 3,
+          "offeringParticipantId": "participant_claimant",
+          "name": "损失与维权支出",
+          "proofPurpose": "证明原告为维权支付律师费6,000元、公证费2,000元。",
+          "materials": [
+            {
+              "materialId": "c394da1e-12af-5d68-84f3-370e3fd8fc0e",
+              "sequence": 1,
+              "name": "律师费发票",
+              "source": "律所出具",
+              "displayText": "律师费发票；来源：律所出具。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "98e161e6-79e3-5df7-92d8-4e39d508fe12",
+              "sequence": 2,
+              "name": "公证费发票",
+              "source": "公证处出具",
+              "displayText": "公证费发票；来源：公证处出具。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "0b9952e4-3680-52a2-ba2b-d4eb84d01b03",
+          "sequence": 4,
+          "offeringParticipantId": "participant_defense",
+          "name": "主体资格与图片来源",
+          "proofPurpose": "证明被告诉讼主体适格，并证明被告主张的图片取得来源以及页面未显示明显版权警示。",
+          "materials": [
+            {
+              "materialId": "9a0b695e-b682-518d-aa26-a557cb69b548",
+              "sequence": 1,
+              "name": "被告营业执照、法定代表人身份证明",
+              "source": "被告提交",
+              "displayText": "被告营业执照、法定代表人身份证明；来源：被告提交。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "569ca9f0-fdbc-5353-a20a-0a8b40ff51f1",
+              "sequence": 2,
+              "name": "素材库下载页面截图",
+              "source": "网络公开素材库页面",
+              "displayText": "素材库下载页面截图；来源：网络公开素材库页面。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "07fba8e8-43b8-5bb0-8ca7-ae983133e133",
+          "sequence": 5,
+          "offeringParticipantId": "participant_defense",
+          "name": "下架和经营影响",
+          "proofPurpose": "证明被告已停止使用，并主张涉案图片对销量影响有限。",
+          "materials": [
+            {
+              "materialId": "05cb3c18-ee40-50ff-80cb-42a45ff591d0",
+              "sequence": 1,
+              "name": "下架删除后台记录",
+              "source": "被告后台记录",
+              "displayText": "下架删除后台记录；来源：被告后台记录。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "20003dea-a207-5435-8e5c-713df9508ecb",
+              "sequence": 2,
+              "name": "店铺销量数据截图",
+              "source": "被告店铺经营数据",
+              "displayText": "店铺销量数据截图；来源：被告店铺经营数据。",
+              "mediaType": "data_export",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        }
+      ],
+      "legalSources": [],
+      "witnessProfiles": [],
+      "segmentContents": [
+        {
+          "stepId": "eceea6f1-d0f6-5cfa-9f08-359fce0ed271",
+          "speakerRole": "judge",
+          "contentSource": "manual",
+          "text": "经核对，原告林某、被告虚拟文创商贸有限公司均已到庭。虚拟人民法院今天依法公开审理原告林某与被告虚拟文创商贸有限公司著作权侵权纠纷一案。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "faaf3bae-ebe8-5616-a620-4b27e7ee50e9",
+          "speakerRole": "judge",
+          "contentSource": "manual",
+          "text": "本案适用简易程序，由审判员张某某独任审理，书记员陆某某担任法庭记录。当事人依法享有陈述、举证、质证、辩论和申请回避等诉讼权利，并应当遵守法庭秩序、如实陈述。双方均表示不申请回避。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "5e79eb66-12e2-5634-9651-100652cb20bc",
+          "speakerRole": "plaintiff",
+          "contentSource": "manual",
+          "text": "我的诉讼请求有四项：第一，请求判令被告停止使用《山海鹿鸣》并删除相关素材；第二，请求被告在其电商店铺首页和官方短视频账号置顶发布致歉声明七日；第三，请求被告赔偿经济损失二万元、律师费六千元、公证费二千元，共计二万八千元；第四，请求被告承担本案诉讼费用。涉案作品由我独立创作并首先发表，被告未经许可将作品用于店铺海报、产品包装和宣传短视频，未署名也未支付费用。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "0431b67b-9390-5cac-99dd-cb294809ea58",
+          "speakerRole": "defendant",
+          "contentSource": "manual",
+          "text": "我方认可原告是涉案作品权利人，也认可曾使用涉案图片，但图片是工作人员从网络公开素材库下载，页面没有明显版权警示，我方没有主观侵权恶意。使用时间较短，对销量影响有限，且知晓争议后已经下架删除。我方不同意公开赔礼道歉及二万八千元赔偿请求，愿意在合理范围内承担责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "a1ac2e74-87ea-5966-981d-df0c9fb8a4af",
+          "speakerRole": "judge",
+          "contentSource": "manual",
+          "text": "根据原告的诉讼请求和被告的答辩意见，本案争议焦点为：第一，原告是否为《山海鹿鸣》的合法著作权人；第二，被告使用涉案作品是否构成侵权；第三，被告是否存在过错并应承担赔礼道歉、赔偿损失等责任；第四，原告主张的赔偿金额及维权费用是否合理。双方是否听清？",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "7c42c2d5-0b52-54dc-9b28-9defd74162aa",
+          "speakerRole": "plaintiff",
+          "contentSource": "manual",
+          "text": "请求支持原告的诉讼请求。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "b5bdd6a1-b2e6-534f-85fa-6e188d80e2c9",
+          "speakerRole": "defendant",
+          "contentSource": "manual",
+          "text": "请求依法驳回原告过高的赔偿及赔礼道歉请求，合理认定我方责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "civil": {
+        "claims": [
+          {
+            "claimId": "1d30218f-5d8f-5051-a62e-e548063f5be5",
+            "sequence": 1,
+            "claimantParticipantId": "participant_claimant",
+            "category": "cease_infringement",
+            "text": "判令被告立即停止使用《山海鹿鸣》，删除电商平台、短视频平台和产品包装上的全部侵权图片及素材。",
+            "amount": null,
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "claimId": "8d0c9165-d415-516a-b034-63b56ff31e30",
+            "sequence": 2,
+            "claimantParticipantId": "participant_claimant",
+            "category": "public_apology",
+            "text": "判令被告在电商店铺首页及官方短视频账号置顶发布致歉声明七日，向原告公开赔礼道歉，致歉内容需经法院审核。",
+            "amount": null,
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "claimId": "129e35ef-5caf-5d39-969e-8bc84eae1581",
+            "sequence": 3,
+            "claimantParticipantId": "participant_claimant",
+            "category": "monetary_compensation",
+            "text": "判令被告赔偿经济损失20,000元、律师费6,000元、公证费2,000元，共计28,000元。",
+            "amount": {
+              "currency": "CNY",
+              "totalAmountFen": 2800000,
+              "components": [
+                {
+                  "name": "经济损失",
+                  "amountFen": 2000000
+                },
+                {
+                  "name": "律师费",
+                  "amountFen": 600000
+                },
+                {
+                  "name": "公证费",
+                  "amountFen": 200000
+                }
+              ]
+            },
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "claimId": "516e9c3b-2ea1-51b6-93aa-97eaf3ab4f9e",
+            "sequence": 4,
+            "claimantParticipantId": "participant_claimant",
+            "category": "litigation_costs",
+            "text": "判令被告承担本案诉讼费用。",
+            "amount": null,
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          }
+        ]
+      },
+      "criminal": null
+    },
+    "speechRecords": []
   },
   "judgeAdviceRequest": {
     "investigation_id": "inv_001",
     "decision_revision": 11,
     "scope": "request",
     "request_id": "request_01",
-    "case_context": {
-      "summary": "图片授权来源存在争议。",
-      "participants": [
-        { "participantId": "participant_claimant", "displayName": "原告" },
-        { "participantId": "participant_defense", "displayName": "被告" }
-      ],
-      "positions": [],
-      "topics": [
-        { "topicId": "topic_authorization", "text": "图片是否经过授权。" }
-      ],
-      "evidenceGroups": []
-    },
     "investigation": {
       "investigationId": "inv_001",
       "status": "ready",
@@ -435,7 +2770,790 @@
       ],
       "activeTurn": null
     },
-    "records": []
+    "caseContent": {
+      "caseInfo": {
+        "caseId": "156e8d18-3342-4fea-b0dd-ac412404bad2",
+        "caseTypeId": "civil",
+        "title": "林某诉虚拟文创商贸有限公司著作权纠纷",
+        "caseNumber": "（2026）虚法民初01号",
+        "courtName": "虚拟人民法院",
+        "causeOfAction": "侵害作品信息网络传播权、著作权侵权责任纠纷",
+        "subjectMatter": "原创国风插画《山海鹿鸣》",
+        "summary": "原告林某于2025年3月10日独立创作完成国风插画《山海鹿鸣》，并于2025年3月15日在社交平台公开发表并标注版权声明。2025年6月，原告发现被告未经许可，将该作品用于电商店铺首页海报、产品包装和宣传短视频，未署名、未支付版权费用。被告认可原告系涉案作品权利人并认可曾使用涉案图片，但主张图片来自网络公开素材库，不知晓版权限制；使用时间较短、传播范围和收益有限，并已下架相关素材，因此不同意原告提出的高额赔偿和赔礼道歉请求。",
+        "legalEffectDisclaimer": "本案仅用于教学模拟，不产生司法效力。"
+      },
+      "sourceDocuments": [
+        {
+          "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+          "title": "民事起诉状",
+          "kind": "teaching_supplement",
+          "fileName": "民事起诉状.md",
+          "pageCount": null,
+          "sha256": "983eb300308265e5b5bfb5f45b8155200a69b756535e9c983c05b08d864df01e"
+        },
+        {
+          "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+          "title": "民事答辩状",
+          "kind": "teaching_supplement",
+          "fileName": "民事答辩状.md",
+          "pageCount": null,
+          "sha256": "119c02abed4d1ce79388aeb794763610aa73dc7615512c9cc5b3f1f5e675c647"
+        },
+        {
+          "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+          "title": "原告证据材料",
+          "kind": "teaching_supplement",
+          "fileName": "原告证据材料.md",
+          "pageCount": null,
+          "sha256": "e1cc85fec014ec116e1d7b6ba8b9e38aec4bf78a72d30c11f301db2c31cb12ed"
+        },
+        {
+          "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+          "title": "被告证据材料",
+          "kind": "teaching_supplement",
+          "fileName": "被告证据材料.md",
+          "pageCount": null,
+          "sha256": "eb31aab7abd790bfdda2202d561d6fdea1d7e926dfd9722162f34240455aec9c"
+        }
+      ],
+      "participants": [
+        {
+          "participantId": "judge",
+          "role": "judge",
+          "displayName": "张某某",
+          "entityType": "natural_person",
+          "controlType": "agent_or_human",
+          "description": "独任审判员"
+        },
+        {
+          "participantId": "clerk",
+          "role": "clerk",
+          "displayName": "陆某某",
+          "entityType": "natural_person",
+          "controlType": "system",
+          "description": "书记员"
+        },
+        {
+          "participantId": "participant_claimant",
+          "role": "plaintiff",
+          "displayName": "林某",
+          "entityType": "natural_person",
+          "controlType": "human",
+          "description": "独立插画设计师"
+        },
+        {
+          "participantId": "participant_defense",
+          "role": "defendant",
+          "displayName": "虚拟文创商贸有限公司",
+          "entityType": "legal_entity",
+          "controlType": "human",
+          "description": "商用带货企业"
+        }
+      ],
+      "partyPositions": [
+        {
+          "positionId": "29b9bf1e-321f-55dc-9c98-f89f38c1ad1d",
+          "sequence": 1,
+          "participantId": "participant_defense",
+          "text": "庭前独有观点，尚未正式发言。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "positionId": "cbf8ffa6-f9fa-5ecb-bb57-fd6ad446aeb2",
+          "sequence": 2,
+          "participantId": "participant_defense",
+          "text": "使用时间较短、传播范围有限，没有因涉案作品获得高额利润。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "positionId": "6e9da4f8-9cca-5b29-a15f-f5d70a52c3e0",
+          "sequence": 3,
+          "participantId": "participant_defense",
+          "text": "涉诉后已下架、删除相关素材。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "positionId": "eef7bb1b-6b62-5b44-a356-f283f959c47b",
+          "sequence": 4,
+          "participantId": "participant_defense",
+          "text": "不同意公开赔礼道歉和28,000元赔偿请求，愿在合理范围内承担责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "disputeFocuses": [
+        {
+          "focusId": "topic_authorization",
+          "sequence": 1,
+          "text": "原告是否为《山海鹿鸣》的合法著作权人。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "focusId": "48b22591-21bb-53b4-bb16-3cc18bbfedb0",
+          "sequence": 2,
+          "text": "被告使用涉案作品的行为是否构成著作权侵权。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "focusId": "21328aa2-4daf-5faf-b010-0265245c6044",
+          "sequence": 3,
+          "text": "被告是否存在过错，是否应承担赔礼道歉、赔偿损失等民事责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "focusId": "3817cc9a-b412-557d-9fa3-3fad6f46116a",
+          "sequence": 4,
+          "text": "原告主张的赔偿金额及维权费用是否合理。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "evidenceGroups": [
+        {
+          "evidenceGroupId": "evidence_screenshot",
+          "sequence": 1,
+          "offeringParticipantId": "participant_claimant",
+          "name": "主体资格、作品权属与首次发表",
+          "proofPurpose": "证明原、被告诉讼主体适格，并证明原告创作涉案作品、在被告使用前公开发表且明确标注版权限制。",
+          "materials": [
+            {
+              "materialId": "69d4fd60-fb9c-531e-82e3-c0927b88d957",
+              "sequence": 1,
+              "name": "原告身份证复印件",
+              "source": "原告本人提供",
+              "displayText": "原告身份证复印件；来源：原告本人提供。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "68ae77a2-1962-5ca7-8998-d4343be75b35",
+              "sequence": 2,
+              "name": "被告企业工商信息截图",
+              "source": "国家企业信用信息公示系统",
+              "displayText": "被告企业工商信息截图；来源：国家企业信用信息公示系统。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "ec37090e-f3a1-569a-b344-05d3c9ce1953",
+              "sequence": 3,
+              "name": "原始工程文件",
+              "source": "原告创作留存",
+              "displayText": "原始工程文件；来源：原告创作留存。",
+              "mediaType": "project_file",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "b8fc664a-eef2-5457-8d48-dce3e9c219cc",
+              "sequence": 4,
+              "name": "创作底稿",
+              "source": "原告创作留存",
+              "displayText": "创作底稿；来源：原告创作留存。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "2e5c4618-f319-5fb7-9f49-bfc920b6b1a7",
+              "sequence": 5,
+              "name": "首发平台发布记录截图",
+              "source": "原告网络公开平台",
+              "displayText": "首发平台发布记录截图；来源：原告网络公开平台。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "52cd81e7-dab9-58bf-a6e9-a8b37885ffbb",
+              "sequence": 6,
+              "name": "原创作品版权声明截图",
+              "source": "原告首发平台公示内容",
+              "displayText": "原创作品版权声明截图；来源：原告首发平台公示内容。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "79268b4e-4b17-5814-9db5-fdc122d87d26",
+          "sequence": 2,
+          "offeringParticipantId": "participant_claimant",
+          "name": "被告使用涉案作品",
+          "proofPurpose": "证明被告在商业宣传和商品销售中使用与原作实质性相似的图片。",
+          "materials": [
+            {
+              "materialId": "f821a26a-c2d6-5712-8934-62fe573fb5b7",
+              "sequence": 1,
+              "name": "侵权行为公证文书",
+              "source": "公证处依法出具",
+              "displayText": "侵权行为公证文书；来源：公证处依法出具。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "5e50e026-ddb0-5f62-825f-c65b0ab93543",
+              "sequence": 2,
+              "name": "店铺页面",
+              "source": "被告电商店铺取证页面",
+              "displayText": "店铺页面；来源：被告电商店铺取证页面。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "43beecd5-19ae-5c3e-a988-b090c1b7a88a",
+              "sequence": 3,
+              "name": "商品包装",
+              "source": "涉案商品包装取证",
+              "displayText": "商品包装；来源：涉案商品包装取证。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "c3ae83ff-4236-55d3-9832-a8384ceb2788",
+              "sequence": 4,
+              "name": "短视频截图及录屏",
+              "source": "被告官方短视频账号取证",
+              "displayText": "短视频截图及录屏；来源：被告官方短视频账号取证。",
+              "mediaType": "video",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "9e75205a-dfa4-5a5a-8f8d-57d3f2dd187e",
+              "sequence": 5,
+              "name": "作品对比图",
+              "source": "原告制作并提交",
+              "displayText": "作品对比图；来源：原告制作并提交。",
+              "mediaType": "image",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "825404d2-d514-513a-a22f-7a67334f6c14",
+          "sequence": 3,
+          "offeringParticipantId": "participant_claimant",
+          "name": "损失与维权支出",
+          "proofPurpose": "证明原告为维权支付律师费6,000元、公证费2,000元。",
+          "materials": [
+            {
+              "materialId": "c394da1e-12af-5d68-84f3-370e3fd8fc0e",
+              "sequence": 1,
+              "name": "律师费发票",
+              "source": "律所出具",
+              "displayText": "律师费发票；来源：律所出具。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "98e161e6-79e3-5df7-92d8-4e39d508fe12",
+              "sequence": 2,
+              "name": "公证费发票",
+              "source": "公证处出具",
+              "displayText": "公证费发票；来源：公证处出具。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "8eb4e72e87994bc1849b14cfe4ebad9f",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "0b9952e4-3680-52a2-ba2b-d4eb84d01b03",
+          "sequence": 4,
+          "offeringParticipantId": "participant_defense",
+          "name": "主体资格与图片来源",
+          "proofPurpose": "证明被告诉讼主体适格，并证明被告主张的图片取得来源以及页面未显示明显版权警示。",
+          "materials": [
+            {
+              "materialId": "9a0b695e-b682-518d-aa26-a557cb69b548",
+              "sequence": 1,
+              "name": "被告营业执照、法定代表人身份证明",
+              "source": "被告提交",
+              "displayText": "被告营业执照、法定代表人身份证明；来源：被告提交。",
+              "mediaType": "document",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "569ca9f0-fdbc-5353-a20a-0a8b40ff51f1",
+              "sequence": 2,
+              "name": "素材库下载页面截图",
+              "source": "网络公开素材库页面",
+              "displayText": "素材库下载页面截图；来源：网络公开素材库页面。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        },
+        {
+          "evidenceGroupId": "07fba8e8-43b8-5bb0-8ca7-ae983133e133",
+          "sequence": 5,
+          "offeringParticipantId": "participant_defense",
+          "name": "下架和经营影响",
+          "proofPurpose": "证明被告已停止使用，并主张涉案图片对销量影响有限。",
+          "materials": [
+            {
+              "materialId": "05cb3c18-ee40-50ff-80cb-42a45ff591d0",
+              "sequence": 1,
+              "name": "下架删除后台记录",
+              "source": "被告后台记录",
+              "displayText": "下架删除后台记录；来源：被告后台记录。",
+              "mediaType": "web_capture",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            },
+            {
+              "materialId": "20003dea-a207-5435-8e5c-713df9508ecb",
+              "sequence": 2,
+              "name": "店铺销量数据截图",
+              "source": "被告店铺经营数据",
+              "displayText": "店铺销量数据截图；来源：被告店铺经营数据。",
+              "mediaType": "data_export",
+              "sourceRefs": [
+                {
+                  "sourceDocumentId": "0aa6d3331bc54d879f27b22f14ee2ce2",
+                  "pageStart": null,
+                  "pageEnd": null,
+                  "quote": ""
+                }
+              ],
+              "resource": null
+            }
+          ]
+        }
+      ],
+      "legalSources": [],
+      "witnessProfiles": [],
+      "segmentContents": [
+        {
+          "stepId": "eceea6f1-d0f6-5cfa-9f08-359fce0ed271",
+          "speakerRole": "judge",
+          "contentSource": "manual",
+          "text": "经核对，原告林某、被告虚拟文创商贸有限公司均已到庭。虚拟人民法院今天依法公开审理原告林某与被告虚拟文创商贸有限公司著作权侵权纠纷一案。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "faaf3bae-ebe8-5616-a620-4b27e7ee50e9",
+          "speakerRole": "judge",
+          "contentSource": "manual",
+          "text": "本案适用简易程序，由审判员张某某独任审理，书记员陆某某担任法庭记录。当事人依法享有陈述、举证、质证、辩论和申请回避等诉讼权利，并应当遵守法庭秩序、如实陈述。双方均表示不申请回避。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "5e79eb66-12e2-5634-9651-100652cb20bc",
+          "speakerRole": "plaintiff",
+          "contentSource": "manual",
+          "text": "我的诉讼请求有四项：第一，请求判令被告停止使用《山海鹿鸣》并删除相关素材；第二，请求被告在其电商店铺首页和官方短视频账号置顶发布致歉声明七日；第三，请求被告赔偿经济损失二万元、律师费六千元、公证费二千元，共计二万八千元；第四，请求被告承担本案诉讼费用。涉案作品由我独立创作并首先发表，被告未经许可将作品用于店铺海报、产品包装和宣传短视频，未署名也未支付费用。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "0431b67b-9390-5cac-99dd-cb294809ea58",
+          "speakerRole": "defendant",
+          "contentSource": "manual",
+          "text": "我方认可原告是涉案作品权利人，也认可曾使用涉案图片，但图片是工作人员从网络公开素材库下载，页面没有明显版权警示，我方没有主观侵权恶意。使用时间较短，对销量影响有限，且知晓争议后已经下架删除。我方不同意公开赔礼道歉及二万八千元赔偿请求，愿意在合理范围内承担责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "a1ac2e74-87ea-5966-981d-df0c9fb8a4af",
+          "speakerRole": "judge",
+          "contentSource": "manual",
+          "text": "根据原告的诉讼请求和被告的答辩意见，本案争议焦点为：第一，原告是否为《山海鹿鸣》的合法著作权人；第二，被告使用涉案作品是否构成侵权；第三，被告是否存在过错并应承担赔礼道歉、赔偿损失等责任；第四，原告主张的赔偿金额及维权费用是否合理。双方是否听清？",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "7c42c2d5-0b52-54dc-9b28-9defd74162aa",
+          "speakerRole": "plaintiff",
+          "contentSource": "manual",
+          "text": "请求支持原告的诉讼请求。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "stepId": "b5bdd6a1-b2e6-534f-85fa-6e188d80e2c9",
+          "speakerRole": "defendant",
+          "contentSource": "manual",
+          "text": "请求依法驳回原告过高的赔偿及赔礼道歉请求，合理认定我方责任。",
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "f7740540eedc471fbebdac23c8e24f28",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        }
+      ],
+      "civil": {
+        "claims": [
+          {
+            "claimId": "1d30218f-5d8f-5051-a62e-e548063f5be5",
+            "sequence": 1,
+            "claimantParticipantId": "participant_claimant",
+            "category": "cease_infringement",
+            "text": "判令被告立即停止使用《山海鹿鸣》，删除电商平台、短视频平台和产品包装上的全部侵权图片及素材。",
+            "amount": null,
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "claimId": "8d0c9165-d415-516a-b034-63b56ff31e30",
+            "sequence": 2,
+            "claimantParticipantId": "participant_claimant",
+            "category": "public_apology",
+            "text": "判令被告在电商店铺首页及官方短视频账号置顶发布致歉声明七日，向原告公开赔礼道歉，致歉内容需经法院审核。",
+            "amount": null,
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "claimId": "129e35ef-5caf-5d39-969e-8bc84eae1581",
+            "sequence": 3,
+            "claimantParticipantId": "participant_claimant",
+            "category": "monetary_compensation",
+            "text": "判令被告赔偿经济损失20,000元、律师费6,000元、公证费2,000元，共计28,000元。",
+            "amount": {
+              "currency": "CNY",
+              "totalAmountFen": 2800000,
+              "components": [
+                {
+                  "name": "经济损失",
+                  "amountFen": 2000000
+                },
+                {
+                  "name": "律师费",
+                  "amountFen": 600000
+                },
+                {
+                  "name": "公证费",
+                  "amountFen": 200000
+                }
+              ]
+            },
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "claimId": "516e9c3b-2ea1-51b6-93aa-97eaf3ab4f9e",
+            "sequence": 4,
+            "claimantParticipantId": "participant_claimant",
+            "category": "litigation_costs",
+            "text": "判令被告承担本案诉讼费用。",
+            "amount": null,
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "b7f9e28ec4c5478ebc2c64c8b365b656",
+                "pageStart": null,
+                "pageEnd": null,
+                "quote": ""
+              }
+            ]
+          }
+        ]
+      },
+      "criminal": null
+    },
+    "speechRecords": []
   },
   "participantIntentPassResponse": {
     "investigation_id": "inv_001",
@@ -467,7 +3585,10 @@
     "decision_revision": 10,
     "scope": "request",
     "decision": "action",
-    "action": { "type": "reject_request", "requestId": "request_01" },
+    "action": {
+      "type": "reject_request",
+      "requestId": "request_01"
+    },
     "utterance": {
       "mode": "text",
       "text": "本次申请暂不准许。"

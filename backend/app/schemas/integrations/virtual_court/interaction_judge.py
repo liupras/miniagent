@@ -9,31 +9,13 @@ from typing import Annotated, Any, Literal, Union
 from pydantic import Field, model_validator
 
 from .judge import StrictModel
+from .runtime_case import SpeechRecord, validate_case, validate_records, topic_ids
 
 
 Id = Annotated[str, Field(min_length=1, max_length=128, pattern=r"\S")]
 Sha256 = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 Mode = Literal["civil_investigation", "criminal_investigation", "criminal_debate"]
 Scope = Literal["auto", "request", "next", "summary"]
-
-
-class JudgeParticipant(StrictModel):
-    participantId: Id
-    roleId: Id
-    displayName: str
-
-
-class JudgeTopic(StrictModel):
-    topicId: Id
-    text: str
-
-
-class JudgeCaseContext(StrictModel):
-    summary: str
-    participants: list[JudgeParticipant]
-    topics: list[JudgeTopic]
-    # Case material differs by domain. Server builds and validates this material.
-    domainData: dict[str, Any]
 
 
 class JudgeFloorRequest(StrictModel):
@@ -61,19 +43,6 @@ class JudgeInteraction(StrictModel):
     activeTurn: None
 
 
-class JudgeRecord(StrictModel):
-    sequence: Annotated[int, Field(ge=1)]
-    stepId: Id
-    participantId: Id
-    roleId: Id
-    text: Annotated[str, Field(min_length=1, max_length=8000, pattern=r"\S")]
-    turnId: Id | None
-    speechKind: Id | None
-    topicId: Id | None
-    evidenceGroupIds: list[Id]
-    contextEvidenceGroupIds: list[Id]
-
-
 class JudgeDecisionRequest(StrictModel):
     callId: Id
     roomEpoch: Id
@@ -82,7 +51,7 @@ class JudgeDecisionRequest(StrictModel):
     sourceStateVersion: Annotated[int, Field(ge=0)]
     caseRevisionId: Id
     caseContentSha256: Sha256
-    procedureVersionId: Id
+    procedureRevisionId: Id
     procedureSha256: Sha256
     courtTypeId: Literal["civil", "criminal"]
     targetParticipantId: Id
@@ -91,8 +60,8 @@ class JudgeDecisionRequest(StrictModel):
     scope: Scope
     requestId: Id | None = None
     interaction: JudgeInteraction
-    caseContext: JudgeCaseContext
-    records: list[JudgeRecord] = Field(max_length=512)
+    caseContent: dict[str, Any]
+    speechRecords: list[SpeechRecord] = Field(max_length=512)
 
     @model_validator(mode="after")
     def current_decision(self):
@@ -102,23 +71,22 @@ class JudgeDecisionRequest(StrictModel):
             raise ValueError("decision binding does not match interaction")
         if state.mode.startswith("civil_") != (self.courtTypeId == "civil"):
             raise ValueError("court domain does not match interaction mode")
-        people = self.caseContext.participants
-        person_ids = [person.participantId for person in people]
-        topic_ids = [topic.topicId for topic in self.caseContext.topics]
-        request_ids = [item.requestId for item in state.pendingRequests]
-        if (len(person_ids) != len(set(person_ids)) or
-                len(topic_ids) != len(set(topic_ids)) or
-                len(request_ids) != len(set(request_ids))):
-            raise ValueError("duplicate case or request ID")
-        if not any(person.participantId == self.targetParticipantId and
-                   person.roleId == "judge" for person in people):
-            raise ValueError("target participant is not the judge")
+        validate_case(self.caseContent, self.courtTypeId)
+        validate_records(self.speechRecords, self.caseContent["participants"])
+        people = self.caseContent["participants"]
+        person_ids = [p["participantId"] for p in people]
+        topics = topic_ids(self.caseContent)
+        request_ids = [r.requestId for r in state.pendingRequests]
+        if len(set(request_ids)) != len(request_ids):
+            raise ValueError("duplicate requestId")
+        if not any(p["participantId"] == self.targetParticipantId and p["role"] == "judge" for p in people):
+            raise ValueError("target participant is not judge")
         if (len(state.allowedSpeakerRoles) != len(set(state.allowedSpeakerRoles)) or
                 len(state.speechKinds) != len(set(state.speechKinds)) or
                 not state.allowedSpeakerRoles or not state.speechKinds):
             raise ValueError("invalid step speech configuration")
         if (state.currentTopicId is not None and
-                state.currentTopicId not in topic_ids):
+                state.currentTopicId not in topics):
             raise ValueError("current topic is not in the case")
         if (len(state.displayedEvidenceGroupIds) !=
                 len(set(state.displayedEvidenceGroupIds)) or
@@ -127,16 +95,9 @@ class JudgeDecisionRequest(StrictModel):
             raise ValueError("duplicate evidence reference")
         if any(item.participantId not in person_ids or
                item.speechKind not in state.speechKinds or
-               item.topicId is not None and item.topicId not in topic_ids
+               item.topicId is not None and item.topicId not in topics
                for item in state.pendingRequests):
             raise ValueError("invalid pending request reference")
-        sequences = [item.sequence for item in self.records]
-        roles = {item.participantId: item.roleId for item in people}
-        if sequences != sorted(set(sequences)) or any(
-                roles.get(item.participantId) != item.roleId or
-                item.topicId is not None and item.topicId not in topic_ids
-                for item in self.records):
-            raise ValueError("invalid courtroom records")
         if self.scope == "request":
             if not any(item.requestId == self.requestId and not item.locked
                        for item in state.pendingRequests):

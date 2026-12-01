@@ -25,7 +25,7 @@ from app.services.virtual_court import (
 
 ROOT = Path(__file__).parent / "fixtures" / "transcript_v3"
 PREFIX = "/api/v3/integrations/virtual-court"
-ENDPOINT = PREFIX + "/transcript/generate"
+ENDPOINT = PREFIX + "/common/transcript/generate"
 HEADERS = {
     "Authorization": "Bearer test-only",
     "Content-Type": "application/json",
@@ -46,10 +46,10 @@ class TranscriptServiceStub:
         if self.error:
             raise self.error
         return TranscriptGenerateResponseV3(
-            state_version=body.state_version,
+            stateVersion=body.stateVersion,
             records=[
                 {"sequence": record.sequence, "text": record.text}
-                for record in body.records
+                for record in body.speechRecords
             ],
         )
 
@@ -93,7 +93,7 @@ def test_frozen_requests_through_http_route(case):
     assert response.status_code == (200 if case["valid"] else 422), response.text
     assert len(service.requests) == int(case["valid"])
     if case["valid"]:
-        assert response.json()["state_version"] == service.requests[0].state_version
+        assert response.json()["stateVersion"] == service.requests[0].stateVersion
     else:
         assert response.json()["error"]["code"] == "INVALID_REQUEST"
 
@@ -172,13 +172,10 @@ def test_openapi_has_minimal_transcript_contract():
     assert ENDPOINT in schema["paths"]
     components = schema["components"]["schemas"]
     assert set(components["TranscriptGenerateRequestV3"]["properties"]) == {
-        "state_version",
-        "case_info",
-        "participants",
-        "records",
+        "stateVersion", "caseRevisionId", "procedureId", "procedureRevisionId", "procedureName", "caseInfo", "participants", "speechRecords",
     }
     assert set(components["TranscriptGenerateResponseV3"]["properties"]) == {
-        "state_version",
+        "stateVersion",
         "records",
     }
 
@@ -207,7 +204,7 @@ def test_route_logs_metadata_but_not_payloads():
 def test_legacy_record_fields_are_rejected_before_generation(legacy_field):
     service = TranscriptServiceStub()
     body = load("cases/transcript-speech-request.json")
-    body["records"][0][legacy_field] = "legacy"
+    body["speechRecords"][0][legacy_field] = "legacy"
     response = client(service).post(ENDPOINT, headers=HEADERS, json=body)
     assert response.status_code == 422
     assert service.requests == []
@@ -216,10 +213,10 @@ def test_legacy_record_fields_are_rejected_before_generation(legacy_field):
 def test_arbitrary_configured_names_pass_through_without_regrouping():
     service = TranscriptServiceStub()
     body = load("cases/transcript-speech-request.json")
-    for index, record in enumerate(body["records"]):
-        record.update(stage_name="自定义阶段", step_name=f"步骤{index}", segment_name="同名环节")
+    for index, record in enumerate(body["speechRecords"]):
+        record.update(stageName="自定义阶段", stepName=f"步骤{index}", segmentName="同名环节")
     response = client(service).post(ENDPOINT, headers=HEADERS, json=body)
     assert response.status_code == 200
-    assert [item.sequence for item in service.requests[0].records] == [1, 2, 3]
-    assert all(item.stage_name == "自定义阶段" for item in service.requests[0].records)
-    assert all(item.segment_name == "同名环节" for item in service.requests[0].records)
+    assert [item.sequence for item in service.requests[0].speechRecords] == [1, 2, 3]
+    assert all(item.stageName == "自定义阶段" for item in service.requests[0].speechRecords)
+    assert all(item.segmentName == "同名环节" for item in service.requests[0].speechRecords)

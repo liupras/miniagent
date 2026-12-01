@@ -1,0 +1,879 @@
+{
+  "callId": "call_a87e3eb39b1947979aa47b84b068354e",
+  "roomEpoch": "trial_c11e0c47e9f7464b9aa672208611645f",
+  "stepId": "c867b145-37fa-5adb-bef1-36e89582dbcb",
+  "stepRunId": "step_c9bc3d8b00034eaa8a72375a41196b48",
+  "sourceStateVersion": 74,
+  "caseRevisionId": "26767cc56853466c859d39d0ba0b25e9",
+  "caseContentSha256": "b06a5fe4f9fbf90d1b2a61bbf6eb56194e8689621fa3da6942f5903c33d2975d",
+  "procedureRevisionId": "1c6d2abcabcb4549bffcb16fe185fd71",
+  "procedureSha256": "72aa2273d08c462faea6612b957dc345da0906463de2c7c3397b308023ed8357",
+  "courtTypeId": "criminal",
+  "targetParticipantId": "c06972ea-601f-5312-bd6a-8f58db84f78c",
+  "investigationId": "investigation_225b4ce78688433a9ad46970c4c199e0",
+  "decisionRevision": 0,
+  "scope": "next",
+  "caseContent": {
+    "caseInfo": {
+      "caseId": "6b4ddab6-e30e-4547-8186-227d591929e2",
+      "caseTypeId": "criminal",
+      "title": "康磊过失致人死亡案",
+      "caseNumber": "教学模拟-康磊-001",
+      "courtName": "虚拟人民法院",
+      "causeOfAction": "过失致人死亡罪（赛题指控）",
+      "subjectMatter": "康磊过失致人死亡案教学演示",
+      "summary": "2014年模拟法庭赛题以2012年穆辉死亡事件为背景。控方指控康磊过失致人死亡，康磊否认犯罪，辩护方认为不构罪。持剪刀冲突、持凳击打的经过，头部损伤来源、多因素死因、因果关系及正当防卫均须在庭审中调查。",
+      "legalEffectDisclaimer": "本案仅用于教学模拟，不产生司法效力。"
+    },
+    "sourceDocuments": [
+      {
+        "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+        "title": "附件3：第二届 康磊过失致人死亡案",
+        "kind": "original",
+        "fileName": "附件3：第二届 康磊过失致人死亡案.pdf",
+        "pageCount": 58,
+        "sha256": "e218c8f597dad985ee90872bcc1a994b50527dd62c5657f5f7a934d0dd2c35de"
+      },
+      {
+        "sourceDocumentId": "6b9d17d0f78148ea96f7068a64d798a7",
+        "title": "教学模拟起诉书草案",
+        "kind": "teaching_supplement",
+        "fileName": "教学模拟起诉书草案.md",
+        "pageCount": null,
+        "sha256": "9a8c4324f7f6c5af39c68c5e391f98fe3b8ee493900feccdb51c89946c5abd79"
+      }
+    ],
+    "participants": [
+      {
+        "participantId": "c06972ea-601f-5312-bd6a-8f58db84f78c",
+        "role": "judge",
+        "displayName": "审判长",
+        "entityType": "natural_person",
+        "controlType": "agent_or_human",
+        "description": "模拟审判长，具体姓名由训练角色决定。"
+      },
+      {
+        "participantId": "d302fefb-835b-57da-825a-f5e24bbe10ec",
+        "role": "clerk",
+        "displayName": "书记员",
+        "entityType": "natural_person",
+        "controlType": "system",
+        "description": "系统表演的模拟书记员。"
+      },
+      {
+        "participantId": "88cf1bd1-bb2f-59ef-8aaf-a59b3053f061",
+        "role": "prosecutor",
+        "displayName": "公诉人",
+        "entityType": "natural_person",
+        "controlType": "agent_or_human",
+        "description": "三江市平原区人民检察院公诉方教学角色，姓名由训练角色决定。"
+      },
+      {
+        "participantId": "5c6b4e57-be6d-5af5-b46f-173eb9629585",
+        "role": "defense_counsel",
+        "displayName": "辩护人",
+        "entityType": "natural_person",
+        "controlType": "agent_or_human",
+        "description": "康磊辩护方教学角色，姓名由训练角色决定。"
+      },
+      {
+        "participantId": "0722374e-e6cc-5d0e-8672-c31a7987c1cc",
+        "role": "accused",
+        "displayName": "康磊",
+        "entityType": "natural_person",
+        "controlType": "agent_or_human",
+        "description": "赛题被告人；卷宗身份日期记载不一致，不在训练中预断。"
+      },
+      {
+        "participantId": "71723c0f-4b09-56f3-b2f9-fe4f24e01680",
+        "role": "witness",
+        "displayName": "张根柏",
+        "entityType": "natural_person",
+        "controlType": "system",
+        "description": "社区安保队员，两次询问笔录的观察范围及差异构成询问重点。"
+      }
+    ],
+    "partyPositions": [
+      {
+        "positionId": "534b5f8d-20ad-5bb9-80c3-72b9f99de68b",
+        "sequence": 1,
+        "participantId": "88cf1bd1-bb2f-59ef-8aaf-a59b3053f061",
+        "text": "庭前独有观点，尚未正式发言。",
+        "sourceRefs": [
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 4,
+            "pageEnd": 5,
+            "quote": ""
+          },
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 23,
+            "pageEnd": 23,
+            "quote": ""
+          },
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 29,
+            "pageEnd": 29,
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "positionId": "09fea201-0c39-558e-a224-0b95ca581b87",
+        "sequence": 2,
+        "participantId": "5c6b4e57-be6d-5af5-b46f-173eb9629585",
+        "text": "辩护方认为康磊不构成所指控罪名，要求调查穆辉持剪刀攻击、康磊击打时的防卫情境，及原法医报告排除外力直接致死、多因素死因与损伤归属等问题。",
+        "sourceRefs": [
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 4,
+            "pageEnd": 4,
+            "quote": ""
+          },
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 6,
+            "pageEnd": 8,
+            "quote": ""
+          },
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 13,
+            "pageEnd": 14,
+            "quote": ""
+          },
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 23,
+            "pageEnd": 23,
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "positionId": "a2894cc0-082b-5bae-96e7-36a1c2d51f58",
+        "sequence": 3,
+        "participantId": "0722374e-e6cc-5d0e-8672-c31a7987c1cc",
+        "text": "康磊辩称自己没有犯法；两次讯问笔录中均称穆辉持剪刀攻击并追赶自己，自己以方木凳还击。",
+        "sourceRefs": [
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 4,
+            "pageEnd": 4,
+            "quote": ""
+          },
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 6,
+            "pageEnd": 8,
+            "quote": ""
+          }
+        ]
+      }
+    ],
+    "disputeFocuses": [
+      {
+        "focusId": "38c71c8f-6b06-5d78-b4da-13eeb44894b1",
+        "sequence": 1,
+        "text": "穆辉持剪刀攻击是否仍在进行，康磊追赶和持凳击打的时机、次数、部位及防卫边界",
+        "sourceRefs": []
+      },
+      {
+        "focusId": "c025df09-f056-5ca9-9800-7c2572c89c5f",
+        "sequence": 2,
+        "text": "穆辉头面部与其他损伤的形成时间、致伤工具及是否能归于康磊的击打",
+        "sourceRefs": []
+      },
+      {
+        "focusId": "6cbc35d9-316c-5431-8d5d-77c0483a481a",
+        "sequence": 3,
+        "text": "心脏肥大、损伤、饮酒和奔跑等因素与急性心功能衰竭的关系，以及两份鉴定意见的差异",
+        "sourceRefs": []
+      },
+      {
+        "focusId": "cfd1b5fa-8e1d-56ef-81ad-5961b22d49d6",
+        "sequence": 4,
+        "text": "康磊行为与穆辉死亡的因果关系、可预见性及过失致人死亡罪构成",
+        "sourceRefs": []
+      },
+      {
+        "focusId": "301445aa-2ba7-55d1-8379-3a7dc5c84d2b",
+        "sequence": 5,
+        "text": "张根柏、贺明等证言的观察距离、亲见范围与前后陈述差异",
+        "sourceRefs": []
+      }
+    ],
+    "evidenceGroups": [
+      {
+        "evidenceGroupId": "07a52fb8-03a7-5501-a406-57a1521f673d",
+        "sequence": 1,
+        "offeringParticipantId": "88cf1bd1-bb2f-59ef-8aaf-a59b3053f061",
+        "name": "控方事发经过材料",
+        "proofPurpose": "证明持凳冲突、追击及被害人倒地经过；目录收录不代表庭审已采信。",
+        "materials": [
+          {
+            "materialId": "182add94-6b9a-5e06-9a65-d19f66d2c34d",
+            "sequence": 1,
+            "name": "侦查机关起诉意见书",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "起诉意见书记载康磊持方凳追赶并向穆辉背部击打二、三下，穆辉继续跑动后倒地；该叙述属于侦查机关意见。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 5,
+                "pageEnd": 5,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          },
+          {
+            "materialId": "9eb5f0b9-70e3-5ba2-8141-e63c58c83f37",
+            "sequence": 2,
+            "name": "赵彬2012年10月21日询问笔录",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "赵彬称康磊从穆辉后方连续打了两三凳，穆辉随后倒地；其认为面部伤可能由倒地形成。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 29,
+                "pageEnd": 29,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          },
+          {
+            "materialId": "35d54f49-07f7-5e6a-ae22-4a92f2a39a8c",
+            "sequence": 3,
+            "name": "杜成2012年5月25日询问笔录",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "杜成称穆辉从发廊工具箱拿走牙剪，之后持剪刀离开；其未见后续康磊与穆辉冲突。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 50,
+                "pageEnd": 51,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          }
+        ]
+      },
+      {
+        "evidenceGroupId": "4f25918c-e323-5f16-85f0-1cb4a6d9e7f2",
+        "sequence": 2,
+        "offeringParticipantId": "88cf1bd1-bb2f-59ef-8aaf-a59b3053f061",
+        "name": "尸检与病理鉴定材料",
+        "proofPurpose": "讨论损伤、死因、鉴定限制及补充鉴定内部表述差异。",
+        "materials": [
+          {
+            "materialId": "662659f5-2e4d-5144-af64-6e689350de84",
+            "sequence": 1,
+            "name": "公安法医伤情鉴定书",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "鉴定书记载头面部挫裂伤，并将头面部损伤评为轻微伤；未对具体致伤者作出归属认定。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 12,
+                "pageEnd": 12,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          },
+          {
+            "materialId": "b0aa29f5-8470-51ba-9722-054ff9fd63fe",
+            "sequence": 2,
+            "name": "康诺法医病理检查报告",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "报告记载心脏肥大、血酒精浓度97.05mg/100ml等检查结果；排除外力作用直接导致死亡，提出多因素作用下急性心功能衰竭的意见。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 13,
+                "pageEnd": 14,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          },
+          {
+            "materialId": "dd2c45f0-2d11-577f-9a35-39058e8f5c15",
+            "sequence": 3,
+            "name": "公安刑事技术鉴定书",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "尸检记录列出头面部、上肢及膝部损伤；致伤工具推断涉及钝器，死因结论引用康诺报告及补充鉴定。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 15,
+                "pageEnd": 16,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          },
+          {
+            "materialId": "aac458af-cd60-54cc-ac19-0d9367de567e",
+            "sequence": 4,
+            "name": "康诺法医病理补充鉴定书",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "补充鉴定将头部损伤列为多因素之一；同页分析说明记载参与度25%～30%，结论记载20%～30%，须在庭审中核对。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 23,
+                "pageEnd": 23,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          }
+        ]
+      },
+      {
+        "evidenceGroupId": "62a99d90-a0d8-5d32-b056-2f8312bf8f01",
+        "sequence": 3,
+        "offeringParticipantId": "88cf1bd1-bb2f-59ef-8aaf-a59b3053f061",
+        "name": "张根柏两次证言",
+        "proofPurpose": "核对亲见范围、观察距离、持凳者行为及两次陈述差异；证人是否出庭由法官调度。",
+        "materials": [
+          {
+            "materialId": "796065fc-96f3-506a-9deb-c114b50f6a07",
+            "sequence": 1,
+            "name": "张根柏2012年5月25日询问笔录",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "张根柏称看到赤膊男子追打少年、后来倒在路上；对其如何倒地回答未看见。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 46,
+                "pageEnd": 46,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          },
+          {
+            "materialId": "dfcdf1cd-02a6-5f37-a0d5-3c971c60115d",
+            "sequence": 2,
+            "name": "张根柏2012年10月19日询问笔录",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "张根柏后称约60米外见路口冲突，约20米外见一男子持凳追击并向赤膊男子背部挥去，但未看清是否击中；解释先前未说是怕添麻烦。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 47,
+                "pageEnd": 48,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          }
+        ]
+      },
+      {
+        "evidenceGroupId": "a8b207b9-623d-5c4c-96b3-0d4fd508021d",
+        "sequence": 4,
+        "offeringParticipantId": "5c6b4e57-be6d-5af5-b46f-173eb9629585",
+        "name": "辩方供述及旁证",
+        "proofPurpose": "调查持剪刀攻击、防卫情境、他人亲见范围、损伤归属及证言差异。",
+        "materials": [
+          {
+            "materialId": "55d4a912-d59d-56a8-9d1f-63edf43eecc9",
+            "sequence": 1,
+            "name": "康磊2012年5月24日至25日讯问笔录",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "康磊称穆辉持剪刀划伤其手并持续追赶，自己持凳击打三次；称记不清具体击中部位，第三次感觉是右肩。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 6,
+                "pageEnd": 7,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          },
+          {
+            "materialId": "ca6db16c-5da0-51f8-ab7d-451de18271f0",
+            "sequence": 2,
+            "name": "康磊2013年2月2日讯问笔录",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "康磊后称三次击打主要在背部和肩部，穆辉倒地后爬起跑了几米又趴下；与首次笔录的部位表述须核对。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 8,
+                "pageEnd": 8,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          },
+          {
+            "materialId": "e80e0489-b052-5109-ba1e-256b041ed8e6",
+            "sequence": 3,
+            "name": "钱承两次询问笔录",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "钱承见穆辉持剪刀攻击并划伤康磊，康磊取凳之后的击打过程未亲见；后续版本同时转述康磊及围观者说法。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 35,
+                "pageEnd": 37,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          },
+          {
+            "materialId": "cf67eab5-d6e2-505b-a4d2-8fa9ead9c112",
+            "sequence": 4,
+            "name": "冯新梅两次询问笔录",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "冯新梅未见康磊击打穆辉，称取回的木凳无损坏、未见血迹；对冲突前观察的表述前后也有差异。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 30,
+                "pageEnd": 32,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          },
+          {
+            "materialId": "4fc20df5-837f-5466-9801-cf4db0c08cf6",
+            "sequence": 5,
+            "name": "贺明三次询问笔录",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "贺明称看到穆辉追打少年，后未亲见其倒地经过；2012年10月笔录称不知道张根柏是否看见倒地。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 52,
+                "pageEnd": 56,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          }
+        ]
+      },
+      {
+        "evidenceGroupId": "42ee924f-cc07-5cb4-8465-20b0a012b869",
+        "sequence": 5,
+        "offeringParticipantId": "5c6b4e57-be6d-5af5-b46f-173eb9629585",
+        "name": "鉴定与补充侦查过程",
+        "proofPurpose": "讨论补充鉴定形成过程与鉴定意见可采性，不以程序材料直接证明死亡原因。",
+        "materials": [
+          {
+            "materialId": "511e7ba8-18ec-59b2-9513-0d90194e05b1",
+            "sequence": 1,
+            "name": "检察机关补充侦查决定书",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "检察机关以事实不清、证据不足为由退回补充侦查；具体争点仍以庭审证据为准。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 22,
+                "pageEnd": 22,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          },
+          {
+            "materialId": "e440a8ac-1924-5b44-925f-841133982614",
+            "sequence": 2,
+            "name": "公安机关情况说明",
+            "source": "2014 年第二届全国大学生模拟法庭竞赛第一号赛题卷宗",
+            "displayText": "情况说明记载补充鉴定的委托和重新聘请原鉴定人的经过，可用于询问鉴定程序。",
+            "mediaType": "document",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 24,
+                "pageEnd": 24,
+                "quote": ""
+              }
+            ],
+            "resource": null
+          }
+        ]
+      }
+    ],
+    "legalSources": [
+      {
+        "legalSourceId": "03af7646-4d3c-5353-8548-9a1c741f4af5",
+        "title": "过失犯罪",
+        "citation": "《中华人民共和国刑法》（2011年修正）第十五条",
+        "text": "应当预见自己的行为可能发生危害社会的结果，因为疏忽大意而没有预见，或者已经预见而轻信能够避免，以致发生这种结果的，是过失犯罪。过失犯罪，法律有规定的才负刑事责任。"
+      },
+      {
+        "legalSourceId": "107a5412-22bd-5008-b913-5d63aa54acf1",
+        "title": "不可抗力和意外事件",
+        "citation": "《中华人民共和国刑法》（2011年修正）第十六条",
+        "text": "行为在客观上虽然造成了损害结果，但是不是出于故意或者过失，而是由于不能抗拒或者不能预见的原因所引起的，不是犯罪。"
+      },
+      {
+        "legalSourceId": "30615cd2-8bab-557d-b4f2-65e4882b6024",
+        "title": "正当防卫",
+        "citation": "《中华人民共和国刑法》（2011年修正）第二十条",
+        "text": "为了使国家、公共利益、本人或者他人的人身、财产和其他权利免受正在进行的不法侵害，而采取的制止不法侵害的行为，对不法侵害人造成损害的，属于正当防卫，不负刑事责任。正当防卫明显超过必要限度造成重大损害的，应当负刑事责任，但是应当减轻或者免除处罚。对正在进行行凶、杀人、抢劫、强奸、绑架以及其他严重危及人身安全的暴力犯罪，采取防卫行为，造成不法侵害人伤亡的，不属于防卫过当，不负刑事责任。"
+      },
+      {
+        "legalSourceId": "6d8b9f84-b482-5f04-85fa-85d7d68fb953",
+        "title": "过失致人死亡",
+        "citation": "《中华人民共和国刑法》（2011年修正）第二百三十三条",
+        "text": "过失致人死亡的，处三年以上七年以下有期徒刑；情节较轻的，处三年以下有期徒刑。本法另有规定的，依照规定。"
+      }
+    ],
+    "witnessProfiles": [
+      {
+        "participantId": "71723c0f-4b09-56f3-b2f9-fe4f24e01680",
+        "statementMaterialIds": [
+          "796065fc-96f3-506a-9deb-c114b50f6a07",
+          "dfcdf1cd-02a6-5f37-a0d5-3c971c60115d"
+        ],
+        "knownFacts": [
+          {
+            "text": "张根柏称自己和贺明值班巡逻，曾见赤膊男子追打一名少年，并随警员到发廊寻找该男子。",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 46,
+                "pageEnd": 47,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "text": "第一次询问时，张根柏回答未看见赤膊男子如何倒地。",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 46,
+                "pageEnd": 46,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "text": "第二次询问时，他称从约60米外看到路口有人冲突，从约20米外看到一男子持凳向赤膊男子背部挥去，未看清是否击中。",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 47,
+                "pageEnd": 47,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "text": "他解释两次陈述不同，是因为第一次怕添麻烦。",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 47,
+                "pageEnd": 48,
+                "quote": ""
+              }
+            ]
+          }
+        ],
+        "uncertainties": [
+          {
+            "text": "未亲见法医意义上的致命损伤形成，也不能据自己的观察判断死因。",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 46,
+                "pageEnd": 48,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "text": "第二次陈述未看清凳子是否击中，也未直接辨认持凳男子身份。",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 47,
+                "pageEnd": 47,
+                "quote": ""
+              }
+            ]
+          },
+          {
+            "text": "第一次否认看见倒地过程与第二次描述存在差异，须由庭审询问核对可信度。",
+            "sourceRefs": [
+              {
+                "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+                "pageStart": 46,
+                "pageEnd": 48,
+                "quote": ""
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "segmentContents": [
+      {
+        "stepId": "fdfe8ea1-f363-592d-867f-14b7482ae5a2",
+        "speakerRole": "prosecutor",
+        "contentSource": "manual",
+        "text": "公诉机关指控：2012年5月24日晚，穆辉饮酒后持理发剪与多人发生冲突。康磊与穆辉在刘家大堰路口发生冲突后拿起方木凳。侦查机关起诉意见书称，康磊追赶并向穆辉背部击打二、三下，穆辉继续跑动后倒地，送医抢救无效死亡。法医病理材料提出心脏肥大、身体损伤、饮酒和情绪激动等多因素作用下急性心功能衰竭的意见。公诉方主张康磊的行为与死亡结果具有刑法上的关联，其继续击打时对危害结果存在应当预见的过失，涉嫌构成过失致人死亡罪。击打经过、死因、因果关系及防卫问题，请法庭经调查和辩论后评议。",
+        "sourceRefs": [
+          {
+            "sourceDocumentId": "6b9d17d0f78148ea96f7068a64d798a7",
+            "pageStart": null,
+            "pageEnd": null,
+            "quote": ""
+          },
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 4,
+            "pageEnd": 5,
+            "quote": ""
+          },
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 23,
+            "pageEnd": 23,
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "stepId": "852a91bc-f1aa-5d47-b177-a5df4da7cdfa",
+        "speakerRole": "accused",
+        "contentSource": "manual",
+        "text": "康磊辩称自己没有犯法；两次讯问笔录中均称穆辉持剪刀攻击并追赶自己，自己以方木凳还击。",
+        "sourceRefs": [
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 4,
+            "pageEnd": 4,
+            "quote": ""
+          },
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 6,
+            "pageEnd": 8,
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "stepId": "4739926d-0a04-57cf-8482-aa96a81eeef9",
+        "speakerRole": "defense_counsel",
+        "contentSource": "manual",
+        "text": "辩护方认为康磊不构成所指控罪名，要求调查穆辉持剪刀攻击、康磊击打时的防卫情境，及原法医报告排除外力直接致死、多因素死因与损伤归属等问题。",
+        "sourceRefs": [
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 4,
+            "pageEnd": 4,
+            "quote": ""
+          },
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 6,
+            "pageEnd": 8,
+            "quote": ""
+          },
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 13,
+            "pageEnd": 14,
+            "quote": ""
+          },
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 23,
+            "pageEnd": 23,
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "stepId": "82a2d22f-a204-50ab-bfd4-3e02381551f5",
+        "speakerRole": "accused",
+        "contentSource": "manual",
+        "text": "康磊辩称自己没有犯法；两次讯问笔录中均称穆辉持剪刀攻击并追赶自己，自己以方木凳还击。",
+        "sourceRefs": [
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 4,
+            "pageEnd": 4,
+            "quote": ""
+          },
+          {
+            "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+            "pageStart": 6,
+            "pageEnd": 8,
+            "quote": ""
+          }
+        ]
+      }
+    ],
+    "civil": null,
+    "criminal": {
+      "charges": [
+        {
+          "chargeId": "7c69ddbc-1490-5a07-b399-08d6d361874f",
+          "sequence": 1,
+          "accusedParticipantIds": [
+            "0722374e-e6cc-5d0e-8672-c31a7987c1cc"
+          ],
+          "crimeName": "过失致人死亡罪",
+          "allegedFacts": "控方主张康磊在穆辉离开路口后继续持方木凳追击、击打；穆辉随后倒地并死亡。具体击打次数、部位、损伤来源和与死亡的因果关系均有争议。",
+          "prosecutionText": "公诉机关指控：2012年5月24日晚，穆辉饮酒后持理发剪与多人发生冲突。康磊与穆辉在刘家大堰路口发生冲突后拿起方木凳。侦查机关起诉意见书称，康磊追赶并向穆辉背部击打二、三下，穆辉继续跑动后倒地，送医抢救无效死亡。法医病理材料提出心脏肥大、身体损伤、饮酒和情绪激动等多因素作用下急性心功能衰竭的意见。公诉方主张康磊的行为与死亡结果具有刑法上的关联，其继续击打时对危害结果存在应当预见的过失，涉嫌构成过失致人死亡罪。击打经过、死因、因果关系及防卫问题，请法庭经调查和辩论后评议。",
+          "legalSourceIds": [
+            "03af7646-4d3c-5353-8548-9a1c741f4af5",
+            "6d8b9f84-b482-5f04-85fa-85d7d68fb953"
+          ],
+          "sourceRefs": [
+            {
+              "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+              "pageStart": 4,
+              "pageEnd": 5,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "308de1b7679744d79e313cc51f546516",
+              "pageStart": 23,
+              "pageEnd": 23,
+              "quote": ""
+            },
+            {
+              "sourceDocumentId": "6b9d17d0f78148ea96f7068a64d798a7",
+              "pageStart": null,
+              "pageEnd": null,
+              "quote": ""
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "speechRecords": [
+    {
+      "participantId": "c06972ea-601f-5312-bd6a-8f58db84f78c",
+      "sequence": 1,
+      "stepId": "ef5e321a-fc9e-538e-b583-2cb044ff73e8",
+      "role": "judge",
+      "text": "庭审正式提交：现在开庭。",
+      "stageName": "开庭",
+      "stepName": "庭前准备",
+      "segmentName": "宣布开庭",
+      "turnId": "",
+      "speechKind": "",
+      "topicId": "",
+      "evidenceGroupIds": [],
+      "contextEvidenceGroupIds": [],
+      "replyToTurnId": "",
+      "sourceRequestId": null
+    },
+    {
+      "participantId": "88cf1bd1-bb2f-59ef-8aaf-a59b3053f061",
+      "sequence": 2,
+      "stepId": "fdfe8ea1-f363-592d-867f-14b7482ae5a2",
+      "role": "prosecutor",
+      "text": "庭审正式提交：公诉机关指控：2012年5月24日晚，穆辉饮酒后持理发剪与多人发生冲突。康磊与穆辉在刘家大堰路口发生冲突后拿起方木凳。侦查机关起诉意见书称，康磊追赶并向穆辉背部击打二、三下，穆辉继续跑动后倒地，送医抢救无效死亡。法医病理材料提出心脏肥大、身体损伤、饮酒和情绪激动等多因素作用下急性心功能衰竭的意见。公诉方主张康磊的行为与死亡结果具有刑法上的关联，其继续击打时对危害结果存在应当预见的过失，涉嫌构成过失致人死亡罪。击打经过、死因、因果关系及防卫问题，请法庭经调查和辩论后评议。",
+      "stageName": "法庭调查",
+      "stepName": "起诉书宣读与回应",
+      "segmentName": "宣读起诉书",
+      "turnId": "",
+      "speechKind": "",
+      "topicId": "",
+      "evidenceGroupIds": [],
+      "contextEvidenceGroupIds": [],
+      "replyToTurnId": "",
+      "sourceRequestId": null
+    },
+    {
+      "participantId": "0722374e-e6cc-5d0e-8672-c31a7987c1cc",
+      "sequence": 3,
+      "stepId": "852a91bc-f1aa-5d47-b177-a5df4da7cdfa",
+      "role": "accused",
+      "text": "庭审正式提交：康磊辩称自己没有犯法；两次讯问笔录中均称穆辉持剪刀攻击并追赶自己，自己以方木凳还击。",
+      "stageName": "法庭调查",
+      "stepName": "起诉书宣读与回应",
+      "segmentName": "被告人回应",
+      "turnId": "",
+      "speechKind": "",
+      "topicId": "",
+      "evidenceGroupIds": [],
+      "contextEvidenceGroupIds": [],
+      "replyToTurnId": "",
+      "sourceRequestId": null
+    },
+    {
+      "participantId": "5c6b4e57-be6d-5af5-b46f-173eb9629585",
+      "sequence": 4,
+      "stepId": "4739926d-0a04-57cf-8482-aa96a81eeef9",
+      "role": "defense_counsel",
+      "text": "庭审正式提交：辩护方认为康磊不构成所指控罪名，要求调查穆辉持剪刀攻击、康磊击打时的防卫情境，及原法医报告排除外力直接致死、多因素死因与损伤归属等问题。",
+      "stageName": "法庭调查",
+      "stepName": "起诉书宣读与回应",
+      "segmentName": "辩护人回应",
+      "turnId": "",
+      "speechKind": "",
+      "topicId": "",
+      "evidenceGroupIds": [],
+      "contextEvidenceGroupIds": [],
+      "replyToTurnId": "",
+      "sourceRequestId": null
+    }
+  ],
+  "interaction": {
+    "investigationId": "investigation_225b4ce78688433a9ad46970c4c199e0",
+    "mode": "criminal_investigation",
+    "status": "ready",
+    "decisionRevision": 0,
+    "currentTopicId": "38c71c8f-6b06-5d78-b4da-13eeb44894b1",
+    "displayedEvidenceGroupIds": [],
+    "presentedEvidenceGroupIds": [],
+    "pendingRequests": [],
+    "allowedSpeakerRoles": [
+      "prosecutor",
+      "defense_counsel",
+      "accused",
+      "witness"
+    ],
+    "speechKinds": [
+      "question_accused",
+      "question_witness",
+      "present_evidence",
+      "examine_evidence",
+      "statement"
+    ],
+    "roundIndex": 0,
+    "roundLabels": [],
+    "activeTurn": null
+  }
+}

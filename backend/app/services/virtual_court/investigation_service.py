@@ -72,7 +72,7 @@ class InvestigationAgentService:
                         response = validator(result.text, request)
                         logger.info(
                             "[InvestigationAgent] validated: operation={}, attempts={}, records={}",
-                            operation, attempt + 1, len(request.records),
+                            operation, attempt + 1, len(request.speechRecords),
                         )
                         return response
                     except ToolNotRegisteredError as exc:

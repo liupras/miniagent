@@ -1,5 +1,5 @@
 {
-  "state_version": 42,
+  "stateVersion": 42,
   "records": [
     {
       "sequence": 1,
@@ -7,7 +7,7 @@
     },
     {
       "sequence": 2,
-      "text": "请求判令被告停止侵权并赔偿经济损失。"
+      "text": "请求停止侵权。"
     },
     {
       "sequence": 3,

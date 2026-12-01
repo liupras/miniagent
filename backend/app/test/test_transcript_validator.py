@@ -12,27 +12,10 @@ from app.services.virtual_court import (
 
 
 def request():
-    return TranscriptGenerateRequestV3.model_validate({
-        "state_version": 42,
-        "case_info": {
-            "case_id": "case-01",
-            "case_number": "（2026）虚法民初01号",
-            "court_name": "虚拟人民法院",
-            "procedure": "民事一审简易程序",
-            "cause_of_action": "著作权侵权纠纷",
-            "subject_matter": "《山海鹿鸣》",
-            "is_simulated": True,
-            "legal_effect_disclaimer": "模拟案件，不产生司法效力。",
-        },
-        "participants": [{
-            "participant_id": "judge-01", "role": "judge",
-            "display_name": "张某某", "description": "独任审判员",
-        }],
-        "records": [{
-            "sequence": 1, "stage_name": "开庭", "step_name": "开庭仪式", "segment_name": "宣布开庭",
-            "role": "judge", "text": "现在，嗯，开庭。", "is_intervention": False,
-        }],
-    })
+    from app.test.unified_trial_samples import transcript_body
+    data=transcript_body(1)
+    return TranscriptGenerateRequestV3.model_validate(data)
+
 
 
 def output(text="现在开庭。", sequence=1, **changes):
@@ -41,9 +24,9 @@ def output(text="现在开庭。", sequence=1, **changes):
     return json.dumps(data, ensure_ascii=False)
 
 
-def test_valid_output_receives_trusted_state_version():
+def test_valid_output_receives_trusted_stateVersion():
     response = validate_transcript_agent_output(output(), request())
-    assert response.state_version == 42
+    assert response.stateVersion == 42
     assert response.records[0].sequence == 1
     assert response.records[0].text == "现在开庭。"
 
@@ -58,7 +41,7 @@ def test_valid_output_receives_trusted_state_version():
         '{"records":[],"records":[]}',
         output(text="   "),
         output(sequence=2),
-        output(state_version=999),
+        output(stateVersion=999),
         output(warnings=[]),
     ],
 )
@@ -70,7 +53,7 @@ def test_invalid_agent_output_is_rejected(raw):
 
 def test_reordered_or_missing_sequences_are_rejected():
     req = request().model_copy(deep=True)
-    req.records.append(req.records[0].model_copy(update={"sequence": 2}))
+    req.speechRecords.append(req.speechRecords[0].model_copy(update={"sequence": 2}))
     for records in (
         [{"sequence": 2, "text": "二"}, {"sequence": 1, "text": "一"}],
         [{"sequence": 1, "text": "一"}],

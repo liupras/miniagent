@@ -64,19 +64,19 @@ def main() -> int:
             if path.stat().st_size > body_limit:
                 reason = "body_size"
             elif item["kind"] == "request":
-                size = content_size(data["case_info"])
+                size = content_size(data["caseInfo"])
                 size += content_size(data["participants"])
-                size += content_size(data["records"])
+                size += content_size(data["speechRecords"])
                 if size > limits["content_max_codepoints"]:
                     reason = "content_budget"
 
         if not reason and item.get("request"):
             request = read(ROOT / item["request"])
-            if data["state_version"] != request["state_version"]:
+            if data["stateVersion"] != request["stateVersion"]:
                 reason = "stale_state"
             elif item["kind"] == "response" and [
                 record["sequence"] for record in data["records"]
-            ] != [record["sequence"] for record in request["records"]]:
+            ] != [record["sequence"] for record in request["speechRecords"]]:
                 reason = "record_mismatch"
 
         expected_reason = item.get("reason", "")

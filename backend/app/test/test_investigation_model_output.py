@@ -30,8 +30,6 @@ def _judge(scope=None):
     data = _fixture("judgeAgentRequest")
     if scope is not None:
         data["scope"] = scope
-    data["case_context"]["participants"] = [
-        {"participantId": "participant_claimant", "displayName": "原告"}]
     return JudgeNextActionRequest.model_validate(data)
 
 

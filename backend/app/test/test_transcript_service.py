@@ -27,31 +27,11 @@ def anyio_backend():
 
 
 def request(**changes):
-    data = {
-        "state_version": 42,
-        "case_info": {
-            "case_id": "case-01", "case_number": "（2026）虚法民初01号",
-            "court_name": "虚拟人民法院", "procedure": "民事一审简易程序",
-            "cause_of_action": "著作权侵权纠纷", "subject_matter": "《山海鹿鸣》",
-            "is_simulated": True, "legal_effect_disclaimer": "模拟案件。",
-        },
-        "participants": [{
-            "participant_id": "judge-01", "role": "judge",
-            "display_name": "张某某", "description": "独任审判员",
-        }],
-        "records": [
-            {
-                "sequence": 1, "stage_name": "开庭", "step_name": "开庭仪式", "segment_name": "宣布开庭",
-                "role": "judge", "text": "现在开庭。", "is_intervention": False,
-            },
-            {
-                "sequence": 2, "stage_name": "法庭调查", "step_name": "诉辩陈述", "segment_name": "原告诉讼请求与理由",
-                "role": "plaintiff", "text": "请求停止侵权。", "is_intervention": False,
-            },
-        ],
-    }
+    from app.test.unified_trial_samples import transcript_body
+    data=transcript_body(2)
     data.update(changes)
     return TranscriptGenerateRequestV3.model_validate(data)
+
 
 
 def output(first="现在开庭。", second="请求停止侵权。"):
@@ -96,7 +76,7 @@ async def test_generate_uses_dedicated_agent_and_complete_material():
 
     response = await TranscriptService(factory).generate(req)
 
-    assert response.state_version == req.state_version
+    assert response.stateVersion == req.stateVersion
     assert [record.sequence for record in response.records] == [1, 2]
     assert factory.names == ["virtual_court_common_transcript_writer"]
     call = runner.calls[0]
@@ -109,7 +89,7 @@ async def test_generate_uses_dedicated_agent_and_complete_material():
     ]}
     assert "case_info" not in call["query"]
     assert "participants" not in call["query"]
-    assert "state_version" not in call["query"]
+    assert "stateVersion" not in call["query"]
 
 
 @pytest.mark.anyio
@@ -117,7 +97,7 @@ async def test_invalid_output_is_repaired_once_with_original_material():
     runner = Runner([AgentExecution("{}"), AgentExecution(output())])
     response = await TranscriptService(Factory(runner)).generate(request())
 
-    assert response.state_version == 42
+    assert response.stateVersion == 42
     assert len(runner.calls) == 2
     assert runner.calls[1]["history"] == [
         {"role": "user", "content": runner.calls[0]["query"]},
@@ -149,14 +129,14 @@ async def test_generation_and_repair_share_one_deadline():
 
 
 @pytest.mark.anyio
-async def test_agent_cannot_supply_state_version_or_extra_fields():
+async def test_agent_cannot_supply_stateVersion_or_extra_fields():
     invalid = json.dumps(
-        {"state_version": 999, "records": []},
+        {"stateVersion": 999, "records": []},
         ensure_ascii=False,
     )
     runner = Runner([AgentExecution(invalid), AgentExecution(output())])
     response = await TranscriptService(Factory(runner)).generate(request())
-    assert response.state_version == 42
+    assert response.stateVersion == 42
     assert len(runner.calls) == 2
 
 
@@ -167,7 +147,7 @@ async def test_unexpected_tool_call_is_rejected_and_repaired():
         [AgentExecution(output(), (tool,)), AgentExecution(output())]
     )
     response = await TranscriptService(Factory(runner)).generate(request())
-    assert response.state_version == 42
+    assert response.stateVersion == 42
     assert len(runner.calls) == 2
     assert "unexpected_tool_call" in runner.calls[1]["query"]
 
@@ -193,7 +173,7 @@ async def test_repair_history_does_not_cross_requests():
     )
     service = TranscriptService(Factory(runner))
     await service.generate(request())
-    await service.generate(request(state_version=43))
+    await service.generate(request(stateVersion=43))
     assert runner.calls[2]["history"] is None
 
 

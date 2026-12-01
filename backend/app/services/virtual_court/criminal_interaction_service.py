@@ -33,8 +33,19 @@ MAX_RESPONSE_BYTES = 131_072
 
 def model_input(request: CriminalInteractionRequest) -> dict:
     """Exclude room bindings; expose case facts with their sources and current floor."""
-    case = request.casePackage
+    case = request.caseContent
     state = request.interaction
+    if request.operation == "summary_speech":
+        # A summary can only report what was actually said, not prepared case details.
+        return {
+            "operation": request.operation,
+            "target": {"roleId": request.targetRoleId},
+            "task": state["summaryTask"],
+            "presentedEvidenceGroupCount": len(state["presentedEvidenceGroupIds"]),
+            "speechRecords": [{"role": r.role, "text": r.text, "speechKind": r.speechKind,
+                               "evidenceGroupCount": len(r.evidenceGroupIds)}
+                              for r in request.speechRecords],
+        }
     witness = request.operation == "witness_speech"
     if witness:
         profile = next(item for item in case["witnessProfiles"]
@@ -56,29 +67,25 @@ def model_input(request: CriminalInteractionRequest) -> dict:
                        for item in group["materials"])
             ],
         }
-        records = [item for item in request.records
+        records = [item for item in [r.model_dump(mode="json") for r in request.speechRecords]
                    if item["participantId"] == request.targetParticipantId or
-                   item["roleId"] == "judge" or
+                   item["role"] == "judge" or
                    item["speechKind"] == "question_witness"]
     else:
-        case_view = {key: case[key] for key in (
-            "caseInfo", "sourceDocuments", "participants", "charges", "positions",
-            "disputeFocuses", "evidenceGroups", "legalSources",
-        )}
-        records = request.records
+        case_view = case
+        records = [r.model_dump(mode="json") for r in request.speechRecords]
     return {
         "operation": request.operation,
         "target": {"participantId": request.targetParticipantId,
                    "roleId": request.targetRoleId},
-        "case": case_view,
+        "caseContent": case_view,
         "witnessProfiles": [profile] if witness else [],
         "interaction": {key: state[key] for key in (
             "mode", "roundIndex", "roundLabels", "currentTopicId",
             "displayedEvidenceGroupIds", "presentedEvidenceGroupIds",
             "pendingRequests", "activeTurn",
         )},
-        "records": records,
-        **({"task": state["summaryTask"]} if request.operation == "summary_speech" else {}),
+        "speechRecords": records,
     }
 
 
@@ -96,7 +103,7 @@ def _model_result(raw: str, request: CriminalInteractionRequest) -> dict:
         _invalid("response")
     operation = request.operation
     state = request.interaction
-    case = request.casePackage
+    case = request.caseContent
     topics = {item["focusId"] for item in case["disputeFocuses"]} | {"other"}
     presented = set(state["presentedEvidenceGroupIds"])
     if operation == "intent":
@@ -127,7 +134,7 @@ def _model_result(raw: str, request: CriminalInteractionRequest) -> dict:
                 any(not isinstance(item, str) for item in ids) or
                 len(ids) != len(set(ids)) or
                 any(item not in presented for item in ids) or
-                operation == "witness_speech" and ids):
+                operation in {"witness_speech", "summary_speech"} and ids):
             _invalid("evidenceGroupIds")
         return {"speech": result["speech"], "evidenceGroupIds": ids}
 
@@ -179,7 +186,9 @@ class CriminalInteractionService:
                         {"role": "assistant", "content": execution.text if execution else ""},
                     ]
                     field = str(error.params.get("field", "response"))
-                    if field == "evidenceGroupIds":
+                    if field == "evidenceGroupIds" and request.operation in {"summary_speech", "witness_speech"}:
+                        query = "请仅修正 JSON。此任务的 evidenceGroupIds 必须为 []，正文不输出内部 ID。"
+                    elif field == "evidenceGroupIds":
                         allowed = request.interaction["presentedEvidenceGroupIds"]
                         query = ("请仅修正 JSON。evidenceGroupIds 只能从已出示证据组 " +
                                  json.dumps(allowed, ensure_ascii=False) +

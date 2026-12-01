@@ -30,11 +30,12 @@ def _invalid(field: str):
 def validate_decision(request: CriminalVerdictRequest, result: dict) -> None:
     """Verify every model citation against the frozen courtroom basis."""
     basis = request.basis
-    focus_ids = {item["focusId"] for item in basis["disputeFocuses"]}
-    charge_ids = {item["chargeId"] for item in basis["charges"]}
-    legal_ids = {item["legalSourceId"] for item in basis["legalSources"]}
-    speech_ids = {str(item["sequence"]) for item in basis["records"]}
-    evidence_ids = {item["materialId"] for item in basis["evidenceMaterials"]
+    case = basis["caseContent"]
+    focus_ids = {item["focusId"] for item in case["disputeFocuses"]}
+    charge_ids = {item["chargeId"] for item in case["criminal"]["charges"]}
+    legal_ids = {item["legalSourceId"] for item in case["legalSources"]}
+    speech_ids = {str(item["sequence"]) for item in basis["speechRecords"]}
+    evidence_ids = {item["materialId"] for item in basis["evidenceUsage"]
                     if item["usageStatus"] != "listed"}
     decision = result["decision"]
     if not any(word in decision["pronouncementText"]

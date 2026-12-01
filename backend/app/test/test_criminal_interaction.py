@@ -25,7 +25,7 @@ def anyio_backend():
 
 def body(operation, role):
     data = json.loads(FIXTURE.read_text(encoding="utf-8"))
-    person = next(item for item in data["casePackage"]["participants"]
+    person = next(item for item in data["caseContent"]["participants"]
                   if item["role"] == role)
     data["operation"] = operation
     data["targetRoleId"] = role
@@ -35,7 +35,7 @@ def body(operation, role):
         data["interaction"]["activeTurn"] = {
             "turnId": "turn-1", "speakerId": person["participantId"],
             "kind": "participant", "speechKind": "statement",
-            "topicId": "focus-causal-link",
+            "topicId": "other",
         }
     return CriminalInteractionRequest.model_validate(data)
 
@@ -65,7 +65,7 @@ class Factory:
     ("intent", "prosecutor", {"decision": "pass"}),
     ("participant_speech", "defense_counsel",
      {"speech": "我方对鉴定意见提出质证意见。",
-      "evidenceGroupIds": ["evidence-forensics"]}),
+      "evidenceGroupIds": []}),
     ("witness_speech", "witness", {"speech": "我只能说明亲眼所见。"}),
 ])
 async def test_isolated_non_judge_agents(operation, role, output):
@@ -83,7 +83,7 @@ async def test_isolated_non_judge_agents(operation, role, output):
     assert projected == model_input(request)
     assert "roomEpoch" not in projected and "caseRevisionId" not in projected
     if operation == "witness_speech":
-        assert "charges" not in projected["case"]
+        assert "charges" not in projected["caseContent"]
         assert len(projected["witnessProfiles"]) == 1
 
 
@@ -101,7 +101,7 @@ async def test_investigation_summary_uses_record_and_role():
     assert response.turnId == request.interaction["activeTurn"]["turnId"]
     projected = json.loads(runner.calls[0]["query"])
     assert projected["task"] == "法庭调查小结"
-    assert projected["records"] == request.records
+    assert projected["speechRecords"] == [{"role": r.role, "text": r.text, "speechKind": r.speechKind, "evidenceGroupCount": len(r.evidenceGroupIds)} for r in request.speechRecords]
     data["stepId"] = "法庭调查小结 / 公诉人小结（新版流程）"
     assert CriminalInteractionRequest.model_validate(data).stepId == data["stepId"]
     data["targetRoleId"] = "accused"
@@ -113,13 +113,13 @@ async def test_investigation_summary_uses_record_and_role():
 async def test_duplicate_pending_intent_is_treated_as_pass():
     data = body("intent", "defense_counsel").model_dump()
     data["interaction"]["pendingRequests"] = [{
-        "requestId": "request-1", "participantId": "defense-01",
-        "speechKind": "debate_statement", "topicId": "focus-causal-link",
+        "requestId": "request-1", "participantId": data["targetParticipantId"],
+        "speechKind": "debate_statement", "topicId": "other",
     }]
     data["interaction"]["mode"] = "criminal_debate"
     request = CriminalInteractionRequest.model_validate(data)
     repeated = {"decision": "request", "speechKind": "debate_statement",
-                "topicId": "focus-causal-link"}
+                "topicId": "other"}
     runner = Runner([json.dumps(repeated)])
     response = await CriminalInteractionService(Factory(runner)).run(request)
     assert response.result == {"decision": "pass"}
@@ -156,15 +156,14 @@ def test_witness_cannot_speak_in_debate():
 def test_kanglei_witness_sees_only_own_statement_material():
     request = body("witness_speech", "witness")
     projected = model_input(request)
-    materials = [material for group in projected["case"]["evidenceGroups"]
+    materials = [material for group in projected["caseContent"]["evidenceGroups"]
                  for material in group["materials"]]
-    assert {item["materialId"] for item in materials} == {
-        "zhanggenbai-statement"}
+    assert {item["materialId"] for item in materials} == set(request.caseContent["witnessProfiles"][0]["statementMaterialIds"])
     assert all(ref["pageStart"] >= 46 and ref["pageEnd"] <= 48
                for item in materials for ref in item["sourceRefs"])
     assert projected["witnessProfiles"][0]["participantId"] == \
         request.targetParticipantId
-    assert "charges" not in projected["case"]
+    assert "charges" not in projected["caseContent"]
 
 
 def test_dedicated_agents_are_seeded_and_judge_prompt_is_shared():
@@ -174,7 +173,7 @@ def test_dedicated_agents_are_seeded_and_judge_prompt_is_shared():
     assert prompts["virtual_court_criminal_judge"] == prompts[
         "virtual_court_civil_investigation_judge"]
     assert "witnessProfiles" in prompts[AGENTS["witness_speech"]]
-    assert "sourceRefs 只标注出处页码" in prompts[AGENTS["witness_speech"]]
+    assert "sourceRefs 仅标出处" in prompts[AGENTS["witness_speech"]]
 
 
 def test_startup_seed_creates_and_refreshes_four_agents():

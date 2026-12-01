@@ -34,13 +34,10 @@ def test_transcript_contract_has_minimal_top_level_shape():
     response = load("schemas/transcript-response.schema.json")
 
     assert set(request["properties"]) == {
-        "state_version",
-        "case_info",
-        "participants",
-        "records",
+        "stateVersion", "caseRevisionId", "procedureId", "procedureRevisionId", "procedureName", "caseInfo", "participants", "speechRecords",
     }
     assert set(request["required"]) == set(request["properties"])
-    assert set(response["properties"]) == {"state_version", "records"}
+    assert set(response["properties"]) == {"stateVersion", "records"}
     assert set(response["required"]) == set(response["properties"])
     assert request["additionalProperties"] is False
     assert response["additionalProperties"] is False
@@ -49,9 +46,9 @@ def test_transcript_contract_has_minimal_top_level_shape():
 def test_transcript_contract_is_independent_from_judge_context():
     transcript = load("schemas/transcript-request.schema.json")
     assert "case_context" not in transcript["properties"]
-    assert set(transcript["properties"]["records"]["items"]["properties"]) == {
-        "sequence", "stage_name", "step_name", "segment_name", "role", "text", "is_intervention",
-    }
+    assert transcript["properties"]["speechRecords"]["items"] == {"$ref": "#/$defs/SpeechRecord"}
+    assert {"stepId", "participantId", "sequence", "role", "text"} <= set(transcript["$defs"]["SpeechRecord"]["properties"])
+
 
 
 def test_fixture_matrix_covers_required_protocol_edges():

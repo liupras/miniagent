@@ -1,62 +1,105 @@
 {
-  "state_version": 42,
-  "case_info": {
-    "case_id": "demo-copyright-shanhai-luming-001",
-    "case_number": "（2026）虚法民初01号",
-    "court_name": "虚拟人民法院",
-    "procedure": "民事一审简易程序、独任审理、公开模拟庭审",
-    "cause_of_action": "侵害作品信息网络传播权、著作权侵权责任纠纷",
-    "subject_matter": "原创国风插画《山海鹿鸣》",
-    "is_simulated": true,
-    "legal_effect_disclaimer": "完全虚构的教学演示案件，不产生司法效力。"
+  "stateVersion": 42,
+  "caseRevisionId": "134303db5074419bbda4fd19b6c31f97",
+  "procedureId": "civil-first-instance",
+  "procedureRevisionId": "b40ff38dee4c4f1789dde0dd3b7b8b55",
+  "procedureName": "民事一审",
+  "caseInfo": {
+    "caseId": "156e8d18-3342-4fea-b0dd-ac412404bad2",
+    "caseTypeId": "civil",
+    "title": "林某诉虚拟文创商贸有限公司著作权纠纷",
+    "caseNumber": "（2026）虚法民初01号",
+    "courtName": "虚拟人民法院",
+    "causeOfAction": "侵害作品信息网络传播权、著作权侵权责任纠纷",
+    "subjectMatter": "原创国风插画《山海鹿鸣》",
+    "summary": "原告林某于2025年3月10日独立创作完成国风插画《山海鹿鸣》，并于2025年3月15日在社交平台公开发表并标注版权声明。2025年6月，原告发现被告未经许可，将该作品用于电商店铺首页海报、产品包装和宣传短视频，未署名、未支付版权费用。被告认可原告系涉案作品权利人并认可曾使用涉案图片，但主张图片来自网络公开素材库，不知晓版权限制；使用时间较短、传播范围和收益有限，并已下架相关素材，因此不同意原告提出的高额赔偿和赔礼道歉请求。",
+    "legalEffectDisclaimer": "本案仅用于教学模拟，不产生司法效力。"
   },
   "participants": [
     {
-      "participant_id": "judge-01",
+      "participantId": "27d85cd7-b3ae-5c2b-b93f-6686a8183077",
       "role": "judge",
-      "display_name": "张某某",
+      "displayName": "张某某",
+      "entityType": "natural_person",
+      "controlType": "agent_or_human",
       "description": "独任审判员"
     },
     {
-      "participant_id": "clerk-01",
+      "participantId": "128f2d09-1dfd-518f-bdbf-508a41ad6812",
       "role": "clerk",
-      "display_name": "陆某某",
+      "displayName": "陆某某",
+      "entityType": "natural_person",
+      "controlType": "system",
       "description": "书记员"
     },
     {
-      "participant_id": "plaintiff-01",
+      "participantId": "a333bc40-0296-5bc0-a300-53e9d66a97f7",
       "role": "plaintiff",
-      "display_name": "林某",
-      "description": "原告"
+      "displayName": "林某",
+      "entityType": "natural_person",
+      "controlType": "human",
+      "description": "独立插画设计师"
     },
     {
-      "participant_id": "defendant-01",
+      "participantId": "42dd18ca-6922-5b0c-8695-06d46a4f1a17",
       "role": "defendant",
-      "display_name": "虚拟文创商贸有限公司",
-      "description": "被告"
+      "displayName": "虚拟文创商贸有限公司",
+      "entityType": "legal_entity",
+      "controlType": "human",
+      "description": "商用带货企业"
     }
   ],
-  "records": [
+  "speechRecords": [
     {
+      "participantId": "27d85cd7-b3ae-5c2b-b93f-6686a8183077",
       "sequence": 1,
-      "stage_name": "开庭", "step_name": "开庭仪式", "segment_name": "宣布开庭",
+      "stepId": "7fa2a669-9de1-52d5-91a1-bdce3b6ba367",
       "role": "judge",
-      "text": "现在，嗯，开庭。",
-      "is_intervention": false
+      "text": "现在开庭。",
+      "stageName": "开庭",
+      "stepName": "庭前准备",
+      "segmentName": "法庭纪律",
+      "turnId": "",
+      "speechKind": "",
+      "topicId": "",
+      "evidenceGroupIds": [],
+      "contextEvidenceGroupIds": [],
+      "replyToTurnId": "",
+      "sourceRequestId": ""
     },
     {
+      "participantId": "a333bc40-0296-5bc0-a300-53e9d66a97f7",
       "sequence": 2,
-      "stage_name": "法庭调查", "step_name": "诉辩陈述", "segment_name": "原告诉讼请求与理由",
+      "stepId": "9d0a5e31-5ba7-530d-9c9b-526ae4516160",
       "role": "plaintiff",
-      "text": "请求判令被告停止侵权并赔偿经济损失。",
-      "is_intervention": false
+      "text": "请求停止侵权。",
+      "stageName": "开庭",
+      "stepName": "开庭程序",
+      "segmentName": "审判员入庭",
+      "turnId": "",
+      "speechKind": "",
+      "topicId": "",
+      "evidenceGroupIds": [],
+      "contextEvidenceGroupIds": [],
+      "replyToTurnId": "",
+      "sourceRequestId": ""
     },
     {
+      "participantId": "42dd18ca-6922-5b0c-8695-06d46a4f1a17",
       "sequence": 3,
-      "stage_name": "法庭调查", "step_name": "诉辩陈述", "segment_name": "被告答辩",
+      "stepId": "2f58e597-c826-5cf7-b684-9bbbcdf16cf1",
       "role": "defendant",
       "text": "我方认为已经获得相关授权。",
-      "is_intervention": false
+      "stageName": "开庭",
+      "stepName": "开庭程序",
+      "segmentName": "宣布开庭",
+      "turnId": "",
+      "speechKind": "",
+      "topicId": "",
+      "evidenceGroupIds": [],
+      "contextEvidenceGroupIds": [],
+      "replyToTurnId": "",
+      "sourceRequestId": ""
     }
   ],
   "unknown": true

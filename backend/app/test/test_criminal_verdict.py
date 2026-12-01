@@ -25,62 +25,28 @@ def anyio_backend():
 
 
 def request_body():
-    case = json.loads(FIXTURE.read_text(encoding="utf-8"))["casePackage"]
-    accused = next(p for p in case["participants"] if p["role"] == "accused")
-    materials = [material for group in case["evidenceGroups"]
-                 for material in group["materials"]]
-    basis = {
-        "caseSummary": case["caseInfo"]["summary"],
-        "participants": [{"participantId": p["participantId"],
-                          "roleId": p["role"], "displayName": p["displayName"]}
-                         for p in case["participants"]],
-        "charges": [{key: charge[key] for key in
-                     ("chargeId", "crimeName", "allegedFacts", "legalSourceIds")}
-                    for charge in case["charges"]],
-        "disputeFocuses": [{key: focus[key] for key in ("focusId", "text")}
-                           for focus in case["disputeFocuses"]],
-        "evidenceMaterials": [
-            {"materialId": item["materialId"],
-             "displayText": item["displayText"], "usageStatus": "listed",
-             "speechSequences": [], "sourceRefs": item["sourceRefs"]}
-            for item in materials],
-        "legalSources": [{key: law[key] for key in
-                          ("legalSourceId", "citation", "text")}
-                         for law in case["legalSources"]],
-        "records": [{"sequence": 1, "stepId": "accused_final_statement",
-                     "participantId": accused["participantId"],
-                     "roleId": "accused", "text": "我没有犯法。",
-                     "evidenceMaterialIds": []}],
-        "lastStatementSequence": 1,
-    }
-    return {
-        "contractVersion": "criminal-verdict-v1",
-        "decisionRunId": "run-1", "roomEpoch": "epoch-1",
-        "stepRunId": "step-run-1", "caseRevisionId": "revision-1",
-        "caseContentSha256": "a" * 64,
-        "procedureVersionId": "criminal-first-instance-v1",
-        "procedureSha256": "b" * 64, "sourceStateVersion": 12,
-        "basisSha256": hashlib.sha256(json.dumps(
-            basis, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest(),
-        "basis": basis,
-    }
+    body = json.loads((FIXTURE.parent / "unified_trial/criminal-verdict.json").read_text(encoding="utf-8"))
+    for item in body["basis"]["evidenceUsage"]:
+        item.update(usageStatus="listed", speechSequences=[])
+    return body
+
 
 
 def decision(body):
     basis = body["basis"]
-    law_id = basis["legalSources"][0]["legalSourceId"]
+    law_id = basis["caseContent"]["legalSources"][0]["legalSourceId"]
     return {"status": "decision", "decision": {
         "findings": [{"focusId": item["focusId"],
                       "conclusion": "现有庭审材料不足以确认该事项。",
                       "supportRefs": ["speech:1"], "contraryRefs": []}
-                     for item in basis["disputeFocuses"]],
+                     for item in basis["caseContent"]["disputeFocuses"]],
         "chargeDecisions": [{"chargeId": item["chargeId"],
                              "outcome": "acquitted",
                              "reason": "现有材料不足以认定。",
                              "dispositionText": "",
                              "legalSourceIds": [law_id],
                              "basisRefs": ["speech:1", f"legal:{law_id}"]}
-                            for item in basis["charges"]],
+                            for item in basis["caseContent"]["criminal"]["charges"]],
         "pronouncementText": "本庭模拟训练裁判：现有材料不足以认定。",
     }}
 
@@ -124,7 +90,7 @@ async def test_unpresented_evidence_is_rejected_after_retry():
     body = request_body()
     output = decision(body)
     output["decision"]["findings"][0]["supportRefs"] = [
-        "evidence:" + body["basis"]["evidenceMaterials"][0]["materialId"]]
+        "evidence:" + body["basis"]["evidenceUsage"][0]["materialId"]]
     raw = json.dumps(output, ensure_ascii=False)
     runner = Runner([raw, raw])
     with pytest.raises(InvestigationInvalidResponseError):
@@ -160,9 +126,9 @@ def test_verdict_text_limits_match_court_parser():
 
 def test_final_statement_must_be_in_frozen_basis():
     body = request_body()
-    body["basis"]["records"][0]["stepId"] = "最后陈述 / 被告人陈述"
-    assert CriminalVerdictRequest.model_validate(body).basis["records"][0]["stepId"] == "最后陈述 / 被告人陈述"
-    body["basis"]["records"][0]["roleId"] = "prosecutor"
+    body["basis"]["speechRecords"][-1]["stepId"] = "最后陈述 / 被告人陈述"
+    assert CriminalVerdictRequest.model_validate(body).basis["speechRecords"][-1]["stepId"] == "最后陈述 / 被告人陈述"
+    body["basis"]["speechRecords"][-1]["role"] = "prosecutor"
     with pytest.raises(ValidationError):
         CriminalVerdictRequest.model_validate(body)
 

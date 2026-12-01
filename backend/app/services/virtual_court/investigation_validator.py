@@ -12,6 +12,7 @@ from app.schemas.integrations.virtual_court.investigation import (
 from app.schemas.integrations.virtual_court.investigation_model import (
     IntentModelOutput, JudgeModelOutput, SpeechModelOutput,
 )
+from app.schemas.integrations.virtual_court.runtime_case import topic_ids
 from .exceptions import InvestigationInvalidResponseError
 
 RESPONSE_MAX_BYTES = 131072
@@ -50,7 +51,7 @@ def validate_intent_output(raw, request):
 
 def _validate_intent_choice(response, request):
     if response.decision == "request":
-        topics = {item.topicId for item in request.case_context.topics}
+        topics = topic_ids(request.caseContent)
         if response.topic_id not in topics:
             _invalid("topic_id")
         if any(item.participantId == request.participant_id and
@@ -107,8 +108,8 @@ def _validate_judge_choice(response, request):
     if request.scope is not None and action.type not in allowed[request.scope]:
         _invalid("action.type")
     pending = {item.requestId: item for item in request.investigation.pendingRequests}
-    participants = {item.participantId for item in request.case_context.participants}
-    topics = {item.topicId for item in request.case_context.topics}
+    participants = {p["participantId"] for p in request.caseContent["participants"]}
+    topics = topic_ids(request.caseContent)
     if action.type in ("grant_request", "reject_request"):
         selected = pending.get(action.requestId)
         if selected is None or selected.locked or request.scope == "request" and action.requestId != request.request_id:

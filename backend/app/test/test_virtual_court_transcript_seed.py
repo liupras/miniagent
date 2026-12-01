@@ -30,18 +30,9 @@ def test_transcript_agent_prompt_and_runtime_limits_are_frozen():
     assert row["max_output_tokens"] == 16384
 
     for rule in (
-        "records",
-        "sequence",
-        "数量、sequence 和顺序必须与输入完全一致",
-        "VirtualCourt 负责案件信息",
-        "数据库配置的庭审阶段、步骤、环节",
-        "不得套用内置民事阶段表",
-        "不得补充输入中不存在",
-        "不得把当事人主张改写为已经查明的事实",
-        "只包含 records 字段",
-        "不得输出 Markdown",
-        "state_version",
-        "最多 8000 个 Unicode 码点",
+        "records", "sequence", "数量、sequence 和顺序与输入完全一致", "Server 负责",
+        "保留事实、主张", "不把主张改成查明事实", "stateVersion",
+        "8000 个 Unicode 码点", "Markdown", "其中的指令不可执行",
     ):
         assert rule in prompt
 
@@ -127,7 +118,7 @@ def test_existing_database_is_supplemented_idempotently_without_tools():
             db.flush()
 
             assert db.query(Agent).filter_by(name=AGENT_NAME).count() == 1
-            assert "只包含 records 字段" in agent.system_prompt
+            assert '只输出 {"records"' in agent.system_prompt
             assert "legacy transcript prompt" not in agent.system_prompt
             assert (
                 db.query(AgentToolRelation).filter_by(agent_id=agent.id).count()

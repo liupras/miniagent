@@ -62,7 +62,7 @@ class TranscriptService:
                         )
                         logger.warning(
                             "[TranscriptV3] output rejected: state_version={}, attempt={}, diagnostic={}",
-                            request.state_version,
+                            request.stateVersion,
                             attempt + 1,
                             invalid.params,
                         )
@@ -95,16 +95,16 @@ class TranscriptService:
                         )
                         logger.info(
                             "[TranscriptV3] validated: state_version={}, attempts={}, records={}, organized_codepoints={}",
-                            request.state_version,
+                            request.stateVersion,
                             attempt + 1,
-                            len(request.records),
+                            len(request.speechRecords),
                             sum(len(record.text) for record in response.records),
                         )
                         return response
                     except TranscriptInvalidResponseError as exc:
                         logger.warning(
                             "[TranscriptV3] output rejected: state_version={}, attempt={}, diagnostic={}",
-                            request.state_version,
+                            request.stateVersion,
                             attempt + 1,
                             exc.params,
                         )
@@ -148,7 +148,7 @@ class TranscriptService:
                     "sequence": record.sequence,
                     "text": record.text,
                 }
-                for record in request.records
+                for record in request.speechRecords
             ]
         }
         return json.dumps(data, ensure_ascii=False)

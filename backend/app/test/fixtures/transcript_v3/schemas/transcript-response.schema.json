@@ -1,17 +1,28 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://virtualcourt.local/schemas/transcript-response.schema.json",
   "type": "object",
   "additionalProperties": false,
+  "required": [
+    "stateVersion",
+    "records"
+  ],
   "properties": {
-    "state_version": {
+    "stateVersion": {
       "type": "integer",
       "minimum": 0,
       "maximum": 9223372036854775807
     },
     "records": {
       "type": "array",
+      "maxItems": 512,
       "items": {
         "type": "object",
         "additionalProperties": false,
+        "required": [
+          "sequence",
+          "text"
+        ],
         "properties": {
           "sequence": {
             "type": "integer",
@@ -24,19 +35,8 @@
             "maxLength": 8000,
             "pattern": "\\S"
           }
-        },
-        "required": [
-          "sequence",
-          "text"
-        ]
-      },
-      "maxItems": 512
+        }
+      }
     }
-  },
-  "required": [
-    "state_version",
-    "records"
-  ],
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:virtual-court:transcript-v3:transcript-response:2026-11-04-transcript-v3-configured-names"
+  }
 }

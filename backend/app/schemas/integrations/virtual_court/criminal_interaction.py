@@ -1,14 +1,11 @@
 """Criminal interaction HTTP contract. Case and room bindings stay outside model output."""
 
-import json
-from functools import lru_cache
-from pathlib import Path
 from typing import Any, Literal
 
-from jsonschema import Draft202012Validator
 from pydantic import Field, model_validator
 
 from .judge import StrictModel
+from .runtime_case import SpeechRecord, validate_case, validate_records
 
 
 Operation = Literal["intent", "participant_speech", "summary_speech", "witness_speech"]
@@ -28,12 +25,6 @@ SPEECH_KINDS = {
 }
 
 
-@lru_cache(maxsize=2)
-def _schema(name: str) -> Draft202012Validator:
-    path = Path(__file__).parent / "contracts" / name
-    return Draft202012Validator(json.loads(path.read_text(encoding="utf-8")))
-
-
 class CriminalInteractionRequest(StrictModel):
     contractVersion: Literal["criminal-ai-v1"]
     operation: Operation
@@ -44,36 +35,24 @@ class CriminalInteractionRequest(StrictModel):
     sourceStateVersion: int = Field(ge=0)
     caseRevisionId: Id
     caseContentSha256: str = Field(pattern=r"^[a-f0-9]{64}$")
-    procedureVersionId: str = Field(min_length=1, max_length=128)
+    procedureRevisionId: str = Field(min_length=1, max_length=128)
     procedureSha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     targetParticipantId: Id
     targetRoleId: Role
-    casePackage: dict[str, Any]
+    caseContent: dict[str, Any]
     interaction: dict[str, Any]
-    records: list[dict[str, Any]] = Field(max_length=512)
+    speechRecords: list[SpeechRecord] = Field(max_length=512)
 
     @model_validator(mode="after")
     def consistent(self):
-        for name, value in (("criminal-ai-request-v1.schema.json",
-                             self.model_dump(mode="json")),
-                            ("criminal-case-v1.schema.json", self.casePackage)):
-            error = next(_schema(name).iter_errors(value), None)
-            if error is not None:
-                raise ValueError(f"{name}: {error.json_path}: {error.message}")
+        validate_case(self.caseContent, "criminal")
+        validate_records(self.speechRecords, self.caseContent["participants"])
         if any(not value or len(value) > 128 for value in (
             self.callId, self.roomEpoch, self.stepId, self.stepRunId,
             self.caseRevisionId, self.targetParticipantId,
         )):
             raise ValueError("missing or oversized binding ID")
-        case = self.casePackage
-        if (case.get("contractVersion") != "1.0" or
-                not isinstance(case.get("caseInfo"), dict) or
-                not case["caseInfo"].get("isSimulated")):
-            raise ValueError("invalid criminal case package")
-        if any(item["reviewStatus"] != "approved" for key in
-               ("witnessProfiles", "legalSources", "segmentContents")
-               for item in case[key]):
-            raise ValueError("case package is not approved")
+        case = self.caseContent
         people = case.get("participants")
         if not isinstance(people, list) or any(not isinstance(p, dict) for p in people):
             raise ValueError("invalid participants")
@@ -121,12 +100,6 @@ class CriminalInteractionRequest(StrictModel):
                     turn.get("speakerId") != self.targetParticipantId or
                     not turn.get("turnId")):
                 raise ValueError("speech requires the current turn")
-        sequences = [r.get("sequence") for r in self.records]
-        if (any(not isinstance(n, int) or n < 1 for n in sequences) or
-                sequences != sorted(set(sequences)) or
-                any(by_id.get(r.get("participantId")) != r.get("roleId")
-                    for r in self.records)):
-            raise ValueError("invalid courtroom records")
         return self
 
 

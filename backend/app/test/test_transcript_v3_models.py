@@ -69,28 +69,26 @@ def test_response_model_matches_frozen_schema_cases(case):
 def test_criminal_roles_use_shared_transcript_request(role):
     data = load("cases/transcript-speech-request.json")
     data["participants"][0]["role"] = role
-    data["records"][0]["role"] = role
+    data["speechRecords"][0]["role"] = role
+    data["speechRecords"][0]["participantId"] = data["participants"][0]["participantId"]
     request = TranscriptGenerateRequestV3.model_validate(data)
-    assert request.participants[0].role == role
-    assert request.records[0].role == role
+    assert request.participants[0]["role"] == role
+    assert request.speechRecords[0].role == role
 
 
 def test_request_uses_virtual_court_transcript_domain_names():
     fields = TranscriptGenerateRequestV3.model_fields
     assert set(fields) == {
-        "state_version", "case_info", "participants", "records",
+        "stateVersion", "caseRevisionId", "procedureId", "procedureRevisionId", "procedureName", "caseInfo", "participants", "speechRecords",
     }
 
 
 def test_contract_exports_only_the_minimal_top_level_fields():
     assert set(TranscriptGenerateRequestV3.model_fields) == {
-        "state_version",
-        "case_info",
-        "participants",
-        "records",
+        "stateVersion", "caseRevisionId", "procedureId", "procedureRevisionId", "procedureName", "caseInfo", "participants", "speechRecords",
     }
     assert set(TranscriptGenerateResponseV3.model_fields) == {
-        "state_version",
+        "stateVersion",
         "records",
     }
 
@@ -101,16 +99,16 @@ def test_transcript_limits_match_frozen_metadata():
     assert TRANSCRIPT_RESPONSE_MAX_BYTES == limits["response_body_max_bytes"]
 
 
-@pytest.mark.parametrize("field,limit", [("stage_name", 256), ("step_name", 256), ("segment_name", 1024)])
+@pytest.mark.parametrize("field,limit", [("stageName", 256), ("stepName", 256), ("segmentName", 1024)])
 def test_record_names_are_required_nonblank_and_bounded(field, limit):
     data = load("cases/transcript-speech-request.json")
-    record = data["records"][0]
+    record = data["speechRecords"][0]
     for invalid in (None, "", "  ", "字" * (limit + 1)):
         record[field] = invalid
         with pytest.raises(ValidationError):
             TranscriptGenerateRequestV3.model_validate(data)
     record[field] = "😀" * limit
-    assert getattr(TranscriptGenerateRequestV3.model_validate(data).records[0], field) == record[field]
+    assert getattr(TranscriptGenerateRequestV3.model_validate(data).speechRecords[0], field) == record[field]
     del record[field]
     with pytest.raises(ValidationError):
         TranscriptGenerateRequestV3.model_validate(data)
@@ -118,16 +116,16 @@ def test_record_names_are_required_nonblank_and_bounded(field, limit):
 
 def test_configured_names_are_not_civil_phase_enums_or_segment_ids():
     data = load("cases/transcript-speech-request.json")
-    for index, record in enumerate(data["records"]):
-        record.update(stage_name="自定义调查阶段", step_name=f"自定义步骤{index}", segment_name="共同环节")
+    for index, record in enumerate(data["speechRecords"]):
+        record.update(stageName="自定义调查阶段", stepName=f"自定义步骤{index}", segmentName="共同环节")
     request = TranscriptGenerateRequestV3.model_validate(data)
-    assert all(record.segment_name == "共同环节" for record in request.records)
+    assert all(record.segmentName == "共同环节" for record in request.speechRecords)
     assert request.model_dump(mode="json") == data
 
 
 @pytest.mark.parametrize("legacy", [{"phase": "court_opening"}, {"step_id": "OPEN-02"}])
 def test_legacy_record_fields_are_rejected(legacy):
     data = load("cases/transcript-speech-request.json")
-    data["records"][0].update(legacy)
+    data["speechRecords"][0].update(legacy)
     with pytest.raises(ValidationError):
         TranscriptGenerateRequestV3.model_validate(data)

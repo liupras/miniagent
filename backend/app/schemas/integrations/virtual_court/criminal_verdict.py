@@ -6,15 +6,18 @@ from pathlib import Path
 from typing import Any, Literal
 
 from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
 from pydantic import Field, model_validator
 
 from .judge import StrictModel
+from .runtime_case import SpeechRecord, validate_case, validate_records, case_schema
 
 
 @lru_cache(maxsize=2)
 def _schema(name: str) -> Draft202012Validator:
     path = Path(__file__).parent / "contracts" / name
-    return Draft202012Validator(json.loads(path.read_text(encoding="utf-8")))
+    registry = Registry().with_resource("https://virtualcourt.local/schemas/case-contract.schema.json", Resource.from_contents(case_schema()))
+    return Draft202012Validator(json.loads(path.read_text(encoding="utf-8")), registry=registry)
 
 
 class CriminalVerdictRequest(StrictModel):
@@ -24,7 +27,7 @@ class CriminalVerdictRequest(StrictModel):
     stepRunId: str
     caseRevisionId: str
     caseContentSha256: str
-    procedureVersionId: str = Field(min_length=1, max_length=128)
+    procedureRevisionId: str = Field(min_length=1, max_length=128)
     procedureSha256: str
     sourceStateVersion: int = Field(ge=0)
     basisSha256: str
@@ -37,37 +40,19 @@ class CriminalVerdictRequest(StrictModel):
         if error is not None:
             raise ValueError(f"verdict request {error.json_path}: {error.message}")
         basis = self.basis
-        records = basis["records"]
-        sequences = [row["sequence"] for row in records]
-        if sequences != sorted(set(sequences)):
-            raise ValueError("verdict records must be ordered and unique")
-        last = next((row for row in records if row["sequence"] ==
-                     basis["lastStatementSequence"]), None)
-        if last is None or last["roleId"] != "accused":
+        case = validate_case(basis["caseContent"], "criminal")
+        records = [SpeechRecord.model_validate(r) for r in basis["speechRecords"]]
+        validate_records(records, case["participants"])
+        last = next((r for r in records if r.sequence == basis["lastStatementSequence"]), None)
+        if last is None or last.role != "accused" or last.sequence != records[-1].sequence:
             raise ValueError("the accused's final statement is missing")
-        participant_roles = {row["participantId"]: row["roleId"]
-                             for row in basis["participants"]}
-        if len(participant_roles) != len(basis["participants"]) or any(
-                participant_roles.get(row["participantId"]) != row["roleId"]
-                for row in records):
-            raise ValueError("verdict record participant mismatch")
-        material_ids = {row["materialId"] for row in basis["evidenceMaterials"]}
-        if len(material_ids) != len(basis["evidenceMaterials"]) or any(
-                set(row["evidenceMaterialIds"]) - material_ids for row in records):
-            raise ValueError("verdict evidence reference mismatch")
-        for material in basis["evidenceMaterials"]:
-            if set(material["speechSequences"]) - set(sequences):
-                raise ValueError("verdict evidence speech reference mismatch")
-        for key, id_key in (("charges", "chargeId"),
-                            ("disputeFocuses", "focusId"),
-                            ("legalSources", "legalSourceId")):
-            values = [row[id_key] for row in basis[key]]
-            if len(values) != len(set(values)):
-                raise ValueError(f"duplicate {id_key}")
-        legal_ids = {row["legalSourceId"] for row in basis["legalSources"]}
-        if any(set(row["legalSourceIds"]) - legal_ids
-               for row in basis["charges"]):
-            raise ValueError("charge legal source mismatch")
+        material_ids = {m["materialId"] for g in case["evidenceGroups"] for m in g["materials"]}
+        usage_ids = [u["materialId"] for u in basis["evidenceUsage"]]
+        if set(usage_ids) != material_ids or len(usage_ids) != len(material_ids):
+            raise ValueError("evidenceUsage must cover each case material exactly once")
+        sequences = {r.sequence for r in records}
+        if any(set(u["speechSequences"]) - sequences for u in basis["evidenceUsage"]):
+            raise ValueError("unknown evidence speech sequence")
         return self
 
 

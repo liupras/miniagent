@@ -31,10 +31,10 @@ def model_input(request: JudgeDecisionRequest) -> dict:
     return {
         "scope": request.scope,
         **({"requestId": request.requestId} if request.scope == "request" else {}),
-        "caseContext": request.caseContext.model_dump(mode="json"),
+        "caseContent": request.caseContent,
         "interaction": request.interaction.model_dump(
             mode="json", exclude={"investigationId", "decisionRevision"}),
-        "records": [record.model_dump(mode="json") for record in request.records],
+        "speechRecords": [record.model_dump(mode="json") for record in request.speechRecords],
     }
 
 

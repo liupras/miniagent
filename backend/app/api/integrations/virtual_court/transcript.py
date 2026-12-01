@@ -40,37 +40,29 @@ def get_transcript_service(request: Request):
     tags=["VirtualCourt Common"],
     summary="Organize complete committed VirtualCourt speech records",
 )
-@router.post(
-    "/transcript/generate",
-    response_model=TranscriptGenerateResponseV3,
-    responses=ERROR_RESPONSES,
-    deprecated=True,
-    tags=["VirtualCourt Compatibility"],
-    summary="Organize complete committed VirtualCourt speech records",
-)
 async def generate_transcript(
     body: TranscriptGenerateRequestV3,
     _authenticated: None = Security(require_internal_service_token),
     service: TranscriptService = Depends(get_transcript_service),
 ) -> TranscriptGenerateResponseV3:
     started = perf_counter()
-    material_codepoints = content_size(body.case_info.model_dump())
+    material_codepoints = content_size(body.caseInfo)
     material_codepoints += sum(
-        content_size(participant.model_dump()) for participant in body.participants
+        content_size(participant) for participant in body.participants
     )
     material_codepoints += sum(
-        content_size(record.model_dump()) for record in body.records
+        content_size(record.model_dump()) for record in body.speechRecords
     )
     logger.info(
         "[TranscriptV3] accepted: state_version={}, records={}, material_codepoints={}",
-        body.state_version,
-        len(body.records),
+        body.stateVersion,
+        len(body.speechRecords),
         material_codepoints,
     )
     response = await service.generate(body)
     logger.info(
         "[TranscriptV3] completed: state_version={}, transcript_codepoints={}, elapsed_ms={:.1f}",
-        response.state_version,
+        response.stateVersion,
         sum(len(record.text) for record in response.records),
         (perf_counter() - started) * 1000,
     )

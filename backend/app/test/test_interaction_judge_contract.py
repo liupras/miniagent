@@ -1,6 +1,7 @@
 """The same judge consultation rules apply to civil, criminal investigation and debate."""
 
 import json
+from pathlib import Path
 
 import pytest
 from fastapi import FastAPI
@@ -34,7 +35,7 @@ def request(mode="civil_investigation", scope="request", *, pending=True):
         "stepRunId": "run-1", "sourceStateVersion": 10,
         "caseRevisionId": "revision-1",
         "caseContentSha256": "a" * 64,
-        "procedureVersionId": "procedure-1",
+        "procedureRevisionId": "procedure-1",
         "procedureSha256": "b" * 64,
         "courtTypeId": "criminal" if criminal else "civil",
         "targetParticipantId": "judge-1",
@@ -57,21 +58,17 @@ def request(mode="civil_investigation", scope="request", *, pending=True):
             "roundLabels": ["第一轮", "第二轮"] if mode == "criminal_debate" else [],
             "activeTurn": None,
         },
-        "caseContext": {
-            "summary": "模拟案件",
-            "participants": [
-                {"participantId": "judge-1", "roleId": "judge",
-                 "displayName": "法官"},
-                {"participantId": "person-1", "roleId": first_role,
-                 "displayName": "申请人"},
-                {"participantId": "person-2", "roleId": second_role,
-                 "displayName": "另一方"},
-            ],
-            "topics": [{"topicId": "topic-1", "text": "争议事项"}],
-            "domainData": {},
-        },
-        "records": [],
+        "speechRecords": [],
     }
+    case = json.loads((Path(__file__).parent / "fixtures/unified_trial" / ("criminal-criminal_investigation-judge.json" if criminal else "civil-civil_investigation-judge.json")).read_text(encoding="utf-8"))["caseContent"]
+    ids = {next(p["participantId"] for p in case["participants"] if p["role"] == role): new for role, new in (("judge", "judge-1"), (first_role, "person-1"), (second_role, "person-2"))}
+    ids[case["disputeFocuses"][0]["focusId"]] = "topic-1"
+    def replace(value):
+        if isinstance(value, dict): return {k: replace(v) for k,v in value.items()}
+        if isinstance(value, list): return [replace(v) for v in value]
+        return ids.get(value,value) if isinstance(value,str) else value
+    body["caseContent"] = replace(case)
+
     if scope == "request":
         body["requestId"] = "request-1"
     return JudgeDecisionRequest.model_validate(body)
@@ -193,7 +190,7 @@ def test_request_validates_application_details_and_record_references():
     with pytest.raises(ValidationError):
         JudgeDecisionRequest.model_validate(body)
     body["interaction"]["pendingRequests"][0]["topicId"] = "topic-1"
-    body["records"] = [{
+    body["speechRecords"] = [{
         "sequence": 1, "stepId": "step-1", "participantId": "person-1",
         "roleId": "defendant", "text": "事实陈述。", "turnId": "turn-1",
         "speechKind": "statement", "topicId": "topic-1",
@@ -208,7 +205,7 @@ def test_request_validates_application_details_and_record_references():
         "speechKind": "statement", "topicId": "topic-1",
         "evidenceGroupIds": [], "contextEvidenceGroupIds": [],
     }
-    body["records"] = [record | {"sequence": 2}, record | {"sequence": 1}]
+    body["speechRecords"] = [record | {"sequence": 2}, record | {"sequence": 1}]
     with pytest.raises(ValidationError):
         JudgeDecisionRequest.model_validate(body)
 

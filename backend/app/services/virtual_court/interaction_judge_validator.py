@@ -7,6 +7,7 @@ from app.schemas.integrations.virtual_court.interaction_judge import (
     JudgeDecisionRequest, JudgeDecisionResponse,
 )
 
+from app.schemas.integrations.virtual_court.runtime_case import topic_ids
 from .exceptions import InvestigationInvalidResponseError
 
 
@@ -46,10 +47,9 @@ def validate_judge_decision(response: JudgeDecisionResponse,
                         for item in state.pendingRequests)):
             _invalid("action.requestId")
     elif action.type == "invite_participant":
-        people = {item.participantId: item.roleId
-                  for item in request.caseContext.participants}
+        people = {p["participantId"]: p["role"] for p in request.caseContent["participants"]}
         role = people.get(action.participantId)
-        topics = {item.topicId for item in request.caseContext.topics}
+        topics = topic_ids(request.caseContent)
         if (role not in state.allowedSpeakerRoles or
                 action.speechKind not in state.speechKinds or
                 action.topicId not in topics or
@@ -73,6 +73,8 @@ def bind_judge_decision(raw: str,
         if not isinstance(result, dict):
             _invalid("response")
         decision = result.get("decision")
+        if decision not in {"action", "defer", "handoff"}:
+            _invalid("decision")
         expected = ({"decision", "action", "utterance"} if decision == "action"
                     else {"decision", "reason"})
         if set(result) != expected:

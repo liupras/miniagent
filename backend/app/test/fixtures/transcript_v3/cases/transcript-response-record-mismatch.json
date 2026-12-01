@@ -1,17 +1,13 @@
 {
-  "state_version": 42,
+  "stateVersion": 42,
   "records": [
     {
-      "sequence": 2,
+      "sequence": 1,
       "text": "现在开庭。"
     },
     {
       "sequence": 2,
-      "text": "请求判令被告停止侵权并赔偿经济损失。"
-    },
-    {
-      "sequence": 3,
-      "text": "我方认为已经获得相关授权。"
+      "text": "请求停止侵权。"
     }
   ]
 }

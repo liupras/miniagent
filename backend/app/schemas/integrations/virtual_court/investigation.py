@@ -3,6 +3,7 @@
 from typing import Annotated, Literal, Union
 from pydantic import Field, model_validator
 from .judge import StrictModel
+from .runtime_case import SpeechRecord, validate_case, validate_records, topic_ids
 
 Id = Annotated[str, Field(min_length=1, max_length=128, pattern=r"\S")]
 Text = Annotated[str, Field(min_length=1, max_length=8000, pattern=r"\S")]
@@ -10,52 +11,6 @@ Reason = Annotated[str, Field(max_length=500)]
 Revision = Annotated[int, Field(ge=0)]
 SpeechKind = Literal["present_evidence", "examine_evidence", "statement"]
 ScheduledSpeechKind = SpeechKind
-
-
-class Participant(StrictModel):
-    participantId: Id
-    displayName: Id
-
-
-class Position(StrictModel):
-    participantId: Id
-    text: str
-
-
-class Topic(StrictModel):
-    topicId: Id
-    text: str
-
-
-class EvidenceGroup(StrictModel):
-    evidenceGroupId: Id
-    offeringParticipantId: Id
-    name: str
-    proofPurpose: str
-    materials: list[str]
-
-
-class CaseContext(StrictModel):
-    summary: str
-    participants: list[Participant]
-    positions: list[Position]
-    topics: list[Topic]
-    evidenceGroups: list[EvidenceGroup]
-
-    @model_validator(mode="after")
-    def references(self):
-        participants = [item.participantId for item in self.participants]
-        if len(participants) != len(set(participants)):
-            raise ValueError("duplicate participantId")
-        for values, label in ((self.topics, "topicId"), (self.evidenceGroups, "evidenceGroupId")):
-            ids = [getattr(item, label) for item in values]
-            if len(ids) != len(set(ids)):
-                raise ValueError("duplicate " + label)
-        if any(item.participantId not in participants for item in self.positions):
-            raise ValueError("unknown position participant")
-        if any(item.offeringParticipantId not in participants for item in self.evidenceGroups):
-            raise ValueError("unknown evidence participant")
-        return self
 
 
 class FloorRequest(StrictModel):
@@ -142,38 +97,21 @@ class InvestigationState(StrictModel):
         return self
 
 
-class Record(StrictModel):
-    sequence: Annotated[int, Field(ge=0)]
-    turnId: Id
-    speakerId: Id
-    kind: Literal["announcement", "summary", "participant"]
-    speechKind: ScheduledSpeechKind | None = None
-    topicId: Id | None
-    text: Text
-    sourceRequestId: Id | None
-
-    @model_validator(mode="after")
-    def record_shape(self):
-        if (self.kind == "participant") != (self.speechKind is not None):
-            raise ValueError("record speechKind disagrees with kind")
-        if self.kind != "participant" and "speechKind" in self.model_fields_set:
-            raise ValueError("judge record cannot contain speechKind")
-        return self
-
-
 class InvestigationInput(StrictModel):
     investigation_id: Id
-    case_context: CaseContext
+    caseContent: dict
     investigation: InvestigationState
-    records: list[Record] = Field(max_length=512)
+    speechRecords: list[SpeechRecord] = Field(max_length=512)
 
     @model_validator(mode="after")
     def consistent(self):
         if self.investigation_id != self.investigation.investigationId:
             raise ValueError("investigation_id mismatch")
-        participants = {item.participantId for item in self.case_context.participants}
-        topics = {item.topicId for item in self.case_context.topics}
-        evidence = {item.evidenceGroupId for item in self.case_context.evidenceGroups}
+        validate_case(self.caseContent, "civil")
+        validate_records(self.speechRecords, self.caseContent["participants"])
+        participants = {p["participantId"] for p in self.caseContent["participants"]}
+        topics = topic_ids(self.caseContent)
+        evidence = {g["evidenceGroupId"] for g in self.caseContent["evidenceGroups"]}
         if self.investigation.currentTopicId not in topics:
             raise ValueError("unknown currentTopicId")
         ids = self.investigation.displayedEvidenceGroupIds
@@ -185,16 +123,6 @@ class InvestigationInput(StrictModel):
         for item in self.investigation.pendingRequests:
             if item.participantId not in participants or item.topicId not in topics:
                 raise ValueError("invalid pending request reference")
-        sequences = [item.sequence for item in self.records]
-        if sequences != sorted(set(sequences)):
-            raise ValueError("records must be ordered and unique")
-        for item in self.records:
-            if item.speakerId != "judge" and item.speakerId not in participants:
-                raise ValueError("unknown record speakerId")
-            if item.topicId is not None and item.topicId not in topics:
-                raise ValueError("unknown record topicId")
-            if item.kind == "participant" and item.topicId is None:
-                raise ValueError("participant record requires topicId")
         turn = self.investigation.activeTurn
         if turn is not None:
             if turn.kind == "participant" and (turn.speakerId not in participants or turn.topicId not in topics):
@@ -212,7 +140,7 @@ class ParticipantIntentRequest(InvestigationInput):
     def intent_state(self):
         if self.decision_revision != self.investigation.decisionRevision:
             raise ValueError("decision_revision mismatch")
-        if self.participant_id not in {item.participantId for item in self.case_context.participants}:
+        if self.participant_id not in {p["participantId"] for p in self.caseContent["participants"]}:
             raise ValueError("participant_id not found")
         turn = self.investigation.activeTurn
         if turn is not None and (turn.kind == "summary" or turn.speakerId == self.participant_id or

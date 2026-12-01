@@ -75,9 +75,6 @@ def test_answer_is_a_scheduled_speech_kind_and_summary_must_be_spoken():
             "decision_revision": request.decision_revision, "decision": "action"}
     invite = {"type": "invite_participant", "participantId": "participant_claimant",
               "speechKind": "statement"}
-    # This example has no participants, so add the person whom the judge will invite.
-    data["case_context"]["participants"] = [
-        {"participantId": "participant_claimant", "displayName": "原告"}]
     request = JudgeNextActionRequest.model_validate(data)
     assert validate_judge_output(json.dumps(base | {"action": invite,
         "utterance": {"mode": "text", "text": "请说明授权文件形成时间。"}}), request).action.speechKind == "statement"

@@ -43,7 +43,7 @@ async def participant_intent(
     started = perf_counter()
     result = await service.intent(civil_request(body, speech=False))
     logger.info("[InvestigationV4] intent: decision={}, records={}, elapsed_ms={:.1f}",
-                result.decision, len(body.records), (perf_counter() - started) * 1000)
+                result.decision, len(body.speechRecords), (perf_counter() - started) * 1000)
     choice = {"decision": result.decision}
     if result.decision == "request":
         choice.update(speechKind=result.speech_kind, topicId=result.topic_id)
@@ -68,5 +68,5 @@ async def participant_speech(
     started = perf_counter()
     result = await service.speech(civil_request(body, speech=True))
     logger.info("[InvestigationV4] speech: records={}, speech_codepoints={}, elapsed_ms={:.1f}",
-                len(body.records), len(result.speech), (perf_counter() - started) * 1000)
+                len(body.speechRecords), len(result.speech), (perf_counter() - started) * 1000)
     return response(body, {"speech": result.speech, "evidenceGroupIds": []})

@@ -21,7 +21,7 @@ def civil_request(body: ParticipantInteractionRequest, *, speech: bool):
             (body.turnId is None) != (not speech) or
             any(getattr(body, field) is not None for field in (
                 "caseRevisionId", "caseContentSha256",
-                "procedureVersionId", "procedureSha256"))):
+                "procedureRevisionId", "procedureSha256"))):
         _invalid("invalid civil participant request")
     state = body.interaction
     required_state = (
@@ -30,17 +30,11 @@ def civil_request(body: ParticipantInteractionRequest, *, speech: bool):
     )
     if any(key not in state for key in required_state):
         _invalid("incomplete civil interaction")
-    records = []
-    for record in body.records:
-        if "participantId" not in record or "speakerId" in record:
-            _invalid("records must use participantId")
-        records.append({**record, "speakerId": record["participantId"]})
-        del records[-1]["participantId"]
     data = {
         "investigation_id": body.investigationId,
-        "case_context": body.caseContext,
+        "caseContent": body.caseContent,
         "investigation": {key: state[key] for key in required_state},
-        "records": records,
+        "speechRecords": [r.model_dump(mode="json") for r in body.speechRecords],
         "participant_id": body.targetParticipantId,
         **({"turn_id": body.turnId} if speech else
            {"decision_revision": body.decisionRevision}),
@@ -59,10 +53,9 @@ def criminal_request(body: ParticipantInteractionRequest, operation: str):
             (body.turnId is None or body.speechPurpose !=
              ("investigation_summary" if operation == "summary_speech" else "turn"))):
         _invalid("invalid criminal participant operation")
-    data = body.model_dump(mode="json", exclude_none=True)
+    data = body.model_dump(mode="json")
     for field in ("investigationId", "decisionRevision", "turnId", "speechPurpose"):
         data.pop(field, None)
-    data["casePackage"] = data.pop("caseContext")
     data["contractVersion"] = "criminal-ai-v1"
     data["operation"] = operation
     try:

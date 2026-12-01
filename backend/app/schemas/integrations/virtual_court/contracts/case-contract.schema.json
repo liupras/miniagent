@@ -1,0 +1,1094 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://virtualcourt.local/schemas/case-contract.schema.json",
+  "title": "Unified case content and preparation contracts",
+  "description": "Shared structure for drafts and publications; publication completeness and cross references are checked by Server.",
+  "$ref": "#/$defs/CaseContent",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|\\+00:00)$"
+    },
+    "CaseContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "caseInfo",
+        "sourceDocuments",
+        "participants",
+        "partyPositions",
+        "disputeFocuses",
+        "evidenceGroups",
+        "legalSources",
+        "witnessProfiles",
+        "segmentContents",
+        "civil",
+        "criminal"
+      ],
+      "properties": {
+        "caseInfo": {
+          "$ref": "#/$defs/CaseInfo"
+        },
+        "sourceDocuments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceDocument"
+          }
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Participant"
+          }
+        },
+        "partyPositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PartyPosition"
+          }
+        },
+        "disputeFocuses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DisputeFocus"
+          }
+        },
+        "evidenceGroups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceGroup"
+          }
+        },
+        "legalSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LegalSource"
+          }
+        },
+        "witnessProfiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WitnessProfile"
+          }
+        },
+        "segmentContents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SegmentContent"
+          }
+        },
+        "civil": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/CivilContent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "criminal": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/CriminalContent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "caseInfo": {
+                "properties": {
+                  "caseTypeId": {
+                    "const": "civil"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "civil": {
+                "$ref": "#/$defs/CivilContent"
+              },
+              "criminal": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "caseInfo": {
+                "properties": {
+                  "caseTypeId": {
+                    "const": "criminal"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "civil": {
+                "type": "null"
+              },
+              "criminal": {
+                "$ref": "#/$defs/CriminalContent"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CaseInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "caseId",
+        "caseTypeId",
+        "title",
+        "caseNumber",
+        "courtName",
+        "causeOfAction",
+        "subjectMatter",
+        "summary",
+        "legalEffectDisclaimer"
+      ],
+      "properties": {
+        "caseId": {
+          "$ref": "#/$defs/id"
+        },
+        "caseTypeId": {
+          "enum": [
+            "civil",
+            "criminal"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "caseNumber": {
+          "type": "string"
+        },
+        "courtName": {
+          "type": "string"
+        },
+        "causeOfAction": {
+          "type": "string"
+        },
+        "subjectMatter": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "legalEffectDisclaimer": {
+          "type": "string"
+        }
+      }
+    },
+    "SourceDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceDocumentId",
+        "title",
+        "kind",
+        "fileName",
+        "pageCount",
+        "sha256"
+      ],
+      "properties": {
+        "sourceDocumentId": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "fileName": {
+          "type": "string"
+        },
+        "pageCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "SourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceDocumentId",
+        "pageStart",
+        "pageEnd",
+        "quote"
+      ],
+      "properties": {
+        "sourceDocumentId": {
+          "$ref": "#/$defs/id"
+        },
+        "pageStart": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "pageEnd": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string"
+        }
+      }
+    },
+    "Participant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "participantId",
+        "role",
+        "displayName",
+        "entityType",
+        "controlType",
+        "description"
+      ],
+      "properties": {
+        "participantId": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "entityType": {
+          "type": "string"
+        },
+        "controlType": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "PartyPosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "positionId",
+        "sequence",
+        "participantId",
+        "text",
+        "sourceRefs"
+      ],
+      "properties": {
+        "positionId": {
+          "$ref": "#/$defs/id"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "participantId": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        }
+      }
+    },
+    "DisputeFocus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "focusId",
+        "sequence",
+        "text",
+        "sourceRefs"
+      ],
+      "properties": {
+        "focusId": {
+          "$ref": "#/$defs/id"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        }
+      }
+    },
+    "EvidenceGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidenceGroupId",
+        "sequence",
+        "offeringParticipantId",
+        "name",
+        "proofPurpose",
+        "materials"
+      ],
+      "properties": {
+        "evidenceGroupId": {
+          "$ref": "#/$defs/id"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "offeringParticipantId": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "proofPurpose": {
+          "type": "string"
+        },
+        "materials": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceMaterial"
+          }
+        }
+      }
+    },
+    "EvidenceMaterial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "materialId",
+        "sequence",
+        "name",
+        "source",
+        "displayText",
+        "mediaType",
+        "sourceRefs",
+        "resource"
+      ],
+      "properties": {
+        "materialId": {
+          "$ref": "#/$defs/id"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "displayText": {
+          "type": "string"
+        },
+        "mediaType": {
+          "type": "string"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "resource": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/EvidenceResource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "EvidenceResource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uri",
+        "mimeType",
+        "pageCount",
+        "durationSeconds",
+        "sha256"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string"
+        },
+        "mimeType": {
+          "type": "string"
+        },
+        "pageCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "durationSeconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "sha256": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "LegalSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "legalSourceId",
+        "title",
+        "citation",
+        "text"
+      ],
+      "properties": {
+        "legalSourceId": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string"
+        },
+        "citation": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "WitnessProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "participantId",
+        "statementMaterialIds",
+        "knownFacts",
+        "uncertainties"
+      ],
+      "properties": {
+        "participantId": {
+          "$ref": "#/$defs/id"
+        },
+        "statementMaterialIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "knownFacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourcedText"
+          }
+        },
+        "uncertainties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourcedText"
+          }
+        }
+      }
+    },
+    "SourcedText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "sourceRefs"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        }
+      }
+    },
+    "SegmentContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stepId",
+        "speakerRole",
+        "contentSource",
+        "text",
+        "sourceRefs"
+      ],
+      "properties": {
+        "stepId": {
+          "$ref": "#/$defs/id"
+        },
+        "speakerRole": {
+          "type": "string"
+        },
+        "contentSource": {
+          "enum": [
+            "generated",
+            "manual",
+            "template"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        }
+      }
+    },
+    "CivilContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claims"
+      ],
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Claim"
+          }
+        }
+      }
+    },
+    "Claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claimId",
+        "sequence",
+        "claimantParticipantId",
+        "category",
+        "text",
+        "amount",
+        "sourceRefs"
+      ],
+      "properties": {
+        "claimId": {
+          "$ref": "#/$defs/id"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "claimantParticipantId": {
+          "$ref": "#/$defs/id"
+        },
+        "category": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "amount": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        }
+      }
+    },
+    "Money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "totalAmountFen",
+        "components"
+      ],
+      "properties": {
+        "currency": {
+          "const": "CNY"
+        },
+        "totalAmountFen": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MoneyComponent"
+          }
+        }
+      }
+    },
+    "MoneyComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "amountFen"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "amountFen": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "CriminalContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "charges"
+      ],
+      "properties": {
+        "charges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Charge"
+          }
+        }
+      }
+    },
+    "Charge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chargeId",
+        "sequence",
+        "accusedParticipantIds",
+        "crimeName",
+        "allegedFacts",
+        "prosecutionText",
+        "legalSourceIds",
+        "sourceRefs"
+      ],
+      "properties": {
+        "chargeId": {
+          "$ref": "#/$defs/id"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "accusedParticipantIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "crimeName": {
+          "type": "string"
+        },
+        "allegedFacts": {
+          "type": "string"
+        },
+        "prosecutionText": {
+          "type": "string"
+        },
+        "legalSourceIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        }
+      }
+    },
+    "CaseDraft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "draftId",
+        "courtTypeId",
+        "procedureId",
+        "procedureRevisionId",
+        "status",
+        "issues",
+        "generation",
+        "reviewedByAdministratorId",
+        "reviewedAtUtc",
+        "createdAtUtc",
+        "updatedAtUtc",
+        "content"
+      ],
+      "properties": {
+        "draftId": {
+          "$ref": "#/$defs/id"
+        },
+        "courtTypeId": {
+          "$ref": "#/$defs/id"
+        },
+        "procedureId": {
+          "$ref": "#/$defs/id"
+        },
+        "procedureRevisionId": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "editing",
+            "approved"
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CaseIssue"
+          }
+        },
+        "generation": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/GenerationView"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewedByAdministratorId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewedAtUtc": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/utc"
+        },
+        "updatedAtUtc": {
+          "$ref": "#/$defs/utc"
+        },
+        "content": {
+          "$ref": "#/$defs/CaseContent"
+        }
+      }
+    },
+    "CaseIssue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issueId",
+        "severity",
+        "code",
+        "message",
+        "sourceRefs",
+        "status"
+      ],
+      "properties": {
+        "issueId": {
+          "$ref": "#/$defs/id"
+        },
+        "severity": {
+          "enum": [
+            "blocking",
+            "warning"
+          ]
+        },
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceRef"
+          }
+        },
+        "status": {
+          "enum": [
+            "open",
+            "resolved"
+          ]
+        }
+      }
+    },
+    "GenerationView": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runId",
+        "status",
+        "createdAtUtc",
+        "completedAtUtc",
+        "errorCode",
+        "errorMessage"
+      ],
+      "properties": {
+        "runId": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "running",
+            "succeeded",
+            "failed",
+            "stale"
+          ]
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/utc"
+        },
+        "completedAtUtc": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "errorCode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "errorMessage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "CaseRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revisionId",
+        "revisionNumber",
+        "courtTypeId",
+        "procedureId",
+        "procedureRevisionId",
+        "approvedByAdministratorId",
+        "approvedAtUtc",
+        "publishedByAdministratorId",
+        "publishedAtUtc",
+        "contentSha256",
+        "content"
+      ],
+      "properties": {
+        "revisionId": {
+          "$ref": "#/$defs/id"
+        },
+        "revisionNumber": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "courtTypeId": {
+          "$ref": "#/$defs/id"
+        },
+        "procedureId": {
+          "$ref": "#/$defs/id"
+        },
+        "procedureRevisionId": {
+          "$ref": "#/$defs/id"
+        },
+        "approvedByAdministratorId": {
+          "$ref": "#/$defs/id"
+        },
+        "approvedAtUtc": {
+          "$ref": "#/$defs/utc"
+        },
+        "publishedByAdministratorId": {
+          "$ref": "#/$defs/id"
+        },
+        "publishedAtUtc": {
+          "$ref": "#/$defs/utc"
+        },
+        "contentSha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "content": {
+          "$ref": "#/$defs/CaseContent"
+        }
+      }
+    },
+    "SpeechRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "participantId",
+        "sequence",
+        "stepId",
+        "role",
+        "text",
+        "stageName",
+        "stepName",
+        "segmentName",
+        "turnId",
+        "speechKind",
+        "topicId",
+        "replyToTurnId",
+        "evidenceGroupIds",
+        "contextEvidenceGroupIds",
+        "sourceRequestId"
+      ],
+      "properties": {
+        "participantId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stepId": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "enum": [
+            "judge",
+            "clerk",
+            "plaintiff",
+            "defendant",
+            "prosecutor",
+            "defense_counsel",
+            "accused",
+            "witness",
+            "system"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000,
+          "pattern": "\\S"
+        },
+        "stageName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "stepName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "segmentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "\\S"
+        },
+        "turnId": {
+          "type": "string"
+        },
+        "speechKind": {
+          "type": "string"
+        },
+        "topicId": {
+          "type": "string"
+        },
+        "replyToTurnId": {
+          "type": "string"
+        },
+        "evidenceGroupIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "contextEvidenceGroupIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "sourceRequestId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

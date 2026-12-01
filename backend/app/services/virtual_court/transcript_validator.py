@@ -22,13 +22,13 @@ def validate_transcript_agent_output(raw_output, request):
         if not isinstance(raw_output, str):
             raise ValueError("output type")
         data = strict_json(raw_output, max_bytes=TRANSCRIPT_RESPONSE_MAX_BYTES)
-        if not isinstance(data, dict) or "state_version" in data:
+        if not isinstance(data, dict) or "stateVersion" in data:
             raise ValueError("agent must not provide state_version")
         response = TranscriptGenerateResponseV3(
-            state_version=request.state_version,
+            stateVersion=request.stateVersion,
             **data,
         )
-        requested_sequences = [record.sequence for record in request.records]
+        requested_sequences = [record.sequence for record in request.speechRecords]
         response_sequences = [record.sequence for record in response.records]
         if response_sequences != requested_sequences:
             raise ValueError("records must preserve every sequence in request order")

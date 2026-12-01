@@ -20,47 +20,16 @@ PREFIX = "/api/v3/integrations/virtual-court"
 
 
 def civil_body(speech: bool):
-    sample = json.loads((FIXTURES / "investigation-v4.examples.json").read_text(encoding="utf-8"))
-    source = sample["participantSpeechRequest" if speech else "participantIntentRequest"]
-    state = source["investigation"]
-    state.update(mode="civil_investigation", roundIndex=0, roundLabels=[],
-                 presentedEvidenceGroupIds=[])
-    body = dict(callId="call-1", roomEpoch="epoch-1", stepId="step-1",
-                stepRunId="run-1", sourceStateVersion=10,
-                investigationId=source["investigation_id"],
-                decisionRevision=state["decisionRevision"],
-                targetParticipantId=source["participant_id"],
-                targetRoleId="defendant", caseContext=source["case_context"],
-                interaction=state,
-                records=[{**{k: v for k, v in record.items() if k != "speakerId"},
-                          "participantId": record["speakerId"]}
-                         for record in source["records"]])
-    if speech:
-        body.update(turnId=source["turn_id"], speechPurpose="turn")
-    return body
+    name = "civil-speech" if speech else "civil-civil_investigation-intent"
+    return json.loads((FIXTURES / "unified_trial" / (name+".json")).read_text(encoding="utf-8"))
 
 
 def criminal_body(speech: bool, summary: bool = False, role: str = "prosecutor"):
-    source = json.loads((FIXTURES / "criminal-ai-v1-request.json").read_text(encoding="utf-8"))
-    source.pop("contractVersion")
-    source.pop("operation")
-    source["caseContext"] = source.pop("casePackage")
-    state = source["interaction"]
-    source["investigationId"] = state["investigationId"]
-    source["decisionRevision"] = state["decisionRevision"]
-    person = next(p for p in source["caseContext"]["participants"]
-                  if p["role"] == role)
+    name = "criminal-summary-prosecutor" if summary else "criminal-witness" if speech and role == "witness" else "criminal-speech" if speech else "criminal-criminal_investigation-intent"
+    source = json.loads((FIXTURES / "unified_trial" / (name+".json")).read_text(encoding="utf-8"))
+    person = next(p for p in source["caseContent"]["participants"] if p["role"] == role)
     source["targetParticipantId"] = person["participantId"]
     source["targetRoleId"] = role
-    if speech:
-        state["status"] = "awaiting_speech"
-        state["activeTurn"] = dict(turnId="turn-1", speakerId=person["participantId"],
-                                   kind="participant", speechKind="statement",
-                                   topicId=state["currentTopicId"])
-        source.update(turnId="turn-1", speechPurpose=(
-            "investigation_summary" if summary else "turn"))
-        if summary:
-            state["summaryTask"] = "法庭调查小结"
     return source
 
 
@@ -70,11 +39,11 @@ def client(monkeypatch):
 
     class CivilService:
         async def intent(self, body):
-            assert body.participant_id == "participant_defense"
+            assert body.participant_id == body.caseContent["civil"]["claims"][0]["claimantParticipantId"]
             return SimpleNamespace(decision="pass")
 
         async def speech(self, body):
-            assert body.turn_id == "turn_party_02"
+            assert body.turn_id == body.investigation.activeTurn.turnId
             return SimpleNamespace(speech="被告发表意见。")
 
     class CriminalService:
@@ -144,7 +113,7 @@ def test_shared_contract_rejects_old_fields_and_bad_turn(client):
 
 def test_shared_request_is_strict():
     body = criminal_body(False)
-    assert ParticipantInteractionRequest.model_validate(body).caseContext
+    assert ParticipantInteractionRequest.model_validate(body).caseContent
 
 
 @pytest.mark.parametrize("path", [
