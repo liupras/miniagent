@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://virtualcourt.local/schemas/criminal-ai-request-v1.schema.json",
   "title": "Criminal court AI request V1",
-  "description": "caseContent additionally follows criminal-case-v1.schema.json and the publication business rules.",
+  "description": "caseContent follows the shared case-contract.schema.json and publication business rules.",
   "type": "object",
   "additionalProperties": false,
   "required": [

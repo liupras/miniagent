@@ -285,3 +285,28 @@ def test_only_new_domain_routes_are_exposed_and_route_domain_is_checked(monkeypa
                        headers=headers, json={}).status_code == 404
     assert client.post(prefix + "/investigation/participant/speech",
                        headers=headers, json={}).status_code == 404
+
+
+@pytest.mark.anyio
+async def test_repair_restates_the_current_scope_instead_of_only_field_name():
+    selected = request("criminal_debate", "next", pending=False)
+
+    class Runner:
+        calls = 0
+
+        async def execute(self, **kwargs):
+            self.calls += 1
+            if self.calls == 1:
+                return AgentExecution(action("close_investigation"))
+            assert "scope=next" in kwargs["query"]
+            assert "允许的动作：invite_participant" in kwargs["query"]
+            return AgentExecution(json.dumps({"decision":"handoff", "reason":"请法官指定下一位发言人。"}, ensure_ascii=False))
+
+    runner = Runner()
+
+    class Factory:
+        async def get_runner_by_name(self, name):
+            return runner
+
+    result = await InteractionJudgeService(Factory()).decide(selected)
+    assert result.decision == "handoff" and runner.calls == 2

@@ -13,6 +13,14 @@ from .exceptions import InvestigationInvalidResponseError
 
 MAX_RESPONSE_BYTES = 131_072
 
+SCOPE_ACTIONS = {
+    "request": {"grant_request", "reject_request"},
+    "next": {"invite_participant"},
+    "summary": {"close_investigation"},
+    "auto": {"grant_request", "reject_request", "invite_participant",
+             "close_investigation", "next_round"},
+}
+
 
 def _invalid(field: str, cause: Exception | None = None):
     raise InvestigationInvalidResponseError(
@@ -31,14 +39,7 @@ def validate_judge_decision(response: JudgeDecisionResponse,
         return response
 
     action = response.action
-    allowed = {
-        "request": {"grant_request", "reject_request"},
-        "next": {"invite_participant"},
-        "summary": {"close_investigation"},
-        "auto": {"grant_request", "reject_request", "invite_participant",
-                 "close_investigation", "next_round"},
-    }
-    if action.type not in allowed[request.scope]:
+    if action.type not in SCOPE_ACTIONS[request.scope]:
         _invalid("action.type")
     state = request.interaction
     if action.type in {"grant_request", "reject_request"}:

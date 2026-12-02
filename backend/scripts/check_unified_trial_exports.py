@@ -8,7 +8,7 @@ from app.test.test_unified_trial import Runner, client, endpoint, valid_output, 
 root=Path(sys.argv[1]).resolve();passed=0
 with MonkeyPatch.context() as monkeypatch:
     for path in sorted(root.glob('*.json')):
-        if path.stem.endswith('snapshot') or '.response' in path.stem: continue
+        if path.stem.endswith(('-snapshot','-case','-events','-initial','-final')) or '.response' in path.stem or path.stem in ('summary','civil-summary','criminal-summary'): continue
         body=json.loads(path.read_text(encoding='utf-8-sig'))
         runner=Runner([valid_output(path.stem,body)])
         api,_=client(monkeypatch,runner)

@@ -10,7 +10,6 @@ from pathlib import Path
 from time import perf_counter
 from fastapi.testclient import TestClient
 from app.core.config import settings
-from app.main import app
 
 PREFIX = "/api/v3/integrations/virtual-court"
 
@@ -25,6 +24,7 @@ def route(name):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--base-url', help='Use an already running MiniAgent instance without opening another business database.')
     parser.add_argument('--fixtures',type=Path,default=Path('app/test/fixtures/unified_trial'))
     parser.add_argument('--only',nargs='+',help='Retest selected fixture names, without the .json extension.')
     parser.add_argument('--output',type=Path,default=Path('Temp')/('unified-trial-live-'+datetime.now().strftime('%Y%m%d-%H%M%S')))
@@ -32,9 +32,15 @@ def main():
     token=settings.virtual_court_internal_service_token.get_secret_value()
     if not token: raise RuntimeError('Internal service token is not configured.')
     statuses=[]
-    with TestClient(app,raise_server_exceptions=False) as client:
+    if args.base_url:
+        import httpx
+        context = httpx.Client(base_url=args.base_url, timeout=240)
+    else:
+        from app.main import app
+        context = TestClient(app, raise_server_exceptions=False)
+    with context as client:
         for path in sorted(args.fixtures.glob('*.json')):
-            if path.stem.endswith('snapshot') or '.response' in path.stem or path.name == 'summary.json': continue
+            if path.stem.endswith(('-snapshot','-case','-events','-initial','-final')) or '.response' in path.stem or path.stem in ('summary','civil-summary','criminal-summary'): continue
             if args.only and path.stem not in args.only: continue
             body=json.loads(path.read_text(encoding='utf-8-sig'));start=perf_counter()
             response=client.post(PREFIX+route(path.stem),json=body,headers={'Authorization':'Bearer '+token})

@@ -17,7 +17,7 @@ from .exceptions import (
     InvestigationInvalidResponseError, InvestigationTimeoutError,
     InvestigationUnavailableError,
 )
-from .interaction_judge_validator import bind_judge_decision
+from .interaction_judge_validator import SCOPE_ACTIONS, bind_judge_decision
 
 
 AGENTS = {
@@ -74,7 +74,10 @@ class InteractionJudgeService:
                          "content": execution.text if execution else ""},
                     ]
                     query = ("上次输出未通过校验。请仅依据原始输入修正 JSON；错误字段："
-                             + str(invalid.params.get("field", "response")))
+                             + str(invalid.params.get("field", "response"))
+                             + f"。当前 scope={request.scope}，允许的动作："
+                             + "、".join(sorted(SCOPE_ACTIONS[request.scope]))
+                             + "；无法执行时返回 handoff，不得扩大操作范围。")
         except TimeoutError as exc:
             raise InvestigationTimeoutError(
                 params={"timeout": self._timeout_seconds}, cause=exc) from exc
