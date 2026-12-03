@@ -30,7 +30,7 @@ class JudgeFloorRequest(StrictModel):
 class JudgeInteraction(StrictModel):
     investigationId: Id
     mode: Mode
-    status: Literal["ready"]
+    status: Literal["ready", "awaiting_speech", "presenting"]
     decisionRevision: Annotated[int, Field(ge=0)]
     currentTopicId: Id | None
     displayedEvidenceGroupIds: list[Id]
@@ -40,7 +40,7 @@ class JudgeInteraction(StrictModel):
     speechKinds: list[Id]
     roundIndex: Annotated[int, Field(ge=0)]
     roundLabels: list[str] = Field(max_length=20)
-    activeTurn: None
+    activeTurn: "JudgeActiveTurn | None"
 
 
 class JudgeDecisionRequest(StrictModel):
@@ -66,6 +66,12 @@ class JudgeDecisionRequest(StrictModel):
     @model_validator(mode="after")
     def current_decision(self):
         state = self.interaction
+        if (state.status == "ready") != (state.activeTurn is None):
+            raise ValueError("interaction status and activeTurn disagree")
+        if self.scope != "summary" and state.status != "ready":
+            raise ValueError("scheduling requires an idle interaction")
+        if state.activeTurn is not None and state.activeTurn.kind == "summary":
+            raise ValueError("interaction is already closing")
         if (self.investigationId != state.investigationId or
                 self.decisionRevision != state.decisionRevision):
             raise ValueError("decision binding does not match interaction")
@@ -104,8 +110,15 @@ class JudgeDecisionRequest(StrictModel):
                 raise ValueError("selected request is not pending and unlocked")
         elif "requestId" in self.model_fields_set:
             raise ValueError("requestId is only valid for request scope")
-        if self.scope == "summary" and state.pendingRequests:
-            raise ValueError("summary requires no pending requests")
+        turn = state.activeTurn
+        if turn is not None:
+            if turn.kind == "participant":
+                if (turn.speakerId not in person_ids or
+                        turn.speechKind not in state.speechKinds or
+                        turn.topicId not in topics or turn.plannedAction is not None):
+                    raise ValueError("invalid active participant turn")
+            elif turn.speakerId != "judge" or turn.plannedAction is None:
+                raise ValueError("invalid active judge turn")
         return self
 
 
@@ -138,6 +151,16 @@ JudgeAction = Annotated[Union[
     GrantRequest, RejectRequest, InviteParticipant, CloseInvestigation,
     NextRound,
 ], Field(discriminator="type")]
+
+
+class JudgeActiveTurn(StrictModel):
+    turnId: Id
+    speakerId: Id
+    kind: Literal["participant", "announcement", "summary"]
+    speechKind: Id | None = None
+    topicId: Id | None = None
+    plannedAction: JudgeAction | None = None
+    sourceRequestId: Id | None = None
 
 
 class JudgeUtterance(StrictModel):

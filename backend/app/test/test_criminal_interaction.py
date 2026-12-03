@@ -101,7 +101,7 @@ async def test_investigation_summary_uses_record_and_role():
     assert response.turnId == request.interaction["activeTurn"]["turnId"]
     projected = json.loads(runner.calls[0]["query"])
     assert projected["task"] == "法庭调查小结"
-    assert projected["speechRecords"] == [{"role": r.role, "text": r.text, "speechKind": r.speechKind, "evidenceGroupCount": len(r.evidenceGroupIds)} for r in request.speechRecords]
+    assert projected["speechRecords"] == [{"role": r.role, "text": r.text, "speechKind": r.speechKind} for r in request.speechRecords]
     data["stepId"] = "法庭调查小结 / 公诉人小结（新版流程）"
     assert CriminalInteractionRequest.model_validate(data).stepId == data["stepId"]
     data["targetRoleId"] = "accused"
@@ -127,17 +127,17 @@ async def test_duplicate_pending_intent_is_treated_as_pass():
 
 
 @pytest.mark.anyio
-async def test_unpresented_evidence_is_rejected_after_one_retry():
+async def test_unknown_evidence_is_rejected_after_one_retry():
     request = body("participant_speech", "defense_counsel")
-    answer = json.dumps({"speech": "发言。", "evidenceGroupIds": ["evidence-witness"]},
+    answer = json.dumps({"speech": "发言。", "evidenceGroupIds": ["unknown-evidence"]},
                         ensure_ascii=False)
     runner = Runner([answer, answer])
     with pytest.raises(InvestigationInvalidResponseError):
         await CriminalInteractionService(Factory(runner)).run(request)
     assert len(runner.calls) == 2
-    assert ("已出示证据组 " + json.dumps(
-        request.interaction["presentedEvidenceGroupIds"], ensure_ascii=False)) in runner.calls[1]["query"]
-    assert "删去对未出示具体证据的引用" in runner.calls[1]["query"]
+    assert ("本案证据组 " + json.dumps(
+        [g["evidenceGroupId"] for g in request.caseContent["evidenceGroups"]], ensure_ascii=False)) in runner.calls[1]["query"]
+    assert "已提供的案卷内容分析" in runner.calls[1]["query"]
 
 
 def test_old_judge_operation_is_rejected():

@@ -129,14 +129,14 @@ def test_actual_route_service_and_model_projection(monkeypatch,name):
             assert response[key]==body[key]
         if 'summary' in name:
             assert 'caseContent' not in query
-            assert query['speechRecords']==[{'role':r['role'],'text':r['text'],'speechKind':r['speechKind'],'evidenceGroupCount':len(r['evidenceGroupIds'])} for r in body['speechRecords']]
+            assert query['speechRecords']==[{'role':r['role'],'text':r['text'],'speechKind':r['speechKind']} for r in body['speechRecords']]
         elif 'witness' in name:
             assert 'criminal' not in query['caseContent'] and 'partyPositions' not in query['caseContent']
             profile=query['witnessProfiles'][0]
             assert {m['materialId'] for g in query['caseContent']['evidenceGroups'] for m in g['materials']}==set(profile['statementMaterialIds'])
         else:
             assert query['caseContent']==body['caseContent']
-        if 'summary' in name: assert query['speechRecords']==[{'role':r['role'],'text':r['text'],'speechKind':r['speechKind'],'evidenceGroupCount':len(r['evidenceGroupIds'])} for r in body['speechRecords']]
+        if 'summary' in name: assert query['speechRecords']==[{'role':r['role'],'text':r['text'],'speechKind':r['speechKind']} for r in body['speechRecords']]
     assert len(factory.names)==1
 
 
@@ -217,10 +217,10 @@ def test_summary_model_never_receives_unspoken_case_details():
     request=criminal_request(ParticipantInteractionRequest.model_validate(body),'summary_speech')
     projected=model_input(request)
     assert 'caseContent' not in projected and 'witnessProfiles' not in projected
-    assert projected['presentedEvidenceGroupCount']==len(request.interaction['presentedEvidenceGroupIds'])
+    assert "presentedEvidenceGroupCount" not in projected
     assert all('participantId' not in r and 'evidenceGroupIds' not in r for r in projected['speechRecords'])
     assert '案卷中未在庭上宣读的独有细节' not in json.dumps(projected,ensure_ascii=False)
-    assert projected['speechRecords']==[{'role':r['role'],'text':r['text'],'speechKind':r['speechKind'],'evidenceGroupCount':len(r['evidenceGroupIds'])} for r in body['speechRecords']]
+    assert projected['speechRecords']==[{'role':r['role'],'text':r['text'],'speechKind':r['speechKind']} for r in body['speechRecords']]
 
 
 def test_judge_action_name_in_decision_is_rejected_with_specific_field():

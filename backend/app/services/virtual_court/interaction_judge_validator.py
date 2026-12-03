@@ -57,7 +57,7 @@ def validate_judge_decision(response: JudgeDecisionResponse,
                 role == "witness" and action.speechKind != "statement"):
             _invalid("action.invite_participant")
     elif action.type == "close_investigation":
-        if state.pendingRequests:
+        if state.pendingRequests and request.scope != "summary":
             _invalid("action.type")
     elif action.type == "next_round":
         if (state.mode != "criminal_debate" or state.pendingRequests or

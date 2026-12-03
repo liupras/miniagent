@@ -46,13 +46,6 @@ class CriminalVerdictRequest(StrictModel):
         last = next((r for r in records if r.sequence == basis["lastStatementSequence"]), None)
         if last is None or last.role != "accused" or last.sequence != records[-1].sequence:
             raise ValueError("the accused's final statement is missing")
-        material_ids = {m["materialId"] for g in case["evidenceGroups"] for m in g["materials"]}
-        usage_ids = [u["materialId"] for u in basis["evidenceUsage"]]
-        if set(usage_ids) != material_ids or len(usage_ids) != len(material_ids):
-            raise ValueError("evidenceUsage must cover each case material exactly once")
-        sequences = {r.sequence for r in records}
-        if any(set(u["speechSequences"]) - sequences for u in basis["evidenceUsage"]):
-            raise ValueError("unknown evidence speech sequence")
         return self
 
 

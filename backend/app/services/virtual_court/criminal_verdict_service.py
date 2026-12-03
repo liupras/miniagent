@@ -35,8 +35,8 @@ def validate_decision(request: CriminalVerdictRequest, result: dict) -> None:
     charge_ids = {item["chargeId"] for item in case["criminal"]["charges"]}
     legal_ids = {item["legalSourceId"] for item in case["legalSources"]}
     speech_ids = {str(item["sequence"]) for item in basis["speechRecords"]}
-    evidence_ids = {item["materialId"] for item in basis["evidenceUsage"]
-                    if item["usageStatus"] != "listed"}
+    evidence_ids = {item["materialId"] for group in case["evidenceGroups"]
+                    for item in group["materials"]}
     decision = result["decision"]
     if not any(word in decision["pronouncementText"]
                for word in ("模拟", "教学", "训练")):
@@ -93,7 +93,7 @@ def model_result(raw: str, request: CriminalVerdictRequest) -> dict:
     error = next(_schema("criminal-verdict-response-v1.schema.json")
                  .iter_errors(envelope), None)
     if error is not None:
-        _invalid("decision" if result["status"] == "decision" else "handoffReason")
+        _invalid(error.json_path)
     if result["status"] == "decision":
         validate_decision(request, result)
     return result

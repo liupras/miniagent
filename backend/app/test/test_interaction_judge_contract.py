@@ -119,14 +119,55 @@ def test_scope_cannot_change_the_requested_work_page(mode):
                             request(mode, "next"))
 
 
-def test_request_and_summary_are_bound_to_current_pending_requests():
+def test_request_is_bound_to_current_pending_requests():
     with pytest.raises(ValidationError):
         request("criminal_investigation", "request", pending=False)
-    with pytest.raises(ValidationError):
-        request("criminal_debate", "summary", pending=True)
     selected = request("criminal_debate")
     with pytest.raises(InvestigationInvalidResponseError):
         bind_judge_decision(action("reject_request", requestId="another"), selected)
+
+
+@pytest.mark.parametrize("mode", [
+    "civil_investigation", "criminal_investigation", "criminal_debate",
+])
+@pytest.mark.parametrize("status", ["ready", "awaiting_speech", "presenting"])
+def test_summary_draft_allows_pending_requests_and_an_occupied_floor(mode, status):
+    body = request(mode, "summary", pending=True).model_dump(exclude_unset=True)
+    state = body["interaction"]
+    state["status"] = status
+    if status != "ready":
+        state["activeTurn"] = {
+            "turnId": "ongoing-turn", "speakerId": "person-1", "kind": "participant",
+            "speechKind": state["speechKinds"][0], "topicId": "topic-1",
+            "plannedAction": None, "sourceRequestId": None,
+        }
+    selected = JudgeDecisionRequest.model_validate(body)
+    result = bind_judge_decision(action("close_investigation"), selected)
+    assert result.action.type == "close_investigation"
+    assert len(selected.interaction.pendingRequests) == 1
+    assert model_input(selected)["interaction"]["activeTurn"] == state["activeTurn"]
+    if status != "ready":
+        body["scope"] = "next"
+        with pytest.raises(ValidationError):
+            JudgeDecisionRequest.model_validate(body)
+
+
+def test_automatic_judge_still_cannot_drop_pending_requests():
+    with pytest.raises(InvestigationInvalidResponseError):
+        bind_judge_decision(action("close_investigation"),
+                            request("civil_investigation", "auto", pending=True))
+
+
+def test_shared_summary_prompt_allows_busy_manual_closure():
+    seed = Path(__file__).parents[1] / "infra/db/seed/agent.json"
+    agents = json.loads(seed.read_text(encoding="utf-8"))
+    prompts = [agent["system_prompt"] for agent in agents if agent["name"] in {
+        "virtual_court_civil_investigation_judge", "virtual_court_criminal_judge",
+    }]
+    assert len(prompts) == 2 and prompts[0] == prompts[1]
+    for prompt in prompts:
+        assert "即使有待处理申请或正在发言" in prompt
+        assert "草稿不直接执行动作" in prompt
 
 
 def test_invite_checks_role_speech_kind_and_topic():

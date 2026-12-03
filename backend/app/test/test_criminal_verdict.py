@@ -26,8 +26,8 @@ def anyio_backend():
 
 def request_body():
     body = json.loads((FIXTURE.parent / "unified_trial/criminal-verdict.json").read_text(encoding="utf-8"))
-    for item in body["basis"]["evidenceUsage"]:
-        item.update(usageStatus="listed", speechSequences=[])
+    for record in body["basis"]["speechRecords"]:
+        record.update(evidenceGroupIds=[], contextEvidenceGroupIds=[])
     return body
 
 
@@ -86,11 +86,24 @@ async def test_verdict_uses_one_dedicated_agent_and_echoes_bindings():
 
 
 @pytest.mark.anyio
-async def test_unpresented_evidence_is_rejected_after_retry():
+async def test_case_material_can_be_cited_without_structured_speech_links():
     body = request_body()
     output = decision(body)
-    output["decision"]["findings"][0]["supportRefs"] = [
-        "evidence:" + body["basis"]["evidenceUsage"][0]["materialId"]]
+    material = body["basis"]["caseContent"]["evidenceGroups"][0]["materials"][0]
+    output["decision"]["findings"][0]["supportRefs"] = ["evidence:" + material["materialId"]]
+    runner = Runner([json.dumps(output, ensure_ascii=False)])
+    response = await CriminalVerdictService(Factory(runner)).run(
+        CriminalVerdictRequest.model_validate(body))
+    assert response.status == "decision"
+    assert len(runner.calls) == 1
+    assert "evidenceUsage" not in json.loads(runner.calls[0]["query"])["basis"]
+
+
+@pytest.mark.anyio
+async def test_unknown_material_is_rejected_after_retry():
+    body = request_body()
+    output = decision(body)
+    output["decision"]["findings"][0]["supportRefs"] = ["evidence:unknown-material"]
     raw = json.dumps(output, ensure_ascii=False)
     runner = Runner([raw, raw])
     with pytest.raises(InvestigationInvalidResponseError):
@@ -136,7 +149,9 @@ def test_final_statement_must_be_in_frozen_basis():
 def test_verdict_agent_seeded():
     prompts = {row["name"]: row["system_prompt"] for row in
                json.loads(SEED.read_text(encoding="utf-8"))}
-    assert "usageStatus=listed" in prompts[AGENT]
+    assert "不构成拒绝生成判决的理由" in prompts[AGENT]
+    assert "各方主张" in prompts[AGENT] and "实际讨论" in prompts[AGENT]
+    assert "evidenceUsage" not in prompts[AGENT]
 
 
 def test_verdict_agent_seed_refreshes_prompt():
@@ -161,6 +176,18 @@ def test_verdict_agent_seed_refreshes_prompt():
             db.flush()
             manager._seed_agent(db, force=False)
             db.flush()
-            assert "usageStatus=listed" in agent.system_prompt
+            assert "不构成拒绝生成判决的理由" in agent.system_prompt
     finally:
         engine.dispose()
+
+
+@pytest.mark.anyio
+async def test_invalid_citation_retry_identifies_the_exact_field():
+    body = request_body()
+    bad = decision(body)
+    bad["decision"]["findings"][0]["supportRefs"] = ["speech:<1>"]
+    runner = Runner([json.dumps(bad), json.dumps(decision(body))])
+    response = await CriminalVerdictService(Factory(runner)).run(
+        CriminalVerdictRequest.model_validate(body))
+    assert response.status == "decision"
+    assert "$.decision.findings[0].supportRefs[0]" in runner.calls[1]["query"]

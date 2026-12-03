@@ -8,7 +8,7 @@
   "procedureRevisionId": "1c6d2abcabcb4549bffcb16fe185fd71",
   "procedureSha256": "72aa2273d08c462faea6612b957dc345da0906463de2c7c3397b308023ed8357",
   "sourceStateVersion": 189,
-  "basisSha256": "a04dee365bec0e67153ff6be18a4a48940f992b61b095ae1ec6d804bc37227c5",
+  "basisSha256": "3e16fb568045dca61daec1f7c4b225d9b356f7fa1c1ee080c8979651fbfd9917",
   "basis": {
     "caseContent": {
       "caseInfo": {
@@ -1008,94 +1008,6 @@
         "contextEvidenceGroupIds": [],
         "replyToTurnId": "",
         "sourceRequestId": null
-      }
-    ],
-    "evidenceUsage": [
-      {
-        "materialId": "182add94-6b9a-5e06-9a65-d19f66d2c34d",
-        "usageStatus": "presented",
-        "speechSequences": [
-          6
-        ]
-      },
-      {
-        "materialId": "9eb5f0b9-70e3-5ba2-8141-e63c58c83f37",
-        "usageStatus": "presented",
-        "speechSequences": [
-          6
-        ]
-      },
-      {
-        "materialId": "35d54f49-07f7-5e6a-ae22-4a92f2a39a8c",
-        "usageStatus": "presented",
-        "speechSequences": [
-          6
-        ]
-      },
-      {
-        "materialId": "662659f5-2e4d-5144-af64-6e689350de84",
-        "usageStatus": "listed",
-        "speechSequences": []
-      },
-      {
-        "materialId": "b0aa29f5-8470-51ba-9722-054ff9fd63fe",
-        "usageStatus": "listed",
-        "speechSequences": []
-      },
-      {
-        "materialId": "dd2c45f0-2d11-577f-9a35-39058e8f5c15",
-        "usageStatus": "listed",
-        "speechSequences": []
-      },
-      {
-        "materialId": "aac458af-cd60-54cc-ac19-0d9367de567e",
-        "usageStatus": "listed",
-        "speechSequences": []
-      },
-      {
-        "materialId": "796065fc-96f3-506a-9deb-c114b50f6a07",
-        "usageStatus": "listed",
-        "speechSequences": []
-      },
-      {
-        "materialId": "dfcdf1cd-02a6-5f37-a0d5-3c971c60115d",
-        "usageStatus": "listed",
-        "speechSequences": []
-      },
-      {
-        "materialId": "55d4a912-d59d-56a8-9d1f-63edf43eecc9",
-        "usageStatus": "listed",
-        "speechSequences": []
-      },
-      {
-        "materialId": "ca6db16c-5da0-51f8-ab7d-451de18271f0",
-        "usageStatus": "listed",
-        "speechSequences": []
-      },
-      {
-        "materialId": "e80e0489-b052-5109-ba1e-256b041ed8e6",
-        "usageStatus": "listed",
-        "speechSequences": []
-      },
-      {
-        "materialId": "cf67eab5-d6e2-505b-a4d2-8fa9ead9c112",
-        "usageStatus": "listed",
-        "speechSequences": []
-      },
-      {
-        "materialId": "4fc20df5-837f-5466-9801-cf4db0c08cf6",
-        "usageStatus": "listed",
-        "speechSequences": []
-      },
-      {
-        "materialId": "511e7ba8-18ec-59b2-9513-0d90194e05b1",
-        "usageStatus": "listed",
-        "speechSequences": []
-      },
-      {
-        "materialId": "e440a8ac-1924-5b44-925f-841133982614",
-        "usageStatus": "listed",
-        "speechSequences": []
       }
     ],
     "lastStatementSequence": 13

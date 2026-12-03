@@ -41,9 +41,7 @@ def model_input(request: CriminalInteractionRequest) -> dict:
             "operation": request.operation,
             "target": {"roleId": request.targetRoleId},
             "task": state["summaryTask"],
-            "presentedEvidenceGroupCount": len(state["presentedEvidenceGroupIds"]),
-            "speechRecords": [{"role": r.role, "text": r.text, "speechKind": r.speechKind,
-                               "evidenceGroupCount": len(r.evidenceGroupIds)}
+            "speechRecords": [{"role": r.role, "text": r.text, "speechKind": r.speechKind}
                               for r in request.speechRecords],
         }
     witness = request.operation == "witness_speech"
@@ -82,7 +80,6 @@ def model_input(request: CriminalInteractionRequest) -> dict:
         "witnessProfiles": [profile] if witness else [],
         "interaction": {key: state[key] for key in (
             "mode", "roundIndex", "roundLabels", "currentTopicId",
-            "displayedEvidenceGroupIds", "presentedEvidenceGroupIds",
             "pendingRequests", "activeTurn",
         )},
         "speechRecords": records,
@@ -105,7 +102,7 @@ def _model_result(raw: str, request: CriminalInteractionRequest) -> dict:
     state = request.interaction
     case = request.caseContent
     topics = {item["focusId"] for item in case["disputeFocuses"]} | {"other"}
-    presented = set(state["presentedEvidenceGroupIds"])
+    evidence_ids = {group["evidenceGroupId"] for group in case["evidenceGroups"]}
     if operation == "intent":
         decision = result.get("decision")
         if decision == "pass" and set(result) == {"decision"}:
@@ -133,7 +130,7 @@ def _model_result(raw: str, request: CriminalInteractionRequest) -> dict:
         if (not isinstance(ids, list) or
                 any(not isinstance(item, str) for item in ids) or
                 len(ids) != len(set(ids)) or
-                any(item not in presented for item in ids) or
+                any(item not in evidence_ids for item in ids) or
                 operation in {"witness_speech", "summary_speech"} and ids):
             _invalid("evidenceGroupIds")
         return {"speech": result["speech"], "evidenceGroupIds": ids}
@@ -189,11 +186,11 @@ class CriminalInteractionService:
                     if field == "evidenceGroupIds" and request.operation in {"summary_speech", "witness_speech"}:
                         query = "请仅修正 JSON。此任务的 evidenceGroupIds 必须为 []，正文不输出内部 ID。"
                     elif field == "evidenceGroupIds":
-                        allowed = request.interaction["presentedEvidenceGroupIds"]
-                        query = ("请仅修正 JSON。evidenceGroupIds 只能从已出示证据组 " +
+                        allowed = [group["evidenceGroupId"] for group in request.caseContent["evidenceGroups"]]
+                        query = ("请仅修正 JSON。evidenceGroupIds 只能从本案证据组 " +
                                  json.dumps(allowed, ensure_ascii=False) +
-                                 " 中选择；若为空，删去对未出示具体证据的引用，" +
-                                 "仅围绕庭审已记录的发言表达，并填 []。")
+                                 " 中选择；若为空，仅根据庭审发言和已提供的案卷内容分析，" +
+                                 "说明材料来源和未确认之处，并填 []。")
                     else:
                         query = "请仅修正 JSON。错误字段：" + field
         except TimeoutError as exc:

@@ -77,7 +77,6 @@
       "required": [
         "caseContent",
         "speechRecords",
-        "evidenceUsage",
         "lastStatementSequence"
       ],
       "properties": {
@@ -90,37 +89,6 @@
           "maxItems": 512,
           "items": {
             "$ref": "case-contract.schema.json#/$defs/SpeechRecord"
-          }
-        },
-        "evidenceUsage": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "materialId",
-              "usageStatus",
-              "speechSequences"
-            ],
-            "properties": {
-              "materialId": {
-                "$ref": "#/$defs/id"
-              },
-              "usageStatus": {
-                "enum": [
-                  "listed",
-                  "presented",
-                  "examined"
-                ]
-              },
-              "speechSequences": {
-                "type": "array",
-                "items": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              }
-            }
           }
         },
         "lastStatementSequence": {
