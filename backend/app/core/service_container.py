@@ -193,7 +193,7 @@ class ServiceContainer:
         )
         self.criminal_verdict_service = CriminalVerdictService(
             self.agent_factory,
-            timeout_seconds=settings.virtual_court_judge_timeout_seconds,
+            timeout_seconds=settings.virtual_court_verdict_timeout_seconds,
         )
 
         # ── Service singletons ──────────────────────────────────────────

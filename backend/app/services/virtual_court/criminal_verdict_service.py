@@ -22,9 +22,10 @@ from app.services.virtual_court.exceptions import (
 AGENT = "virtual_court_criminal_verdict"
 
 
-def _invalid(field: str):
+def _invalid(field: str, *, value=None, rule=""):
     raise InvestigationInvalidResponseError(
-        params={"reason": "schema_validation_failed", "field": field})
+        params={"reason": "schema_validation_failed", "field": field,
+                "value": value, "rule": rule})
 
 
 def validate_decision(request: CriminalVerdictRequest, result: dict) -> None:
@@ -53,7 +54,8 @@ def validate_decision(request: CriminalVerdictRequest, result: dict) -> None:
                 "evidence": evidence_ids, "speech": speech_ids,
                 "legal": legal_ids,
             }[kind]:
-                _invalid("decision.references")
+                _invalid("decision.references", value=ref,
+                         rule="引用 ID 必须来自本次输入的材料、发言或法律资料。")
 
     for finding in findings:
         if not finding["conclusion"].strip():
@@ -92,14 +94,14 @@ def model_result(raw: str, request: CriminalVerdictRequest) -> dict:
     error = next(_schema("criminal-verdict-response-v1.schema.json")
                  .iter_errors(envelope), None)
     if error is not None:
-        _invalid(error.json_path)
+        _invalid(error.json_path, value=error.instance, rule=error.message)
     if result["status"] == "decision":
         validate_decision(request, result)
     return result
 
 
 class CriminalVerdictService:
-    def __init__(self, agent_factory, *, timeout_seconds=120.0):
+    def __init__(self, agent_factory, *, timeout_seconds=240.0):
         self._agent_factory = agent_factory
         self._timeout_seconds = timeout_seconds
 
@@ -138,8 +140,14 @@ class CriminalVerdictService:
                             {"basis": request.basis}, ensure_ascii=False)},
                         {"role": "assistant", "content": execution.text if execution else ""},
                     ]
-                    query = "请仅修正 JSON。错误字段：" + str(
-                        error.params.get("field", "response"))
+                    query = (
+                        "修正上一份 JSON，返回完整结果，不加解释。校验错误："
+                        + json.dumps(error.params, ensure_ascii=False)
+                        + "。supportRefs、contraryRefs、basisRefs 仅允许 "
+                        "evidence:materialId、speech:sequence、legal:legalSourceId，"
+                        "ID 必须来自本次输入。禁止 findings:*、数组下标和占位文字；"
+                        "没有可用依据时引用数组留空，并在正文说明依据不足。"
+                    )
         except TimeoutError as exc:
             raise InvestigationTimeoutError(cause=exc) from exc
         except ContextBudgetExceeded as exc:

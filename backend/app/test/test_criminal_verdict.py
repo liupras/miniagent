@@ -1,5 +1,6 @@
 """The verdict Agent may cite only the frozen courtroom basis."""
 
+import asyncio
 import hashlib
 import json
 from pathlib import Path
@@ -12,7 +13,9 @@ from app.schemas.integrations.virtual_court.criminal_verdict import CriminalVerd
 from app.services.virtual_court.criminal_verdict_service import (
     AGENT, CriminalVerdictService, model_result,
 )
-from app.services.virtual_court.exceptions import InvestigationInvalidResponseError
+from app.services.virtual_court.exceptions import (
+    InvestigationInvalidResponseError, InvestigationTimeoutError,
+)
 
 
 FIXTURE = Path(__file__).parent / "fixtures" / "criminal-ai-v1-request.json"
@@ -191,3 +194,40 @@ async def test_invalid_citation_retry_identifies_the_exact_field():
         CriminalVerdictRequest.model_validate(body))
     assert response.status == "decision"
     assert "$.decision.findings[0].supportRefs[0]" in runner.calls[1]["query"]
+
+
+@pytest.mark.anyio
+async def test_findings_reference_is_repaired_with_value_and_rule():
+    body = request_body()
+    bad = decision(body)
+    bad["decision"]["chargeDecisions"][0]["basisRefs"] = ["findings:0"]
+    runner = Runner([json.dumps(bad), json.dumps(decision(body))])
+    response = await CriminalVerdictService(Factory(runner)).run(
+        CriminalVerdictRequest.model_validate(body))
+    assert response.status == "decision"
+    correction = runner.calls[1]["query"]
+    assert "$.decision.chargeDecisions[0].basisRefs[0]" in correction
+    assert '"value": "findings:0"' in correction
+    assert "does not match" in correction
+    assert "evidence:materialId、speech:sequence、legal:legalSourceId" in correction
+    assert "返回完整结果" in correction
+
+
+@pytest.mark.anyio
+async def test_correction_timeout_is_reported_without_more_retries():
+    body = request_body()
+    bad = decision(body)
+    bad["decision"]["chargeDecisions"][0]["basisRefs"] = ["findings:0"]
+
+    class BlockingCorrectionRunner(Runner):
+        async def execute(self, **kwargs):
+            if not self.calls:
+                return await super().execute(**kwargs)
+            self.calls.append(kwargs)
+            await asyncio.Event().wait()
+
+    runner = BlockingCorrectionRunner([json.dumps(bad)])
+    with pytest.raises(InvestigationTimeoutError):
+        await CriminalVerdictService(Factory(runner), timeout_seconds=0.1).run(
+            CriminalVerdictRequest.model_validate(body))
+    assert len(runner.calls) == 2

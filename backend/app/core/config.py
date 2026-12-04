@@ -38,6 +38,12 @@ class Settings(BaseSettings):
         le=600,
         description="Maximum duration of one VirtualCourt transcript generation",
     )
+    virtual_court_verdict_timeout_seconds: float = Field(
+        default=240.0,
+        gt=0,
+        le=600,
+        description="Total duration of verdict generation, including one correction",
+    )
     virtual_court_party_reply_timeout_seconds: float = Field(
         default=120.0,
         gt=0,
