@@ -38,9 +38,6 @@ def validate_decision(request: CriminalVerdictRequest, result: dict) -> None:
     evidence_ids = {item["materialId"] for group in case["evidenceGroups"]
                     for item in group["materials"]}
     decision = result["decision"]
-    if not any(word in decision["pronouncementText"]
-               for word in ("模拟", "教学", "训练")):
-        _invalid("decision.pronouncementText")
     findings = decision["findings"]
     charges = decision["chargeDecisions"]
     if ({item["focusId"] for item in findings} != focus_ids or
@@ -59,6 +56,8 @@ def validate_decision(request: CriminalVerdictRequest, result: dict) -> None:
                 _invalid("decision.references")
 
     for finding in findings:
+        if not finding["conclusion"].strip():
+            _invalid("decision.findings.conclusion")
         check_refs(finding["supportRefs"])
         check_refs(finding["contraryRefs"])
     for charge in charges:

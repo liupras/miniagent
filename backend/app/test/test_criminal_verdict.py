@@ -47,7 +47,6 @@ def decision(body):
                              "legalSourceIds": [law_id],
                              "basisRefs": ["speech:1", f"legal:{law_id}"]}
                             for item in basis["caseContent"]["criminal"]["charges"]],
-        "pronouncementText": "本庭模拟训练裁判：现有材料不足以认定。",
     }}
 
 
@@ -130,9 +129,8 @@ def test_verdict_text_limits_match_court_parser():
         model_result(json.dumps(handoff, ensure_ascii=False), request)
 
     output = decision(request_body())
-    output["decision"]["pronouncementText"] = "模拟" + "😀" * 15998
     assert model_result(json.dumps(output, ensure_ascii=False), request) == output
-    output["decision"]["pronouncementText"] += "😀"
+    output["decision"]["pronouncementText"] = "刑事判决书（教学模拟）"
     with pytest.raises(InvestigationInvalidResponseError):
         model_result(json.dumps(output, ensure_ascii=False), request)
 
@@ -152,6 +150,8 @@ def test_verdict_agent_seeded():
     assert "不构成拒绝生成判决的理由" in prompts[AGENT]
     assert "各方主张" in prompts[AGENT] and "实际讨论" in prompts[AGENT]
     assert "evidenceUsage" not in prompts[AGENT]
+    assert "不输出 pronouncementText" in prompts[AGENT]
+    assert "含模拟训练说明" not in prompts[AGENT]
 
 
 def test_verdict_agent_seed_refreshes_prompt():
